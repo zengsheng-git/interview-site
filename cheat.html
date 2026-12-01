@@ -117,7 +117,7 @@ strong{color:var(--accent)}
   <b>速成手册</b>
   <details>
     <summary>章节目录</summary>
-    <nav class="toc"><a href="#sec-0">1.1 30 秒定位（电梯陈述，必背）</a><a href="#sec-1">1.2 背景与经历叙事（时间线，按这个顺序讲）</a><a href="#sec-2">1.3 业务流程（用户视角，两条线）</a><a href="#sec-3">1.4 开发流程（我怎么干活）</a><a href="#sec-4">1.5 技术弹药库（被追问时展开）</a><a href="#sec-11">1.6 必背数字锚点</a><a href="#sec-12">1.7 高频追问应答</a><a href="#sec-13">1.8 风险红线（防穿帮，必读）</a><a href="#sec-14">2.1 30 秒定位（电梯陈述，必背）</a><a href="#sec-15">2.2 背景与经历叙事（时间线，按这个顺序讲）</a><a href="#sec-16">2.3 业务流程（用户视角，一条主链）</a><a href="#sec-17">2.4 开发流程（我怎么干活）</a><a href="#sec-18">2.5 技术弹药库（被追问时展开）</a><a href="#sec-25">2.6 必背数字锚点</a><a href="#sec-26">2.7 高频追问应答</a><a href="#sec-27">2.8 风险红线（防穿帮，必读）</a><a href="#sec-28">3.1 WinUI3（Vlan-new）上下游</a><a href="#sec-29">3.2 vcode 上下游</a><a href="#sec-30">3.3 可背话术（被问「你和谁对接」时直接说）</a><a href="#sec-31">3.4 本章红线</a></nav>
+    <nav class="toc"><a href="#sec-0">1.1 30 秒定位（电梯陈述，必背）</a><a href="#sec-1">1.2 背景与经历叙事（时间线，按这个顺序讲）</a><a href="#sec-2">1.3 业务流程（用户视角，两条线）</a><a href="#sec-3">1.4 开发流程（我怎么干活）</a><a href="#sec-4">1.5 技术弹药库（被追问时展开）</a><a href="#sec-11">1.6 必背数字锚点</a><a href="#sec-12">1.7 高频追问应答</a><a href="#sec-13">1.8 分工清单：哪些 AI 做的，哪些我做的（防穿帮核心）</a><a href="#sec-14">1.9 风险红线（防穿帮，必读）</a><a href="#sec-15">2.1 30 秒定位（电梯陈述，必背）</a><a href="#sec-16">2.2 背景与经历叙事（时间线，按这个顺序讲）</a><a href="#sec-17">2.3 业务流程（用户视角，一条主链）</a><a href="#sec-18">2.4 开发流程（我怎么干活）</a><a href="#sec-19">2.5 技术弹药库（被追问时展开）</a><a href="#sec-26">2.6 必背数字锚点</a><a href="#sec-27">2.7 高频追问应答</a><a href="#sec-28">2.8 分工清单：哪些 AI 做的，哪些我做的（防穿帮核心）</a><a href="#sec-29">2.9 风险红线（防穿帮，必读）</a><a href="#sec-30">3.1 WinUI3（Vlan-new）上下游</a><a href="#sec-31">3.2 vcode 上下游</a><a href="#sec-32">3.3 可背话术（被问「你和谁对接」时直接说）</a><a href="#sec-33">3.4 本章红线</a></nav>
   </details>
   <a href="index.html" style="font-size:14px;text-decoration:none">首页</a>
   <button class="theme-btn" id="themeBtn" type="button"></button>
@@ -312,7 +312,81 @@ A：它有 OpenAI 兼容模式，翻译层一套代码就能接，且 qwen 系�
 A：开关式改造——<code>CLAUDE_CODE_USE_OPENAI_COMPAT</code> 默认关，关着的时候行为和原版一致；改动点收敛在协议构造和响应解析两处，不碰 agent 循环和工具执行。</p>
 <p><strong>Q：六平台打包有什么坑？</strong>
 A：原生模块最麻烦——有些依赖带 native binding，bun compile 打单文件后跑不起来，所以有 shims/ 目录，7 个原生模块用纯 JS/替代实现垫掉（比如 url-handler、computer-use 的 MCP）。</p>
-<h2 id="sec-13">1.8 风险红线（防穿帮，必读）</h2>
+<h2 id="sec-13">1.8 分工清单：哪些 AI 做的，哪些我做的（防穿帮核心）</h2>
+<p><strong>总模式一句话</strong>：「这个项目本身就是 AI 编程工具，我们 dogfooding——<strong>用 vcode 开发 vcode</strong>。我出架构、契约和验收，AI 出代码实现。」</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>谁做的</th>
+<th>面试怎么说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逆向还原<strong>路线选择</strong>（source maps 而非反混淆）</td>
+<td><strong>我</strong></td>
+<td>「技术路线我选的——官方发布产物自带 source maps，合法还原，没必要破解」</td>
+</tr>
+<tr>
+<td>协议翻译<strong>五组映射的设计</strong>（Anthropic→OpenAI 契约）</td>
+<td><strong>我</strong></td>
+<td>「映射表是我定的，这是整个改造的核心资产，AI 按表实现」</td>
+</tr>
+<tr>
+<td>改动点<strong>边界</strong>（只动协议构造/响应解析，不碰 agent 循环）</td>
+<td><strong>我</strong></td>
+<td>「改动边界我划的：开关式、收敛两处、默认行为不变」</td>
+</tr>
+<tr>
+<td>my-server <strong>端点清单的确定</strong></td>
+<td><strong>我</strong></td>
+<td>「我抓 CLI 的请求日志，确定它真依赖哪些端点，只补缺的」</td>
+</tr>
+<tr>
+<td>发布流水线<strong>设计</strong>（build→md5→zip→rsync 一条命令）</td>
+<td><strong>我</strong></td>
+<td>「流水线是我设计的，目标是发布不靠人记步骤」</td>
+</tr>
+<tr>
+<td>用户中心<strong>接口契约</strong>（/ai-fobj/api/ 契约文档）</td>
+<td><strong>我</strong></td>
+<td>「契约先行入库，我和后端按契约并行开发」</td>
+</tr>
+<tr>
+<td>免费版/VIP 版<strong>全链路验收走查</strong></td>
+<td><strong>我</strong></td>
+<td>「每条链路我自己走一遍才算交付」</td>
+</tr>
+<tr>
+<td>翻译函数 <code>anthropicParamsToOpenAIBody</code> 的<strong>代码实现</strong></td>
+<td>AI 结对</td>
+<td>「实现是 AI 结对写的，我出映射表 + 设计边界用例验证」</td>
+</tr>
+<tr>
+<td>my-server 各端点的<strong>代码实现</strong></td>
+<td>AI 结对</td>
+<td>「Node 胶水代码 AI 写，我按抓包行为逐条验收」</td>
+</tr>
+<tr>
+<td>用户中心 React19 <strong>页面代码</strong></td>
+<td>AI 结对</td>
+<td>「页面代码 AI 写，交互设计和状态结构我定」</td>
+</tr>
+<tr>
+<td>shims/ 7 个原生垫片<strong>实现</strong></td>
+<td>AI 结对</td>
+<td>「AI 写、我出六平台跑通验证」</td>
+</tr>
+<tr>
+<td>ink 渲染器等原版代码</td>
+<td><strong>都不是</strong></td>
+<td>「那是 Anthropic 官方代码，我只读透、不改」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>被追问「某段代码为什么这么写」时的答法</strong>：答<strong>设计意图</strong>（映射规则、端点契约、验收标准是我定的），不假装记得每行实现——「具体实现是 AI 结对的，但为什么这么设计我可以讲清楚」。</p>
+<h2 id="sec-14">1.9 风险红线（防穿帮，必读）</h2>
 <ol>
 <li><strong>别说「我写了 Claude Code」「我从零做了个 AI CLI」</strong>。统一口径：「基于 Claude Code 的国产化 fork 交付」。说「自研」仅限：协议翻译层、my-server、发布流水线、用户中心。</li>
 <li><strong>逆向部分强调 source maps</strong>——这是官方遗留的合法还原路径，别描述成破解混淆（会被追问反混淆细节，一追就穿）。</li>
@@ -324,11 +398,11 @@ A：原生模块最麻烦——有些依赖带 native binding，bun compile 打�
 </ol>
 <hr>
 <h1>第二章 WinUI3 桌面客户端（Vlan-new）</h1>
-<h2 id="sec-14">2.1 30 秒定位（电梯陈述，必背）</h2>
+<h2 id="sec-15">2.1 30 秒定位（电梯陈述，必背）</h2>
 <blockquote>
 <p>「这是 VLAN.CN——我们 SD-WAN 组网 SaaS——的 Windows 桌面客户端，技术栈 C# + WinUI3。项目起因是旧客户端用 Tauri2（WebView2 壳 + Vue3 前端 + Rust 业务层），内存、启动速度和系统集成都不理想。我用 WinUI3 原生把它在 Windows 上的全部业务行为重写了一遍：最大的挑战是 WinUI3 没有 Vue3 那套响应式，所以我在 C# 里<strong>自研了一个响应式引擎</strong>（Ref/Computed/Effect/Scheduler，对标 Vue3 的依赖收集和批量调度），配 13 个自研基础组件和 19 个 Store（Pinia 理念），UI 做到和旧版像素级对齐。底层对接 n2n edge 引擎子进程，UDP 环回控制面，装机走 NSIS 双架构安装包，带崩溃自愈和自更新。」</p>
 </blockquote>
-<h2 id="sec-15">2.2 背景与经历叙事（时间线，按这个顺序讲）</h2>
+<h2 id="sec-16">2.2 背景与经历叙事（时间线，按这个顺序讲）</h2>
 <p><strong>背景（为什么做）</strong>：旧客户端 dnet-thin-app 是 Tauri2 三层（WebView2 + Vue3 + Rust 业务 + 外置 edge 引擎），Windows 上的问题是：WebView2 壳内存大、启动慢、系统集成浅（托盘/自启动/TAP 驱动安装都别扭）。决策：Windows 端用 C# + WinUI3 原生重写，行为 1:1 对齐旧版。</p>
 <p><strong>核心架构决策（先讲这个，显得是架构者）</strong>：</p>
 <ul>
@@ -348,7 +422,7 @@ A：原生模块最麻烦——有些依赖带 native binding，bun compile 打�
 <li>安装包里带全套引擎资产：edge.exe、nping TUI、tap-win64/tap-arm64 驱动、rename_tap.vbs。</li>
 <li>native/UpdateBridge.c：C 桥接做应用自更新。</li>
 </ul>
-<h2 id="sec-16">2.3 业务流程（用户视角，一条主链）</h2>
+<h2 id="sec-17">2.3 业务流程（用户视角，一条主链）</h2>
 <ol>
 <li><strong>启动</strong>：Splash 自检（引擎文件/驱动/配置完整性）→ 单实例守卫 → 登录页（密码登录 / 微信扫码 / 历史账号 / 自动登录 / 可改服务器地址）。</li>
 <li><strong>首页·虚拟网管理</strong>：组列表 → 创建/编辑/删除/退出组（图标选择、成员节点管理弹窗）。</li>
@@ -359,7 +433,7 @@ A：原生模块最麻烦——有些依赖带 native binding，bun compile 打�
 <li><strong>设置中心（14 页）+ 诊断</strong>：通用/引擎/路由/ARP/Nping/事件/自检/API 日志/UDP 日志；路由表、ARP 表实时查看，内存监控。</li>
 <li><strong>更新与自愈</strong>：应用自更新（UpdateBridge）+ 引擎更新（EdgeUpdate）；崩溃后 <strong>RegisterApplicationRestart 自愈</strong>（60 秒门槛），另有看门狗服务、每日定时重启、睡眠唤醒恢复。</li>
 </ol>
-<h2 id="sec-17">2.4 开发流程（我怎么干活）</h2>
+<h2 id="sec-18">2.4 开发流程（我怎么干活）</h2>
 <ol>
 <li><strong>轮次规划</strong>：每轮 TODO 文件列目标 → AI 结对实现 → 里程碑产出可运行文件 → 按 testcase 域文档逐条人工验收 → push。</li>
 <li><strong>像素级对齐验收</strong>：新旧客户端并排跑，UI 断言按 testcase 文档来；缩放 100% 为基准，125%/150% 各一轮冒烟，深浅主题各一轮 P0。</li>
@@ -367,43 +441,43 @@ A：原生模块最麻烦——有些依赖带 native binding，bun compile 打�
 <li><strong>账号矩阵</strong>：ACC-A 主测（建组）、ACC-B 协作（异机加组）、ACC-C 到期号（验证锁定）、ACC-D 新号（空数据）；GRP-X 标准组（1 OVC + 1 OVR + Windows 节点 + 非 Windows 节点）。</li>
 <li><strong>故障注入</strong>：Fiddler/mitmproxy 模拟 API 错误/超时/慢响应；断网用禁网卡/防火墙/拔线；taskkill edge.exe 验证引擎崩溃恢复。</li>
 </ol>
-<h2 id="sec-18">2.5 技术弹药库（被追问时展开）</h2>
-<h3 id="sec-19">UDP 5644 环回 JSON 控制面（架构核心，必问）</h3>
+<h2 id="sec-19">2.5 技术弹药库（被追问时展开）</h2>
+<h3 id="sec-20">UDP 5644 环回 JSON 控制面（架构核心，必问）</h3>
 <ul>
 <li>edge.exe 是<strong>外置子进程</strong>（不是进程内库），UI 与引擎之间用 <strong>127.0.0.1:5644 UDP</strong> 传 JSON 消息。</li>
 <li>帧格式三字段：<code>msgtype / tag / cmd</code>；<strong>tag 0–999 循环复用</strong>做请求关联（类似 id），防止长跑溢出。</li>
 <li>坑：Windows 的 UDP 环回在对方端口关掉后会发 ICMP Port Unreachable，让后续 <code>recv</code> 抛异常——设 <strong>SIO_UDP_CONNRESET</strong> 把这个行为关掉。</li>
 <li>为什么选 UDP 环回：协议是旧客户端时代定下的，引擎侧不动，新客户端照旧兼容。</li>
 </ul>
-<h3 id="sec-20">TAP 网卡安装链（驱动层，第二必问）</h3>
+<h3 id="sec-21">TAP 网卡安装链（驱动层，第二必问）</h3>
 <ul>
 <li>链路：安装包带 tapinstall → 安装后 <strong>20 秒上限 / 500ms 间隔轮询</strong>设备就绪 → netsh 把默认名改成 <code>n2n</code> → 失败时走 <strong>rename_tap.vbs 回退</strong>（提权脚本兜底）。</li>
 <li>引擎通过这张虚拟网卡收发虚拟网流量，驱动在就不在直接决定能不能连。</li>
 </ul>
-<h3 id="sec-21">AnyScp 终端桥（跨技术栈亮点）</h3>
+<h3 id="sec-22">AnyScp 终端桥（跨技术栈亮点）</h3>
 <ul>
 <li>SSH 用 <strong>SSH.NET</strong> 的 shell stream；会话挂 <strong>tmux attach</strong>（断线会话不丢）。</li>
 <li>终端 UI 是 WebView2 里跑 <strong>xterm.js</strong>：WinUI3 用 <code>SetVirtualHostNameToFolderMapping</code> 把本地目录映射成虚拟域 <code>anyscp.local</code>，前端资产从这读；SSH 数据 <strong>base64 后 PostWebMessage</strong> 喂给 xterm；右键菜单用 <strong>Win32 TrackPopupMenu</strong> 解 airspace（WinUI3 弹层层级限制）。</li>
 <li>一句话：C# 管连接和生命周期，JS 管终端渲染，base64 PostWebMessage 是两者的桥。</li>
 </ul>
-<h3 id="sec-22">自研响应式引擎（前端出身的故事线）</h3>
+<h3 id="sec-23">自研响应式引擎（前端出身的故事线）</h3>
 <ul>
 <li>文件：<code>src/Reactive/</code> 8 个文件（Effect/Ref/Computed/Scheduler/Watch/ReactiveBase/ReactiveHooks/ReactiveObject）。</li>
 <li>三个关键设计：<strong>ThreadStatic Ambient</strong> 存当前收集上下文（依赖收集像 Vue 一样在 getter 时发生）；<strong>值相等短路</strong>（set 前比对，相等不通知）；<strong>DispatcherQueue 批量 flush</strong>（同一帧多次写只渲染一次，等价 nextTick 合并）。</li>
 <li>为什么不用现成 MVVM：Microsoft.UI.Reactor 是预览版（0.1.0-preview.13），钩子只有 UseState/UseEffect 量级；我需要的是完整 Vue 语义，自研 8 文件可控且我有心智模型。</li>
 </ul>
-<h3 id="sec-23">稳定性三件套</h3>
+<h3 id="sec-24">稳定性三件套</h3>
 <ul>
 <li>崩溃自愈：<code>RegisterApplicationRestart</code>，失败 60 秒内不无限重启（门槛）；另有 WatchdogService、DailyRelaunchService（每日定时重启防内存慢性泄漏）、PowerEventService（睡眠唤醒后重连）。</li>
 <li>无边框窗口：<code>WM_NCCALCSIZE</code> 干掉系统白边 7.5px；拖动用 <strong>16ms 轮询</strong>跟手。</li>
 </ul>
-<h3 id="sec-24">打包约束（踩坑点）</h3>
+<h3 id="sec-25">打包约束（踩坑点）</h3>
 <ul>
 <li><code>WindowsPackageType=None</code>：非 MSIX 商店分发，散装 exe + NSIS；</li>
 <li><strong>R2R（ReadyToRun）关闭</strong>：开着会撞崩溃 <strong>0xC000027B</strong>（WinUI3 已知问题）；</li>
 <li>x64 + arm64 双架构，TAP 驱动按架构带 tap-win64 / tap-arm64。</li>
 </ul>
-<h2 id="sec-25">2.6 必背数字锚点</h2>
+<h2 id="sec-26">2.6 必背数字锚点</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -466,7 +540,7 @@ A：原生模块最麻烦——有些依赖带 native binding，bun compile 打�
 </tr>
 </tbody>
 </table></div>
-<h2 id="sec-26">2.7 高频追问应答</h2>
+<h2 id="sec-27">2.7 高频追问应答</h2>
 <p><strong>Q：C# 你是专注写的吗？（必问，接住 AI 结对口径）</strong>
 A：诚实说，是 AI 结对交付——我不逐行手写 C#，但<strong>架构决策、协议设计、验收门禁是我的</strong>：响应式引擎的语义设计（怎么映射 Vue3）、UDP 控制面的消息契约、像素级对齐的验收标准都是我定的。我的价值是把前端架构思维（响应式、状态管理、组件化）移植到一个没有这套东西的技术栈里。</p>
 <p><strong>Q：为什么 UDP 不换 stdio 管道或 gRPC？</strong>
@@ -479,7 +553,76 @@ A：调度器。要做到「同一帧内多次写状态只渲染一次」，就�
 A：终端渲染生态在 JS 这边（xterm.js + tmux 体验），C# 侧没有成熟等价物；WebView2 映射本地目录成虚拟域加载资产，PostWebMessage 传数据，两边各用最强的。</p>
 <p><strong>Q：安装包要注意什么？</strong>
 A：散装分发（WindowsPackageType=None）+ NSIS；R2R 必须关（0xC000027B）；TAP 驱动按架构分 tap-win64/tap-arm64；引擎文件完整性在 Splash 自检里验。</p>
-<h2 id="sec-27">2.8 风险红线（防穿帮，必读）</h2>
+<h2 id="sec-28">2.8 分工清单：哪些 AI 做的，哪些我做的（防穿帮核心）</h2>
+<p><strong>总模式一句话</strong>：「C# 我不逐行手写——<strong>架构语义、协议契约、验收标准是我出的，代码是 AI 结对实现的，行为是我逐域验收的</strong>。」</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>工作</th>
+<th>谁做的</th>
+<th>面试怎么说</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>架构决策</strong>：把 Vue3 响应式移植进 C#</td>
+<td><strong>我</strong></td>
+<td>「项目最核心的决策，来自我的前端心智模型——React/GSAP 式钩子不够用，我要完整 Vue 语义」</td>
+</tr>
+<tr>
+<td>Ref/Computed/Effect/<strong>Scheduler 的语义设计</strong>（映射表）</td>
+<td><strong>我</strong></td>
+<td>「语义是我定义的：依赖收集在 getter、值相等短路、DispatcherQueue 批量 flush——AI 按语义表实现」</td>
+</tr>
+<tr>
+<td>UDP 5644 控制面<strong>消息契约</strong>（msgtype/tag/cmd 帧）</td>
+<td><strong>我</strong></td>
+<td>「契约对着旧客户端协议定的，引擎不动，我做宿主」</td>
+</tr>
+<tr>
+<td><strong>轮次规划</strong>（TODO R0–R71 里程碑拆解）</td>
+<td><strong>我</strong></td>
+<td>「节奏和每轮目标是我排的，每轮交付可运行文件」</td>
+</tr>
+<tr>
+<td><strong>testcase 15 域验收文档</strong>（含账号矩阵 ACC-A~D）</td>
+<td><strong>我</strong></td>
+<td>「验收标准是我写的——这是负责人身份的直接证据」</td>
+</tr>
+<tr>
+<td><strong>像素级对齐的逐域人工验收</strong></td>
+<td><strong>我</strong></td>
+<td>「每个里程碑我按域逐条过，深浅主题、三种缩放各跑」</td>
+</tr>
+<tr>
+<td>Reactive 引擎 8 文件的 <strong>C# 代码</strong></td>
+<td>AI 结对</td>
+<td>「代码 AI 写，41 个 xUnit 单测卡行为，绿了才算数」</td>
+</tr>
+<tr>
+<td>Edge 服务层 / TAP 安装链 / SSH 桥的<strong>代码</strong></td>
+<td>AI 结对</td>
+<td>「AI 实现，我定验收口径（20s/500ms 轮询、SIO_UDP_CONNRESET 这些行为断言是我出的）」</td>
+</tr>
+<tr>
+<td>41 个 xUnit <strong>测试代码</strong></td>
+<td>AI 结对</td>
+<td>「测试代码 AI 写，<strong>覆盖面我审</strong>——调度器批量 flush 是重点卡位」</td>
+</tr>
+<tr>
+<td>NSIS 安装脚本 / UpdateBridge.c</td>
+<td>AI 结对</td>
+<td>「AI 写，双架构出包我验」</td>
+</tr>
+<tr>
+<td>edge.exe / nping / TAP 驱动</td>
+<td><strong>都不是</strong></td>
+<td>「外置既有资产，我做的是宿主：进程管理、控制面、驱动安装、UI」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>被追问「这段 C# 为什么这么写」时的答法</strong>：答<strong>语义和契约</strong>（「我要求的语义是 XXX，调度行为是 XXX」），不装记得实现细节——「逐行实现是 AI 的，语义是我的，所以行为不符合预期时我知道改哪里」。</p>
+<h2 id="sec-29">2.9 风险红线（防穿帮，必读）</h2>
 <ol>
 <li><strong>AI 结对口径必须主动说</strong>（面试问答.md 已定）：「WinUI3 是 AI 结对独立交付，本质是把 Vue3 响应式架构思维移植到桌面端」。被动被拆穿是大伤，主动说反而是加分项。</li>
 <li><strong>别说「精通 C#」</strong>：说「能架构、能审、能调，最深的积累还是前端；C# 这项目证明的是跨栈交付能力」。</li>
@@ -492,7 +635,7 @@ A：散装分发（WindowsPackageType=None）+ NSIS；R2R 必须关（0xC000027B
 <hr>
 <h1>第三章 上下游关系与协作口径（「你和谁对接？」必答）</h1>
 <p>两个项目都是<strong>独立负责型</strong>，协作面窄但清晰——正好和简历「独立负责多条产品线」的定位互为印证。被问「你和谁协作」时，答的不是人名，是<strong>对接界面</strong>。</p>
-<h2 id="sec-28">3.1 WinUI3（Vlan-new）上下游</h2>
+<h2 id="sec-30">3.1 WinUI3（Vlan-new）上下游</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -541,7 +684,7 @@ A：散装分发（WindowsPackageType=None）+ NSIS；R2R 必须关（0xC000027B
 </tr>
 </tbody>
 </table></div>
-<h2 id="sec-29">3.2 vcode 上下游</h2>
+<h2 id="sec-31">3.2 vcode 上下游</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -596,7 +739,7 @@ A：散装分发（WindowsPackageType=None）+ NSIS；R2R 必须关（0xC000027B
 </tr>
 </tbody>
 </table></div>
-<h2 id="sec-30">3.3 可背话术（被问「你和谁对接」时直接说）</h2>
+<h2 id="sec-32">3.3 可背话术（被问「你和谁对接」时直接说）</h2>
 <blockquote>
 <p>「这两个项目我是<strong>独立负责</strong>的，协作面主要是三类人：
 一是<strong>产品决策层</strong>，需求以里程碑和轮次对齐——WinUI3 是 TODO 轮次制，每轮交付可运行文件；
@@ -604,7 +747,7 @@ A：散装分发（WindowsPackageType=None）+ NSIS；R2R 必须关（0xC000027B
 三是<strong>网关侧</strong>，vcode 的计费和流式转发在 llm.vlan.cn 网关，我做 CLI 到网关的协议翻译层。
 引擎和模型都是标准协议的既有资产，不存在人对人的依赖。所以我的协作模式是『<strong>契约对齐、独立交付</strong>』——这也是为什么我能同时推三条产品线。」</p>
 </blockquote>
-<h2 id="sec-31">3.4 本章红线</h2>
+<h2 id="sec-33">3.4 本章红线</h2>
 <ol>
 <li><strong>别说团队庞大</strong>：口径必须是「小协作面 + 独立交付」，说出一堆协作方反而和「独立负责」的简历定位冲突。</li>
 <li><strong>网关归属留余地</strong>：llm.vlan.cn 网关被深问时说「转发规则和计费由服务端侧维护，我负责 CLI 侧对接协议」——别认领网关内部实现，也别咬死「完全不是我做的」，说「边界在协议层」最安全。</li>
@@ -613,7 +756,7 @@ A：散装分发（WindowsPackageType=None）+ NSIS；R2R 必须关（0xC000027B
 <li><strong>没有具体人名</strong>：面试别编同事姓名/部门架构，「服务端同事」「网关侧」这种角色称呼就够，编细节必穿帮。</li>
 </ol>
 </main>
-<p class="meta">生成于 2026/12/1 19:09:56</p>
+<p class="meta">生成于 2026/12/1 20:09:00</p>
 </div>
 <script>(function(){
   var btn=document.getElementById('themeBtn'); if(!btn) return;
