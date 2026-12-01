@@ -1,33 +1,13 @@
-/* 构建：把 ../面试问答.md 渲染成移动端友好的 qa.html，简历 PDF 复制为 resume.pdf，并生成 index.html */
+/* 构建：把 ../面试问答.md -> qa.html、../前端基础问答.md -> basics.html，
+   简历 PDF 复制为 resume.pdf，并生成 index.html */
 const fs = require('fs');
 const path = require('path');
 const MarkdownIt = require('markdown-it');
 
 const ROOT = __dirname;
-const SRC_MD = path.join(ROOT, '..', '面试问答.md');
 const SRC_PDF = path.join(ROOT, '..', '简历-曾胜-前端-8年-精简投递版-优化版.pdf');
 
 const mdIt = new MarkdownIt({ html: false, linkify: true });
-const src = fs.readFileSync(SRC_MD, 'utf8');
-let body = mdIt.render(src);
-
-// 表格包一层实现手机横向滚动
-body = body
-  .replace(/<table>/g, '<div class="tbl"><table>')
-  .replace(/<\/table>/g, '</table></div>');
-
-// 给 h2/h3 加锚点 id，收集 h2 做章节目录
-const toc = [];
-let n = 0;
-body = body.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (m, tag, inner) => {
-  const text = inner.replace(/<[^>]+>/g, '').trim();
-  const id = 'sec-' + n++;
-  if (tag === 'h2') toc.push({ id, text });
-  return `<${tag} id="${id}">${inner}</${tag}>`;
-});
-
-const tocHtml = toc.map((t) => `<a href="#${t.id}">${t.text}</a>`).join('');
-const builtAt = new Date().toLocaleString('zh-CN', { hour12: false });
 
 const CSS = `
 :root{
@@ -114,18 +94,19 @@ strong{color:var(--accent)}
 .card .arrow{float:right;color:var(--sub)}
 `;
 
-const qaHtml = `<!DOCTYPE html>
+function pageHtml({ title, body, tocHtml, builtAt }) {
+  return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>面试问答</title>
+<title>${title}</title>
 <style>${CSS}</style>
 </head>
 <body>
 <div class="topbar">
-  <b>面试问答</b>
+  <b>${title}</b>
   <details>
     <summary>章节目录</summary>
     <nav class="toc">${tocHtml}</nav>
@@ -138,9 +119,49 @@ const qaHtml = `<!DOCTYPE html>
 </div>
 </body>
 </html>`;
+}
 
-fs.writeFileSync(path.join(ROOT, 'qa.html'), qaHtml);
+function renderDoc(srcPath, outName, title, linkRewrite) {
+  let src = fs.readFileSync(srcPath, 'utf8');
+
+  if (linkRewrite) {
+    for (const [from, to] of Object.entries(linkRewrite)) {
+      src = src.split(`](${from})`).join(`](${to})`);
+    }
+  }
+
+  let body = mdIt.render(src);
+
+  // 表格包一层实现手机横向滚动
+  body = body
+    .replace(/<table>/g, '<div class="tbl"><table>')
+    .replace(/<\/table>/g, '</table></div>');
+
+  // 给 h2/h3 加锚点 id，收集 h2 做章节目录（跳过纯「目录」占位节）
+  const toc = [];
+  let n = 0;
+  body = body.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (m, tag, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    const id = 'sec-' + n++;
+    if (tag === 'h2' && text !== '目录') toc.push({ id, text });
+    return `<${tag} id="${id}">${inner}</${tag}>`;
+  });
+
+  const tocHtml = toc.map((t) => `<a href="#${t.id}">${t.text}</a>`).join('');
+  const builtAt = new Date().toLocaleString('zh-CN', { hour12: false });
+  const html = pageHtml({ title, body, tocHtml, builtAt });
+
+  fs.writeFileSync(path.join(ROOT, outName), html);
+  return { kb: (html.length / 1024).toFixed(0), sections: toc.length };
+}
+
+const r1 = renderDoc(path.join(ROOT, '..', '面试问答.md'), 'qa.html', '面试问答', null);
+const r2 = renderDoc(path.join(ROOT, '..', '前端基础问答.md'), 'basics.html', '前端基础问答', {
+  '面试问答.md': 'qa.html',
+});
 fs.copyFileSync(SRC_PDF, path.join(ROOT, 'resume.pdf'));
+
+const builtAt = new Date().toLocaleString('zh-CN', { hour12: false });
 
 const indexHtml = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -166,7 +187,12 @@ const indexHtml = `<!DOCTYPE html>
     <a class="card" href="qa.html">
       <span class="arrow">›</span>
       <div class="t">面试问答</div>
-      <div class="d">58 题 + 六大项目技术栈速览表 + 职责边界口径</div>
+      <div class="d">项目深挖问答 + 技术栈速览表 + 职责边界口径</div>
+    </a>
+    <a class="card" href="basics.html">
+      <span class="arrow">›</span>
+      <div class="t">前端基础问答</div>
+      <div class="d">131 题纯技术八股：JS / CSS / 浏览器 / 网络 / Vue / React / TS / 工程化 / 性能 / 移动端 / 手写</div>
     </a>
   </div>
   <p class="meta">更新于 ${builtAt}</p>
@@ -177,4 +203,7 @@ const indexHtml = `<!DOCTYPE html>
 fs.writeFileSync(path.join(ROOT, 'index.html'), indexHtml);
 fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
 
-console.log('OK qa.html', (qaHtml.length / 1024).toFixed(0) + 'KB', '| sections:', toc.length);
+console.log(
+  'OK qa.html', r1.kb + 'KB', 'sections:', r1.sections,
+  '| basics.html', r2.kb + 'KB', 'sections:', r2.sections
+);

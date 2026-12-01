@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>前端基础问答</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --sub:#59636e;
+  --line:#e4e7eb; --accent:#085b8f; --accent2:#a2b224;
+  --code-bg:#0f172a; --code-ink:#e2e8f0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101418; --card:#1a2026; --ink:#e6eaf0; --sub:#98a2ae;
+    --line:#2a323b; --accent:#5aa7d8; --accent2:#b8c74a;
+    --code-bg:#0a0e14; --code-ink:#d8e2ee;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; font-size:16px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.topbar{
+  position:sticky;top:0;z-index:9;background:var(--card);
+  border-bottom:1px solid var(--line);
+  padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.topbar b{font-size:16px;color:var(--accent)}
+.topbar details{flex:1;min-width:0}
+.topbar summary{
+  cursor:pointer;list-style:none;color:var(--sub);font-size:14px;
+  display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:8px;
+}
+.topbar summary::-webkit-details-marker{display:none}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toc a{
+  font-size:13px;color:var(--accent);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg);
+}
+main{padding-top:18px}
+h1,h2,h3{line-height:1.4}
+h1{font-size:24px;margin:8px 0 16px}
+h2{
+  font-size:20px;margin:34px 0 12px;padding-left:10px;
+  border-left:4px solid var(--accent2);
+}
+h3{font-size:17px;margin:26px 0 8px;color:var(--accent)}
+p{margin:10px 0}
+blockquote{
+  margin:12px 0;padding:10px 14px;border-left:4px solid var(--accent);
+  background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);
+}
+blockquote p{margin:6px 0}
+code{
+  font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em;
+  background:var(--code-bg);color:var(--code-ink);
+  border-radius:6px;padding:2px 6px;word-break:break-all;
+}
+pre{margin:12px 0;padding:0}
+pre code{display:block;padding:14px;overflow-x:auto;line-height:1.6;word-break:normal}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg);color:var(--sub);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+a{color:var(--accent)}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+ul,ol{padding-left:1.4em}
+li{margin:4px 0}
+strong{color:var(--accent)}
+.meta{color:var(--sub);font-size:13px;margin-top:32px;text-align:center}
+
+/* index 卡片 */
+.hero{padding:40px 0 8px}
+.hero h1{font-size:28px}
+.cards{display:grid;gap:14px;margin-top:22px}
+.card{
+  display:block;text-decoration:none;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
+}
+.card:active{transform:scale(.99)}
+.card .t{font-size:18px;font-weight:700;color:var(--accent)}
+.card .d{color:var(--sub);font-size:14px;margin-top:6px}
+.card .arrow{float:right;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>前端基础问答</b>
+  <details>
+    <summary>章节目录</summary>
+    <nav class="toc"><a href="#sec-1">一、JavaScript 核心</a><a href="#sec-20">二、ES6+ 与新特性</a><a href="#sec-31">三、CSS</a><a href="#sec-48">四、浏览器原理与安全</a><a href="#sec-59">五、网络与 HTTP</a><a href="#sec-68">六、Vue</a><a href="#sec-84">七、React</a><a href="#sec-96">八、TypeScript</a><a href="#sec-104">九、前端工程化</a><a href="#sec-115">十、性能优化</a><a href="#sec-123">十一、移动端与跨端</a><a href="#sec-132">十二、手写题与场景题</a></nav>
+  </details>
+  <a href="index.html" style="font-size:14px;text-decoration:none">首页</a>
+</div>
+<div class="wrap">
+<main><h1>前端基础问答（纯技术）</h1>
+<blockquote>
+<p>和项目无关的基础八股，按出现率组织。标 ⭐ 的是几乎必问的题。答案写成可直接口述的要点，面试前一晚快速过一遍即可。
+配套文档：项目相关问答见 <a href="qa.html">面试问答.md</a>。</p>
+</blockquote>
+<h2 id="sec-0">目录</h2>
+<ul>
+<li>一、JavaScript 核心</li>
+<li>二、ES6+ 与新特性</li>
+<li>三、CSS</li>
+<li>四、浏览器原理与安全</li>
+<li>五、网络与 HTTP</li>
+<li>六、Vue</li>
+<li>七、React</li>
+<li>八、TypeScript</li>
+<li>九、工程化与构建</li>
+<li>十、性能优化</li>
+<li>十一、移动端与跨端</li>
+<li>十二、手写题与场景题</li>
+</ul>
+<hr>
+<h2 id="sec-1">一、JavaScript 核心</h2>
+<h3 id="sec-2">Q1 ⭐ JS 有哪些数据类型？基本类型和引用类型的区别？</h3>
+<p><strong>答</strong>：7 种基本类型：number、string、boolean、undefined、null、symbol、bigint；引用类型主要是 object（含数组、函数、日期等）。区别：基本类型存栈里、按值访问，赋值是复制值本身；引用类型堆里存内容、变量存地址，赋值复制的是地址，所以改一个另一个也变；比较时基本类型比值，引用类型比地址。</p>
+<h3 id="sec-3">Q2 ⭐ typeof、instanceof、Object.prototype.toString 的区别？</h3>
+<p><strong>答</strong>：typeof 返回类型字符串，能判出 number/string/boolean/undefined/symbol/bigint/function，但 null 和所有对象都返回 &quot;object&quot;；instanceof 检测实例是否在某个构造函数的原型链上，能区分具体对象类型，但跨 iframe 失效且判不了原始值；Object.prototype.toString.call(x) 最准，返回 &quot;[object Array]&quot; 这种精确标签，三种配合用：先 typeof 筛原始值和函数，再 instanceof 或 toString 细分对象。</p>
+<h3 id="sec-4">Q3 null 和 undefined 的区别？</h3>
+<p><strong>答</strong>：undefined 是「声明了没赋值」的系统级空缺，函数没返回值、对象没有的属性、可选参数不传都是它；null 是「人为赋的空值」，语义上是「这里应该有个对象但现在没有」。typeof null === 'object' 是历史 bug（底层类型标签 000 开头），永远记住即可。数字上 undefined 转 NaN，null 转 0。</p>
+<h3 id="sec-5">Q4 ⭐ 深拷贝和浅拷贝？怎么实现深拷贝？</h3>
+<p><strong>答</strong>：浅拷贝只复制第一层：Object.assign、展开运算符、Array.prototype.slice；嵌套对象还是共享引用。深拷贝方案三种：JSON.parse(JSON.stringify(x))，缺点是丢函数、undefined、Symbol、Date 变字符串、RegExp 变空对象、循环引用直接报错；structuredClone（浏览器原生，能处理循环引用，但函数照样丢）；递归实现（用 WeakMap 存已拷贝对象解决循环引用，按类型分派处理 Date/RegExp/Map/Set）。日常业务多数用前两种够了。</p>
+<h3 id="sec-6">Q5 ⭐ 什么是闭包？有什么用？有什么坑？</h3>
+<p><strong>答</strong>：函数定义时记住了自己所在词法作用域，即使在那个作用域外执行也能访问里面的变量——这就是闭包。本质是函数和它引用的外部变量的组合。用途：封装私有变量、柯里化、防抖节流、回调里保存状态（for 循环里 let 代替 var 就是靠块级作用域+闭包）。坑：被闭包引用的变量不会被回收，滥用会内存泄漏；经典坑是循环里 var + setTimeout 全打出来同一个值，因为 var 共享一个变量，闭包捕获的是引用不是值。</p>
+<h3 id="sec-7">Q6 ⭐ 讲讲原型和原型链。</h3>
+<p><strong>答</strong>：每个对象有个 <strong>proto</strong> 指向创建它的构造函数的 prototype；访问属性时自己没有就沿着 <strong>proto</strong> 往上找，直到 Object.prototype，再往上是 null——这条链就是原型链。函数也是对象，Function 的 <strong>proto</strong> 指向 Function.prototype（函数由自己创建）。instanceof 就是查这条链上有没有该构造函数的 prototype。继承的本质：实例共享 prototype 上的方法和属性。</p>
+<h3 id="sec-8">Q7 ⭐ this 的指向规则？</h3>
+<p><strong>答</strong>：按优先级：new 调用指向新实例 &gt; call/apply/bind 显式指定 &gt; 对象方法调用（obj.fn()）指向 obj &gt; 普通函数调用指向 window（严格模式 undefined）&gt; 箭头函数没有自己的 this，用定义时外层的 this，且改不了。事件处理里 this 是绑定元素；回调传出去的函数会丢 this（如 setTimeout(obj.fn)），需要 bind 或箭头函数包一层。</p>
+<h3 id="sec-9">Q8 call、apply、bind 的区别？</h3>
+<p><strong>答</strong>：都是改 this。call 从第二个参数起逐个传参、立即执行；apply 第二个参数是数组、立即执行，适合参数本来就在数组里的场景（如 Math.max.apply(null, arr)）；bind 不执行，返回绑定了 this 和预设参数的新函数，可永久绑定，适合回调。手写 bind 要点：返回函数要处理 new 调用（new 优先级高于 bind）。</p>
+<h3 id="sec-10">Q9 new 操作符做了什么？</h3>
+<p><strong>答</strong>：四步：创建一个空对象；把对象的 <strong>proto</strong> 指向构造函数的 prototype；以这个对象为 this 执行构造函数；如果构造函数返回了对象就用返回的对象，否则返回这个新对象。手写 new 就是这四步。</p>
+<h3 id="sec-11">Q10 ⭐ 讲讲事件循环、宏任务和微任务。</h3>
+<p><strong>答</strong>：JS 单线程，同步代码在调用栈执行完，就从任务队列取任务。宏任务：script 整体、setTimeout、setInterval、I/O、UI 渲染；微任务：Promise.then、queueMicrotask、MutationObserver。每执行完一个宏任务，清空全部微任务队列，再取下一个宏任务（还可能插一次渲染）。经典题：setTimeout 先注册但后执行，Promise.then 是微任务先执行；async 函数里 await 后面的代码相当于放进微任务。浏览器和 Node（11+ 后）事件循环模型已趋同。</p>
+<h3 id="sec-12">Q11 ⭐ Promise 的状态和静态方法？</h3>
+<p><strong>答</strong>：三种状态 pending/fulfilled/rejected，状态一旦改变不可逆。then 返回新 Promise，链式穿透；回调返回值会被包装，返回 Promise 会被展开。静态方法：all 全成功才成功、一个失败整体失败；race 谁先定谁赢；allSettled 全部落定不管成败（配合 filter 判断 status）；any 第一个成功即成功、全失败才失败（AggregateError）。应用：并行请求用 all / allSettled，超时控制用 race（Promise + setTimeout）。</p>
+<h3 id="sec-13">Q12 async/await 的原理？</h3>
+<p><strong>答</strong>：async 函数返回值一定是 Promise；await 表达式会暂停函数执行，把后面的代码包装成 then 的微任务，等值 resolve 后恢复。生成器 + 自动执行器（co 思想）是它的语法雏形。错误处理：await 一个 reject 的 Promise 会抛异常，需要 try/catch 或 .catch；await 并行优化：互不依赖的请求应该 Promise.all 或先拿到 Promise 再 await，否则串行浪费时间。</p>
+<h3 id="sec-14">Q13 ⭐ 防抖和节流的区别？各自场景？</h3>
+<p><strong>答</strong>：防抖是「停下来了才执行」：事件停止触发 n 毫秒后才执行一次，期间再触发就重新计时——搜索框输入联想、resize 结束后再算布局。节流是「按频率执行」：n 毫秒内最多执行一次——滚动加载、鼠标移动、按钮防连点（也可以用「执行中标志位」方案）。实现共同点：闭包存 timer/时间戳；防抖可选立即执行前缘版本。</p>
+<h3 id="sec-15">Q14 JS 垃圾回收机制？</h3>
+<p><strong>答</strong>：主流是标记清除：从根（全局对象、当前调用栈）出发标记可达对象，不可达的清除。早期的引用计数（引用归零就回收）解决不了循环引用，已被淘汰。优化手段：分代回收（新生代频繁、老年代少而全）、增量标记减少主线程停顿。代码侧注意事项：清定时器、解绑事件、及时置 null 断开大对象引用、避免意外的闭包捕获。</p>
+<h3 id="sec-16">Q15 var、let、const 的区别？</h3>
+<p><strong>答</strong>：var 函数作用域、变量提升（声明初始化为 undefined）、可重复声明、挂到 window；let/const 块级作用域、有暂时性死区（声明前访问直接报错）、不可重复声明；const 声明时必须初始化且引用不可改（对象内容还是可以改）。默认写 const，需要重新赋值才用 let，var 基本淘汰。</p>
+<h3 id="sec-17">Q16 作用域和作用域链？</h3>
+<p><strong>答</strong>：JS 是词法（静态）作用域：作用域在函数定义时就确定了，和在哪调用无关。函数内部访问变量，先找自身作用域，找不到沿外层作用域链往上找，直到全局。闭包就是作用域链的体现。动态作用域（this 那套）是调用时确定的，和词法作用域是两回事——这是 this 和变量查找规则不同的根源。</p>
+<h3 id="sec-18">Q17 ⭐ == 和 === 的区别？隐式转换规则？</h3>
+<p><strong>答</strong>：=== 严格相等，类型不同直接 false；== 会先做类型转换再比：null == undefined 为 true，其余会向数字转换。经典题 '1' == true 是 true（两边转数字 1 == 1）、[] == false 是 true（[] 转 '' 再转 0）。NaN 与谁都不等（包括自己）。工程规范：一律用 ===，唯一例外 x == null 同时判 null 和 undefined。</p>
+<h3 id="sec-19">Q18 ES Module 和 CommonJS 的区别？</h3>
+<p><strong>答</strong>：CJS 是运行时加载、值拷贝（require 时把导出对象复制过来），动态 require，同步加载，主要用于 Node；ESM 是编译时确定依赖关系（静态结构，所以能做 tree-shaking）、值引用（绑定，导出变了导入处能看到）、import 必须在顶层（import() 动态导入除外）、异步加载。浏览器原生支持 ESM；Node 里 .mjs 或 package.json type:module。</p>
+<hr>
+<h2 id="sec-20">二、ES6+ 与新特性</h2>
+<h3 id="sec-21">Q19 箭头函数和普通函数的区别？</h3>
+<p><strong>答</strong>：箭头函数没有自己的 this/arguments/super，沿用外层词法作用域；不能用 new 调用（没有 [[Construct]]）；没有 prototype；不能做生成器（无 yield 语义限制）；this 无法被 call/apply/bind 改。适合回调和需要固定 this 的场景；不适合做对象方法（this 不指对象）、原型方法、构造函数。</p>
+<h3 id="sec-22">Q20 解构赋值和默认值有什么用？</h3>
+<p><strong>答</strong>：对象解构 const { a, b = 2, ...rest } = obj，数组解构可跳位 const [x, , y] = arr；函数参数解构让调用方可读性更好；默认值只在 undefined 时生效（null 不触发）；嵌套解构可深挖字段。实际收益：少写中间变量、参数对象一目了然。</p>
+<h3 id="sec-23">Q21 扩展运算符和剩余参数？</h3>
+<p><strong>答</strong>：展开：数组/对象浅拷贝与合并（[...a, ...b]、{...defaults, ...options}）、把可迭代对象摊开成参数；注意是浅拷贝。剩余参数 function f(...args) 把多余参数收成数组，替代 arguments（且是真数组）。一收一放是同一语法两个方向。</p>
+<h3 id="sec-24">Q22 Symbol 有什么用？</h3>
+<p><strong>答</strong>：第七种基本类型，值唯一：Symbol('a') !== Symbol('a')。用途：对象唯一 key 防冲突、模拟私有属性（Object.getOwnPropertySymbols 才能取）、定义内置行为（Symbol.iterator 让对象可 for-of、Symbol.toPrimitive 控制类型转换）、注册全局用 Symbol.for（可跨 iframe 共享）。Vue3 里管理 effect 的 key 也用它防重复触发。</p>
+<h3 id="sec-25">Q23 Map/Set 和对象/数组的区别？</h3>
+<p><strong>答</strong>：Map 的 key 任意类型（对象可以当 key）、有序、size 直接取、增删查都是 O(1)、可迭代，频繁增删键值对比对象合适；WeakMap 的 key 只能是对象且弱引用，不阻止回收，适合存 DOM 关联数据、私有数据。Set 去重（new Set(arr)）、O(1) 存在性判断；WeakSet 同理弱引用。</p>
+<h3 id="sec-26">Q24 迭代器和生成器？</h3>
+<p><strong>答</strong>：可迭代协议：对象实现 <a href="">Symbol.iterator</a> 返回带 next() 的迭代器，next 返回 { value, done }——for-of、展开、解构都吃这个协议。生成器 function* 遇 yield 暂停、next() 恢复并传值进去；用途：惰性序列、状态机、异步流程控制的历史方案（现多被 async/await 取代）。</p>
+<h3 id="sec-27">Q25 ⭐ Proxy 和 Reflect 是干嘛的？</h3>
+<p><strong>答</strong>：Proxy 能拦截对目标对象的基本操作（get/set/has/deleteProperty/apply 等 13 种），Vue3 响应式就是 Proxy 版：get 里收集依赖、set 里触发更新，还能拦截新增属性和数组索引（Object.defineProperty 做不到，所以要 $set）；Reflect 是把对象操作的默认行为标准化，方法名和 Proxy 拦截器一一对应，拦截器里调 Reflect 保证默认行为不丢（比如 set 返回布尔、处理 receiver）。</p>
+<h3 id="sec-28">Q26 可选链和空值合并？</h3>
+<p><strong>答</strong>：a?.b 短路取值，null/undefined 直接返回 undefined 不报错（也支持 a?.() 调用、a?.[k] 取值）；?? 只有左边是 null/undefined 才取右边，和 || 的区别是不把 0、''、false 当空值——默认值场景基本都该用 ??。注意不能混用 ?? 和 || 不加括号。</p>
+<h3 id="sec-29">Q27 数组高频 API 有哪些？哪些会改原数组？</h3>
+<p><strong>答</strong>：改变原数组的：push/pop/shift/unshift/splice/sort/reverse/fill；不改变的：map/filter/reduce/find/findIndex/some/every/flat/flatMap/slice/concat。reduce 是万能折叠，能实现多数遍历类 API；sort 默认按字符串比较，数字要传 (a,b)=&gt;a-b。纯函数意识：React/Vue 里改数组必须用不可变方式（filter、[...arr, x]）触发更新。</p>
+<h3 id="sec-30">Q28 说说常用的 ES2020+ 新特性？</h3>
+<p><strong>答</strong>：ES2020：可选链 ?.、空值合并 ??、BigInt、globalThis、Promise.allSettled、动态 import()；ES2021：String.replaceAll、Promise.any、逻辑赋值运算符（a ||= b）；ES2022：类字段、私有字段 #x、顶层 await、Object.hasOwn、at()（负索引）；ES2023：数组 findLast/toSorted/toReversed（不可变副本方法，React 改状态很好用）。</p>
+<hr>
+<h2 id="sec-31">三、CSS</h2>
+<h3 id="sec-32">Q29 ⭐ 盒模型？box-sizing 干什么用？</h3>
+<p><strong>答</strong>：标准盒模型 width = content；IE（border-box）width = content + padding + border。box-sizing: border-box 让宽高写多少就是多少，布局时不会被 padding/border 撑开，现代开发通常全局 * { box-sizing: border-box }。面试常追问：margin 不算在盒内、相邻 margin 会折叠（父子间、兄弟间，触发条件是垂直方向且中间无分隔）。</p>
+<h3 id="sec-33">Q30 ⭐ BFC 是什么？怎么触发？有什么用？</h3>
+<p><strong>答</strong>：块级格式化上下文，一块独立渲染区域，内部布局不影响外部。触发条件：根元素、float 非 none、position: absolute/fixed、display: inline-block/flow-root、overflow 非 visible（hidden/auto）。用途：清除浮动（父元素 BFC 包住浮动子元素）、阻止 margin 折叠（两个相邻块分属不同 BFC）、双栏布局自适应（侧栏 float + 主栏 BFC 不与浮动重叠）。最干净的触发方式是 display: flow-root。</p>
+<h3 id="sec-34">Q31 层叠上下文是什么？z-index 为什么会失效？</h3>
+<p><strong>答</strong>：决定元素垂直叠放顺序的三维概念。规则：同一层叠上下文内比较，z-index 越大越靠上；创建上下文的条件：position 非 static 且 z-index 非 auto、opacity &lt; 1、transform/filter、flex 子项 z-index 非 auto、isolation: isolate 等。z-index「失效」常见原因：父元素有 transform/opacacity 形成了新上下文，把子元素的大 z-index 锁死在了父级层面——解法是调整父级层级或去掉触发属性。z-index: 9999 治标不治本，先找上下文层级问题。</p>
+<h3 id="sec-35">Q32 ⭐ 水平垂直居中有哪些方案？</h3>
+<p><strong>答</strong>：万能首选 flex：父 display:flex + justify-content:center + align-items:center；绝对定位 + margin:auto（top/left/right/bottom 全 0 + 定宽高）或 transform: translate(-50%,-50%)（不用知道尺寸，推荐）；grid：place-items: center 一行搞定；单行文本 line-height。移动端老项目里 flex 兼容写法（旧 flexbox）已经不用记了。</p>
+<h3 id="sec-36">Q33 Flex 常用属性？flex:1 是什么意思？</h3>
+<p><strong>答</strong>：容器：justify-content（主轴对齐）、align-items（交叉轴）、flex-wrap、gap、flex-direction。子项三件套：flex-grow（有剩余分多少）、flex-shrink（超出缩多少）、flex-basis（基础尺寸）。flex:1 是 flex: 1 1 0%，表示基准 0、平均分配剩余空间；flex:auto 是 1 1 auto 基于内容分。flex-shrink 默认 1，想要固定不缩写 flex-shrink: 0——「元素被压缩」多半是忘了它。</p>
+<h3 id="sec-37">Q34 Grid 什么时候用？</h3>
+<p><strong>答</strong>：二维布局（行列同时控制）：整页 dashboard、卡片瀑布（grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) 自适应列数）、表单对齐。常用：gap、grid-template-areas（命名区域）、place-items。经验：一维排布用 flex，二维结构用 grid，嵌套混用是常态。</p>
+<h3 id="sec-38">Q35 position 的各个值？sticky 怎么用？</h3>
+<p><strong>答</strong>：static 默认；relative 相对自身原位偏移、不脱离文档流；absolute 相对最近的定位祖先（非 static）脱离文档流；fixed 相对视口（父级有 transform 时会相对父级——经典坑）；sticky 粘性定位：在阈值范围内按 relative 走，滚过阈值就「粘」在视口上，需要指定 top/bottom 之一，常见于表头吸顶、Tab 栏。父元素 overflow: hidden/auto 会让 sticky 失效（滚动容器不对）。</p>
+<h3 id="sec-39">Q36 ⭐ 隐藏元素有哪几种方式？有什么区别？</h3>
+<p><strong>答</strong>：display: none——不渲染、脱离文档流、不触发过渡、子孙无法救回；visibility: hidden——占位但不可见、不响应事件、可继承可被子元素恢复、参与过渡（配 transition opacity）；opacity: 0——占位且透明、仍可响应点击事件（安全上要注意）、可以过渡；content-visibility/hidden 属性、视觉上移出屏幕（如 left: -9999px）用于 SEO 场景。需要无障碍时注意：display:none 内容对读屏不可见，opacity:0 可见。</p>
+<h3 id="sec-40">Q37 rem、em、vw/vh 各是什么？移动端怎么适配？</h3>
+<p><strong>答</strong>：em 相对父元素 font-size；rem 相对根元素 font-size（html { font-size }），整体缩放一改全改；vw/vh 视口宽高的 1%；dvh/svh 解决移动端地址栏伸缩问题。适配方案主流两种：viewport meta + rem（flexible 方案，动态设根 font-size）或 vw 直接映射设计稿；大屏项目也常用 scale 整体缩放。字体是否跟着缩放有争议，可用 clamp() 做流式字号。</p>
+<h3 id="sec-41">Q38 响应式布局方案有哪些？</h3>
+<p><strong>答</strong>：媒体查询 @media 按断点切样式；flex/grid 弹性布局自适应；容器查询 @container（组件级响应式，适合组件库）；rem/vw 流式单位。工程实践：移动端优先（min-width 递增写断点）、断点不要太多（常用 640/768/1024/1280）、配合 clamp() 做流式中间态。图片响应式：srcset + sizes。</p>
+<h3 id="sec-42">Q39 animation 和 transition 的区别？</h3>
+<p><strong>答</strong>：transition 需要触发（状态变化，如 hover/类名切换），只能定义起止两态，适合交互反馈；animation 用 @keyframes 可定义多帧，能自动播放、循环、暂停，适合加载动画、轮播。性能：只过渡 transform/opacity 走合成器不触发重绘；改 width/left 会回流，尽量别做。配 will-change 提示浏览器提前建层，但别滥用。</p>
+<h3 id="sec-43">Q40 ⭐ 浏览器怎么渲染页面？为什么 transform 性能好？</h3>
+<p><strong>答</strong>：流程：解析 HTML 出 DOM、CSS 出 CSSOM → 合成渲染树 → 布局（计算几何）→ 分层与绘制 → 合成显示。改几何属性（width/top）触发回流（重排），代价大；改颜色等触发重绘；transform/opacity 只在合成层处理，不回流不重绘，GPU 直接合成——所以动画首选这两个属性，translate 代替 top/left，scale 代替宽高。常见优化：动画元素提升独立层（will-change: transform）、避免逐帧读写布局属性造成强制同步布局。</p>
+<h3 id="sec-44">Q41 CSS 变量怎么用？暗黑模式怎么实现？</h3>
+<p><strong>答</strong>：--color: xxx 定义（作用域内），var(--color, fallback) 使用，JS 可通过 getPropertyValue/setProperty 动态改。暗黑模式主流做法：全部颜色抽成变量，:root 定义亮色，html.dark 或 @media (prefers-color-scheme: dark) 覆盖变量，组件里只用变量——改主题就是切一个类或跟系统，不用动组件。我们项目里的 --wz-* token 就是这套思路。</p>
+<h3 id="sec-45">Q42 移动端 1px 边框问题是什么？怎么解决？</h3>
+<p><strong>答</strong>：物理像素比（DPR）问题：CSS 的 1px 在 DPR=2/3 的屏幕上是 2/3 个物理像素，显得粗。方案：transform: scale(0.5) 伪元素缩放（兼容好，常用）；border-image 或 SVG 描边；媒体查询按 DPR 给不同 border 宽度；viewport 缩放方案（整个页面 rem+缩放，侵入性强）。实践中伪元素 scale 是主流。</p>
+<h3 id="sec-46">Q43 CSS 选择器优先级怎么算？</h3>
+<p><strong>答</strong>：(内联, id, 类/属性/伪类, 元素/伪元素) 四位逐位比较。!important 最高但要少用；内联 1000、id 100、类 10、元素 1。同权重后写的赢。继承的属性没有优先级可言（任何直接命中选择器都覆盖继承值）。工程建议：控制嵌套深度（别超过 3 层），层级越深优先级越难管理。</p>
+<h3 id="sec-47">Q44 文本溢出省略怎么写？</h3>
+<p><strong>答</strong>：单行：overflow: hidden; white-space: nowrap; text-overflow: ellipsis;（三件套，通常还要限宽）。多行：display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;（WebKit 私有但全浏览器都支持）。父容器 min-width: 0：flex 子项里的省略不生效多半是它（flex 子项默认 min-width: auto 不会收缩到内容以下）。</p>
+<hr>
+<h2 id="sec-48">四、浏览器原理与安全</h2>
+<h3 id="sec-49">Q45 ⭐ 从输入 URL 到页面展示发生了什么？</h3>
+<p><strong>答</strong>：URL 解析/DNS 缓存与解析 → TCP 三次握手（HTTPS 再加 TLS 握手）→ 发 HTTP 请求 → 服务器处理返回响应 → 浏览器解析：HTML 建 DOM、CSS 建 CSSOM → 渲染树 → 布局绘制 → JS 执行（可能阻塞解析）。追问版还要讲缓存查找（强缓存→协商缓存）、重定向、预加载。回答技巧：按「网络层 → 渲染层」两段讲，每段挑重点。</p>
+<h3 id="sec-50">Q46 ⭐ 浏览器存储方案有哪些？怎么选？</h3>
+<p><strong>答</strong>：cookie：4KB、每次请求自动带上、可设过期，用于会话标识（现代多用 token + header，cookie 渐退）；localStorage：5-10MB、持久、同源共享、只存字符串，适合主题偏好、token（有 XSS 风险权衡）；sessionStorage：同 localStorage 但会话级（标签页独立）；IndexedDB：大容量异步数据库，适合离线应用、结构化大数据。选型原则：随请求走的用 cookie，持久小数据 localStorage，大/结构化数据 IndexedDB。</p>
+<h3 id="sec-51">Q47 ⭐ 跨域是什么？主流解决方案？</h3>
+<p><strong>答</strong>：浏览器同源策略限制：协议+域名+端口任一不同即跨域，XHR/fetch 默认被拦。方案：①CORS（主流）：服务端返回 Access-Control-Allow-Origin 等头，复杂请求（非 GET/POST HEAD、带自定义头）会先发 OPTIONS 预检，带 cookie 需要 credentials 且 Allow-Origin 不能为 *；②开发环境 proxy：Vite/webpack devServer 代理转发（生产 nginx 反向代理同理）；③JSONP（历史方案，只能 GET）；④postMessage 跨窗口；⑤WebSocket 不受同源限制。本质记住：跨域是浏览器行为，服务器之间通信没有跨域。</p>
+<h3 id="sec-52">Q48 ⭐ XSS 和 CSRF 是什么？怎么防？</h3>
+<p><strong>答</strong>：XSS 跨站脚本：攻击者把 JS 注入页面执行（存储型/反射型/DOM 型）。防御：输出转义（默认不信任用户输入）、CSP 内容安全策略、Vue/React 默认转义插值（v-html/dangerouslySetInnerHTML 是例外）、HttpOnly cookie 防 token 被 JS 读。CSRF 跨站请求伪造：利用浏览器自动带 cookie 的特性，在第三方页面伪造请求。防御：CSRF Token（服务端校验）、SameSite cookie（Strict/Lax）、关键操作二次验证、校验 Origin/Referer。一句话：XSS 信任了用户的输入，CSRF 信任了浏览器带的凭证。</p>
+<h3 id="sec-53">Q49 script 标签的 defer 和 async 区别？</h3>
+<p><strong>答</strong>：默认：script 阻塞 HTML 解析，下载+执行完才继续；async：下载不阻塞，下载完立即执行（会阻塞解析），执行顺序不保证——适合独立脚本（统计）；defer：下载不阻塞，DOM 解析完后按顺序执行（DOMContentLoaded 前）——适合依赖 DOM 或有顺序的应用脚本。ESM 默认等同 defer。最佳实践：body 底部 + defer，或 modern 直接 module。</p>
+<h3 id="sec-54">Q50 ⭐ 浏览器回流（重排）和重绘的区别？怎么减少？</h3>
+<p><strong>答</strong>：回流：几何属性变化（宽高、位置、字体大小）需要重新计算布局，代价高；重绘：仅视觉属性（颜色、可见性）不涉及布局。减少办法：批量改样式（一次改 class 或 cssText，别循环改 style）、用 transform 代替改变位置尺寸、避免逐帧读写交替（读 offsetTop 会强制同步布局）、用 documentFragment/离屏 DOM 批量插入、动画元素提升合成层。Vue/React 的虚拟 DOM 本质也是为了减少无谓的 DOM 操作和回流。</p>
+<h3 id="sec-55">Q51 什么是浏览器的同源策略？哪些请求不受限制？</h3>
+<p><strong>答</strong>：协议+域名+端口都相同才算同源；限制：Cookie/LocalStorage/IndexedDB 读取、DOM 访问（iframe 跨源不可见内容）、XHR/fetch 响应读取。不受限制的：img/script/link 标签加载（这就是 JSONP 的原理）、CSS、form 提交、WebSocket。目的：隔离不同站点的数据，防 XSS 横向越权。File 协议（本地文件）下 Origin 是 null，跨域行为更严。</p>
+<h3 id="sec-56">Q52 浏览器事件机制？事件委托是什么？</h3>
+<p><strong>答</strong>：三个阶段：捕获（window 往下）→ 目标 → 冒泡（往上）。addEventListener 第三个参数控制捕获/冒泡阶段监听。stopPropagation 阻断传播，preventDefault 阻止默认行为（如 a 跳转），passive: true 提升滚动性能（承诺不调 preventDefault）。事件委托：利用冒泡把子元素事件统一绑在父元素上，e.target 判定来源——好处是省监听器、动态子元素无需重绑；注意 stopPropagation 会打断委托。</p>
+<h3 id="sec-57">Q53 iframe 有什么问题？什么场景还在用？</h3>
+<p><strong>答</strong>：问题：阻塞主页面 load、SEO 不友好、内存开销大、跨源通信麻烦（postMessage）、样式无法穿透（CSS 变量也传不进去，除非同源）、移动端弹层会被 iframe 遮挡（airspace）。仍在用的场景：微前端隔离沙箱（qiankun 的 JS 沙箱备选）、富文本编辑器（contenteditable 的 iframe 方案）、三方嵌入（支付/地图/客服）、我们电子签项目里 iframe srcdoc 方案就是典型。</p>
+<h3 id="sec-58">Q54 什么是 CSR 和 SSR？各有什么优劣？</h3>
+<p><strong>答</strong>：CSR 客户端渲染：返回空壳 HTML + JS 执行生成内容——开发体验好、页面切换快，但首屏慢、SEO 弱；SSR 服务端渲染：服务器吐出完整 HTML——首屏快、SEO 好，但服务器压力大、开发要考虑生命周期/水合（hydration）。折中：SSG 静态生成（内容不常变）、ISR 增量再生。Next.js/Nuxt 是主流 SSR 框架。回答时结合自己项目说明「什么时候需要 SSR」比背概念加分。</p>
+<hr>
+<h2 id="sec-59">五、网络与 HTTP</h2>
+<h3 id="sec-60">Q55 ⭐ 常见 HTTP 状态码？</h3>
+<p><strong>答</strong>：2xx：200 成功、204 无内容、206 断点续传；3xx：301 永久重定向（SEO 权重转移）、302 临时、304 协商缓存命中；4xx：400 参数错、401 未认证（登录失效）、403 已认证无权限、404 不存在、429 请求过多；5xx：500 服务器错、502 网关收到无效响应（后端挂了）、504 网关超时。面试常问 401/403 区别（没登录 vs 没权限）和 502/504 区别。</p>
+<h3 id="sec-61">Q56 ⭐ HTTP 缓存：强缓存和协商缓存？</h3>
+<p><strong>答</strong>：强缓存：浏览器直接用本地副本不发请求，响应头 Cache-Control（max-age、no-cache「可存但要验证」、no-store「完全不存」、private/public）优先于 Expires（绝对时间，已过时）；强缓存过期后走协商缓存：带 If-None-Match（对应 ETag，内容指纹，优先）或 If-Modified-Since（对应 Last-Modified 时间）问服务器，没变回 304 用本地。实践：HTML 用 no-cache 保证入口新鲜，带 hash 的静态资源 max-age 一年——改版本靠文件名变。</p>
+<h3 id="sec-62">Q57 HTTP1.1 / HTTP2 / HTTP3 的区别？</h3>
+<p><strong>答</strong>：1.1：文本协议、队头阻塞（同域名 6 个 TCP 连接限制，keep-alive 复用但响应必须按序）、keep-alive 长连接；2：二进制分帧、多路复用（一个连接并行多个流，解决 HTTP 层队头阻塞）、头部压缩 HPACK、服务器推送；3：基于 QUIC（UDP），解决 TCP 层队头阻塞（丢包只影响自己的流）、0-RTT 握手更快、连接迁移（换网络不掉线）。Nginx/CDN 早已支持 2/3，前端几乎零成本受益。</p>
+<h3 id="sec-63">Q58 ⭐ HTTPS 的加密过程？</h3>
+<p><strong>答</strong>：TCP 握手后 TLS 握手：客户端发随机数+支持的加密套件 → 服务端返回证书（含公钥）+随机数 → 客户端验证证书链（CA 签名、域名、有效期），再生成预主密钥用公钥加密发过去 → 双方用三个随机数算出会话密钥，之后对称加密通信。核心思想：非对称加密交换密钥，对称加密传输数据（性能）。TLS 1.3 简化为 1-RTT。证书验证失败场景：自签、过期、域名不匹配、中间人。</p>
+<h3 id="sec-64">Q59 TCP 三次握手、四次挥手为什么是这些次数？</h3>
+<p><strong>答</strong>：三次握手：确认双方收发能力都正常（两次不够——服务端无法确认自己发的包客户端收到了），同步初始序列号。四次挥手：TCP 全双工，两个方向分别关闭；多一次是因为服务端收到 FIN 时可能还有数据没发完，所以 ACK 和 FIN 分开发。TIME_WAIT 等 2MSL：确保最后的 ACK 送达、让旧报文自然消亡。前端角度记住结论即可：连接建立成本高，所以要 keep-alive/长连接/WebSocket。</p>
+<h3 id="sec-65">Q60 WebSocket 和轮询、SSE 的区别？各自场景？</h3>
+<p><strong>答</strong>：轮询：定时发请求，简单但延迟高浪费资源；长轮询：服务端挂住请求直到有数据，减少空轮询但连接管理复杂；SSE：服务器单向推送，基于 HTTP（EventSource），文本流、自动重连、简单——适合通知、进度、AI 流式输出；WebSocket：独立协议全双工、二进制支持、需要服务端实现心跳——适合聊天、协同、实时行情。选型：只需要服务器→客户端就 SSE（HTTP 生态友好），双向才 WebSocket。我们项目里 ERP 用 WebSocket 心跳重连、FMT 用 SSE 传训练进度就是这个取舍。</p>
+<h3 id="sec-66">Q61 什么是 CDN？为什么快？</h3>
+<p><strong>答</strong>：内容分发网络：静态资源缓存到全球边缘节点，用户就近访问。快的原因：物理距离短、减少源站压力、DNS 智能调度。缓存命中流程：浏览器 → 边缘节点（有缓存直接回，带 X-Cache: HIT）→ 回源。前端相关：静态资源上 CDN + 强缓存 + 文件名 hash；打包 publicPath 指向 CDN 域名；注意 cookie 隔离（独立域名不带主站 cookie 减小请求头）。</p>
+<h3 id="sec-67">Q62 从输入请求发出到收到响应，前端能做哪些网络优化？</h3>
+<p><strong>答</strong>：减少请求：合并小文件、雪碧图（历史）、按需加载/路由懒加载、接口合并 BFF；加速传输：gzip/brotli 压缩、HTTP2、CDN、预加载（preload/prefetch/dns-prefetch/preconnect）；缓存策略：强缓存+hash（Q56）；减小体积：tree-shaking、代码分割、图片压缩/WebP/AVIF、字体子集化；体验兜底：骨架屏、PWA 离线缓存、弱网重试。回答时按「请求次数 → 请求体积 → 并发与缓存」三层讲最有条理。</p>
+<h2 id="sec-68">六、Vue</h2>
+<h3 id="sec-69">Q63 ⭐ Vue2 和 Vue3 的响应式原理有什么区别？</h3>
+<p><strong>答</strong>：Vue2 用 <code>Object.defineProperty</code> 劫持 getter/setter：不能监听属性新增/删除（所以要 <code>Vue.set/delete</code>）、数组下标和 length 改不了（重写了 7 个数组方法）、初始化时递归整棵对象性能差。Vue3 改用 <code>Proxy</code>：代理整个对象，新增/删除/数组下标/length 全都能监听，惰性代理（访问到嵌套对象才深层转换，初始化开销小），还支持 Map/Set。代价是 Proxy 无法 polyfill 到 IE11。配套 API 也变了：Vue3 用 <code>ref/reactive/computed/watchEffect</code>，ref 处理基础类型要 <code>.value</code>，reactive 代理对象。追问点：ref 为什么需要 .value——因为基础类型没法被 Proxy 代理，只能包一层对象，同时靠 .value 在编译/运行期收集依赖实现响应式。</p>
+<h3 id="sec-70">Q64 ⭐ 虚拟 DOM 是什么？Vue 的 diff 算法讲一下。</h3>
+<p><strong>答</strong>：虚拟 DOM 是用 JS 对象描述真实 DOM 树，状态变化后先在新旧 vdom 之间 diff，再最小化更新真实 DOM，避免全量重排重绘。Vue 的 diff（patch 过程）只做同层比较，不同层直接重建；同层比较时：节点类型不同直接替换；相同则复用并更新 props/children。children diff 核心是双端对比 + 最长递增子序列（Vue3）：新前旧前、新后旧后、新后旧前、新前旧后四次头尾指针对比，处理完再对剩余乱序部分，用最长递增子序列找出不需要移动的节点，只移动其余的——把 DOM 移动次数降到最少。Vue3 还加了静态提升（静态节点只创建一次）、patchFlag（编译期标记动态部分，diff 时跳过静态内容）、块树 Block Tree 优化。</p>
+<h3 id="sec-71">Q65 ⭐ key 的作用是什么？为什么不建议用 index 做 key？</h3>
+<p><strong>答</strong>：key 是 vnode 的身份标识，diff 时靠它判断节点是否可复用、该移动还是该重建。用 index 当 key 的问题：列表中间插入/删除时，后面所有节点的 index 都变了，Vue 会错误复用节点导致状态错乱（比如带输入框的列表，输入内容会串行），并且把就地复用变成大量更新。正确做法：用数据的唯一稳定 id；确实无增删的纯展示静态列表用 index 才可接受。追问点：「就地复用」策略——不设 key 时 Vue 默认就地更新内容最小化，但依赖子组件状态的场景会出问题。</p>
+<h3 id="sec-72">Q66 ⭐ computed 和 watch 的区别？使用场景？</h3>
+<p><strong>答</strong>：computed：计算属性，基于依赖缓存，依赖不变不重新计算，多个组件/多处使用只算一次；必须同步返回值；适合模板派生数据（过滤、格式化、拼接）。watch：侦听器，监听数据变化执行副作用（异步请求、操作 DOM、调方法），无缓存、可以异步；适合「数据变了要做什么」而不是「数据是什么」。常见追问：①watch 监听对象要 deep:true 或监听 getter 函数；②watchEffect 立即执行自动收集依赖，不用写 immediate；③computed 里不能写异步逻辑；④computed setter（get/set）可以双向派生。</p>
+<h3 id="sec-73">Q67 ⭐ v-if 和 v-show 的区别？</h3>
+<p><strong>答</strong>：v-if 是真正的条件渲染，false 时元素不存在于 DOM（Vue3 会留注释占位），切换有真实创建/销毁开销，配套 v-else/v-else-if；惰性——初始为 false 不渲染。v-show 只是切换 CSS <code>display:none</code>，元素始终渲染，初始开销大、切换开销为零。选型：频繁切换用 v-show（tab 切换、折叠面板），条件很少变或初始不渲染用 v-if（权限块、弹窗内容）。延伸：v-if 和 v-for 不要同时用于同一元素（Vue3 中 v-if 优先级更高，可能访问不到循环变量，Vue2 中 v-for 优先）。</p>
+<h3 id="sec-74">Q68 ⭐ Vue 组件通信有哪些方式？（至少说出 6 种）</h3>
+<p><strong>答</strong>：①props / emit：父子标准流；②v-model：父子双向（Vue3 是 modelValue prop + update:modelValue 事件，可多个 v-model）；③ref + defineExpose：父拿子实例直接调方法；④provide / inject：跨层级注入，适合主题、国际化这类深层依赖；⑤EventBus / mitt：任意组件事件总线，小型项目或解耦场景；⑥Pinia 全局状态：跨页面跨组件共享；⑦$attrs：父传给孙的透传；⑧slot 作用域插槽：子传父渲染数据。按关系选：父子 props/emit，爷孙 attrs 或 provide，任意组件 Pinia/mitt。实战强调：不要什么都塞 Pinia，组件局部状态留在组件里。</p>
+<h3 id="sec-75">Q69 ⭐ Vue3 生命周期有哪些？setup 里怎么用？</h3>
+<p><strong>答</strong>：setup 替代了 beforeCreate/created（setup 本身就在它们时机执行）。常用的：onMounted（DOM 就绪、发请求、初始化第三方库）、onUpdated（响应式更新后，避免在里面改状态死循环）、onUnmounted（清理定时器、事件监听、取消订阅）、onBeforeUnmount（清理前的收尾）、onActivated/onDeactivated（keep-alive 组件激活/失活）、onErrorCaptured（错误上报）。写法：<code>import { onMounted } from 'vue'</code> 直接在 setup 里调用注册。口诀：请求放 onMounted，清理放 onUnmounted，缓存组件的刷新逻辑放 onActivated。追问：父组件 mounted 和子组件 mounted 顺序——子先父后。</p>
+<h3 id="sec-76">Q70 ⭐ keep-alive 的原理和使用场景？</h3>
+<p><strong>答</strong>：keep-alive 是抽象组件，缓存组件实例（vnode + instance 存到 Map，配合 LRU 策略，Vue3 默认最多 32 个，超了淘汰最久未用的）。被包裹组件切换时不销毁，触发 activated/deactivated 而不是 mounted/unmounted。属性：include/exclude 按组件名匹配、max 控制缓存数量。场景：列表页 → 详情页 → 返回列表不丢滚动位置和筛选条件（配合路由 meta 标记哪些页面缓存）。坑：缓存组件里的定时器、事件监听要在 deactivated/onUnmounted 处理，否则常驻内存；数据要刷新就放 onActivated 里。</p>
+<h3 id="sec-77">Q71 ⭐ nextTick 是干什么的？原理是什么？</h3>
+<p><strong>答</strong>：Vue 的更新是异步批量的：改数据后 DOM 不会立刻更新，而是把 watcher 推进队列去重后在下个微任务统一 flush。nextTick 就是把回调塞进这个 flush 之后执行，保证拿到的是更新后的 DOM。典型场景：改了数据立刻要读 DOM（滚动到底部、聚焦、测量高度、ECharts resize）。Vue3 里 nextTick 返回 Promise，await nextTick() 即可。追问原理：Vue3 的调度器 scheduler 用 Promise.resolve().then() 把 flush job 排成微任务，nextTick 链在同一个 Promise 链上，所以一定在渲染后执行。</p>
+<h3 id="sec-78">Q72 ⭐ 组合式 API 和选项式 API 怎么选？</h3>
+<p><strong>答</strong>：选项式（data/methods/computed 分块）适合简单组件和学习成本低的场景；组合式（setup 里按逻辑组织）核心优势是<strong>逻辑复用和关注点聚合</strong>：把「一个功能」的响应式数据+计算+副作用收在一起，通过自定义 hooks（composables，如 usePagedList、useTheme）跨组件复用，替代 Vue2 的 mixin（mixin 有命名冲突、来源不明的坑）。大型项目、TypeScript 类型推导、逻辑抽离上组合式全面占优。两者底层是同一套响应式系统，可以共存。我项目里 ERP 移动端的三个公共 composables 就是组合式 API 的落地样本。</p>
+<h3 id="sec-79">Q73 ⭐ Pinia 和 Vuex 的区别？为什么 Pinia 成了官方推荐？</h3>
+<p><strong>答</strong>：①去掉了 mutation，action 里直接改 state（TS 类型友好，样板代码少）；②天然分模块，每个 store 独立，不用 modules 嵌套和命名空间；③完整 TypeScript 推导，不需要 Vuex 那样复杂的类型包装；④支持 $reset、订阅、devtools；⑤体积更小（约 1KB）。核心概念：defineStore(id, () =&gt; { ref 即 state、computed 即 getter、函数即 action })。追问点：state 持久化用 pinia-plugin-persistedstate；storeToRefs 解构保持响应式（直接解构会断开）；action 支持异步直接 async/await。</p>
+<h3 id="sec-80">Q74 v-model 的原理？自定义组件上怎么实现 v-model？</h3>
+<p><strong>答</strong>：本质是语法糖：<code>:modelValue=&quot;x&quot; @update:modelValue=&quot;x = $event&quot;</code>。原生输入框上编译成 <code>:value</code> + <code>@input</code>（checkbox/radio 用 checked + change），<code>.lazy</code> 改监听 change，<code>.number</code> 转数字，<code>.trim</code> 去空格。自定义组件：Vue3 里子组件声明 <code>modelValue</code> prop，emit('update:modelValue', v) 即可支持 v-model；一个组件可以有多个 v-model（<code>v-model:title</code>、<code>v-model:visible</code>，弹窗组件常用）；Vue3.4 之后用 defineModel() 宏一行搞定，内部帮你处理 prop+emit 双向。</p>
+<h3 id="sec-81">Q75 插槽 slot 有哪几种？作用域插槽解决什么问题？</h3>
+<p><strong>答</strong>：①默认插槽：父传内容占位；②具名插槽：v-slot:name 定向填充，布局组件（header/body/footer）常用；③作用域插槽：子组件把内部数据通过插槽 props 传出来，父组件决定怎么渲染——「数据在子、渲染权在父」。典型场景：表格列自定义渲染（el-table-column 的模板）、列表组件把 item 暴露给外部定制 UI。Vue3 写法统一为 v-slot（#default/#header），编译后插槽就是子组件接收的对象属性。追问：作用域插槽为什么能拿到子组件数据——插槽内容在父组件编译但渲染函数在子组件执行时传入参数。</p>
+<h3 id="sec-82">Q76 vue-router 的两种模式？导航守卫流程？</h3>
+<p><strong>答</strong>：hash 模式：URL 带 #，靠 hashchange 监听，不需要服务端配置，兼容到老浏览器；history 模式：HTML5 pushState/replaceState + popstate，URL 干净，但刷新/直接访问深链接时服务端必须回退到 index.html（nginx try_files 或 404 配置），否则 404。导航守卫链路：全局 beforeEach → 路由独享 beforeEnter → 组件内 beforeRouteEnter/Update/Leave → afterEach。典型用法：beforeEach 里做登录态校验和权限路由（白名单 + token 检查 + redirect）；beforeRouteEnter 里做进入页面的数据预取。追问：动态路由 addRoute 用于菜单权限；路由懒加载 () =&gt; import() 做代码分割。</p>
+<h3 id="sec-83">Q77 Vue 项目你会做哪些性能优化？</h3>
+<p><strong>答</strong>：①加载层：路由懒加载、组件异步 defineAsyncComponent、大库按需引入（Element Plus 自动导入）、CDN + 强缓存 + hash；②渲染层：v-for 加稳定 key、大列表虚拟滚动（vueuse 的 useVirtualList）、v-show/v-if 选型、shallowRef/ref shallow 避免大对象深度响应式、静态内容 v-memo/v-once；③数据层：请求防抖节流、缓存字典接口（我们字典单例缓存就是案例）、computed 缓存派生数据；④包体积：bundle 分析、tree-shaking、图片压缩、组件库按需；⑤体验：骨架屏、keep-alive 保持列表态。回答时带上真实数字更有说服力（如主包 2123→1516KB）。</p>
+<hr>
+<h2 id="sec-84">七、React</h2>
+<h3 id="sec-85">Q78 ⭐ 讲讲 Fiber 架构，React 为什么要有它？</h3>
+<p><strong>答</strong>：React15 的递归 diff 是同步不可中断的，组件树大时一次性占住主线程，掉帧卡顿。React16 重构为 Fiber：把渲染工作拆成一个个可中断的小单元（Fiber 节点即虚拟 DOM 节点 + 调度信息），用链表结构（child/sibling/return）代替树递归。协调阶段（reconciliation，diff 算变化）可中断可恢复，提交阶段（commit，改真实 DOM）同步不可中断（避免用户看到半成品）。调度器按优先级处理：用户交互 &gt; 离散事件 &gt; 过渡更新，低优先级任务让路给高优先级。时间切片（time slicing）+ requestIdleCallback/MessageChannel 思想实现了并发渲染，这是 useTransition/startTransition 的底层基础。</p>
+<h3 id="sec-86">Q79 React 的 diff 策略是什么？和 Vue 有什么区别？</h3>
+<p><strong>答</strong>：三大假设：①不同类型的元素产生不同的树，类型变了直接销毁重建子树；②同层比较，不跨层移动（跨了就重建）；③通过 key 标识同列表中的元素，key 稳定可复用。所以列表渲染必须 key，且忌讳用 index（插入删除导致错乱，同 Vue）。区别：React16 前 diff 是同步递归；Vue3 是双端 + 最长递增子序列，移动优化更细；React Fiber 从头单向遍历 + 可中断调度，用「跳过工作」的思路优化。共同点都是同层比较 + key 复用。</p>
+<h3 id="sec-87">Q80 ⭐ Hooks 的原理是什么？为什么不能写在条件语句里？</h3>
+<p><strong>答</strong>：Hooks 是靠调用顺序实现的链表：每个组件实例（Fiber 节点）上有一个 hooks 链表（memoizedState），每次 render 按调用顺序依次取/存。useState 本质就是在链表上存 state 和 queue，setState 触发调度重新 render。正因为按顺序匹配，如果写在 if/loop 里，某次渲染条件不满足跳过了一个 hook，链表顺序错位，后面的 hook 全部串位，状态就乱了——所以规则是「只在最顶层调用、只在 React 函数里调用」（eslint-plugin-react-hooks 强制校验）。追问 useState 初始值性能：传函数惰性初始化，只在首次 render 执行。</p>
+<h3 id="sec-88">Q81 ⭐ useMemo、useCallback、memo 分别解决什么问题？</h3>
+<p><strong>答</strong>：useMemo(fn, deps)：缓存计算结果，依赖不变不重算——昂贵计算或保持引用稳定。useCallback(fn, deps)：缓存函数引用，本质 useMemo(() =&gt; fn, deps) 的语法糖——防止传给子组件的回调每次都是新函数。memo(Comp)：子组件浅比较 props，全相同才跳过重渲染——三者配合：父组件用 useCallback 稳定回调 + useMemo 稳定对象/数组，子组件用 memo 包裹，才真正减少无效渲染。提醒：不是所有地方都要包，测量确认有性能问题再用，滥用反而增加比较开销和代码复杂度。</p>
+<h3 id="sec-89">Q82 ⭐ useEffect 的执行时机和清理函数？和 useLayoutEffect 区别？</h3>
+<p><strong>答</strong>：useEffect(fn, deps)：render 完成且浏览器绘制后异步执行；deps 数组控制是否重执行（空数组=仅挂载时；不传=每次渲染后）。返回的函数是清理函数，下次 effect 执行前和组件卸载时调用——用于清定时器、退订事件、取消请求（AbortController）。这是「副作用生命周期」思维，对应 class 组件的 componentDidMount + componentDidUpdate + componentWillUnmount 三合一。useLayoutEffect：DOM 变更后、浏览器绘制前同步执行——需要在绘制前测量/修改 DOM（如防闪烁的位置计算）才用，会阻塞绘制，默认用 useEffect。追问：严格模式开发环境 effect 会挂载-卸载-再挂载跑两遍，专门暴露漏写清理函数的问题。</p>
+<h3 id="sec-90">Q83 ⭐ 受控组件和非受控组件的区别？</h3>
+<p><strong>答</strong>：受控：表单值由 React state 驱动（value + onChange），数据流单向可控，可即时校验/联动/格式化，是默认推荐。非受控：值存在 DOM 内部，用 ref 在需要时读取（defaultValue + inputRef），不监听每次输入，适合文件上传（file 必须非受控）、富文本、高频输入性能敏感场景。混合方案：非受控 + 在 onBlur 校验。我们项目表单统一受控（表单库内部管理），文件类用非受控。追问：为什么 onChange 里直接改 state 不 render 就丢输入——React 认为受控组件 value 必须来自 state，state 不变 DOM 也不变。</p>
+<h3 id="sec-91">Q84 ⭐ React 的状态管理方案怎么选？（Redux Toolkit / Zustand / Context）</h3>
+<p><strong>答</strong>：①Context：React 内置，适合低频全局数据（主题、语言、当前用户），但有性能坑——Provider 的 value 变了所有消费组件重渲染，要拆分 Context 或 useMemo 包 value，不适合高频更新；②Redux Toolkit（RTK）：单向数据流 store → dispatch(action) → reducer 纯函数 → 新 state，createSlice 免样板，中间件（thunk）处理异步，devtools 时间旅行，适合大型团队强规范项目；③Zustand/Jotai：轻量原子化，hook 直接 useStore，无需 Provider 包裹，选择器订阅只重渲染用到的组件，中小项目新宠。我用过的：vcode 用户中心 RTK（用户态+配置）+ TanStack Query（服务端状态），ERP 系 Vue 侧 Pinia。核心观点：服务端缓存状态交给 TanStack Query/SWR，客户端全局状态才用状态库，别把接口数据全塞 Redux。</p>
+<h3 id="sec-92">Q85 HOC、render props、自定义 Hooks 三种复用方式对比？</h3>
+<p><strong>答</strong>：HOC（高阶组件）：接收组件返回增强组件，如 React.memo、Redux 的 connect；缺点是嵌套地狱、props 来源不直观、ref 转发麻烦。render props：通过 prop 传函数复用渲染逻辑，灵活但嵌套深、this 绑定问题（class 时代产物）。自定义 Hooks：逻辑复用首选——状态+副作用打包成函数，无嵌套、天然 TS 支持、来源清晰（useXxx 命名约定）。现代 React 生态基本统一到自定义 Hooks + 内置 Hooks 组合，HOC 仅在组件增强场景残留（memo、forwardRef）。</p>
+<h3 id="sec-93">Q86 React 项目你会做哪些性能优化？</h3>
+<p><strong>答</strong>：①渲染层：组件 memo、useMemo/useCallback 稳定引用、状态下放（把频繁变化的状态放到最小子树）、列表虚拟滚动（react-window/virtuoso）、避免在 render 里创建新对象/函数；②调度层：startTransition 包非紧急更新（搜索筛选）、useDeferredValue 延迟派生、Suspense 分段加载；③加载层：React.lazy + Suspense 路由级代码分割、图片懒加载、预加载关键路由（webpack prefetch）；④数据层：TanStack Query 缓存+去重+后台刷新，替代手写 loading 态；⑤工具：React DevTools Profiler 定位慢组件、why-did-you-render 找多余渲染。实战口径：先测量再优化，Profiler 录制对比 commit 耗时。</p>
+<h3 id="sec-94">Q87 React 19 有哪些新特性？</h3>
+<p><strong>答</strong>：①Actions：form action 属性直接接异步函数 + useActionState/useFormStatus 管理表单提交状态（pending/结果），乐观更新 useOptimistic；②use() API：在组件/钩子里直接读 Promise 和 Context（可配合 Suspense，条件调用也不违规）；③ref 成为普通 prop：函数组件不再需要 forwardRef；④ref 回调支持清理函数；⑤文档元数据提升：组件里直接写 &lt;title&gt;/&lt;meta&gt; 自动挂到 head；⑥资源预加载 API（preload/preinit）；⑦Server Components/Server Actions 稳定（配合 Next.js App Router）。我产线就在用 React19 + Next.js，能讲出 useActionState 和 useFormStatus 在表单里的实际用法最好。</p>
+<h3 id="sec-95">Q88 Next.js 的 SSR/SSG/ISR 区别？什么场景用什么？</h3>
+<p><strong>答</strong>：CSR：纯客户端渲染，白屏后水合，SEO 弱；SSR（getServerSideProps / App Router 的动态渲染）：每次请求服务端出完整 HTML，首屏快、SEO 好，适合个性化、实时数据页面（用户中心、搜索结果）；SSG（getStaticProps / generateStaticParams）：构建时生成静态 HTML，CDN 直接发，最快，适合营销页、文档、博客；ISR：静态页增量再生，带 revalidate 过期时间，兼顾静态速度和数据新鲜度（商品详情、资讯列表）。App Router 时代：默认 Server Component，'use client' 标记客户端组件；Server Actions 直接在组件里写服务端函数免接口层。我在 vcode 用户中心用了 Next.js SSR（登录态+数据页 SEO 与首屏兼顾），官网 chess.zserver.online 用 SSG。追问：水合（hydration）是什么——服务端 HTML 先渲染，客户端 JS 接管绑定事件的过程，期间交互不一致会报 hydration mismatch。</p>
+<h2 id="sec-96">八、TypeScript</h2>
+<h3 id="sec-97">Q89 ⭐ TypeScript 解决什么问题？any、unknown、never 的区别？</h3>
+<p><strong>答</strong>：TS 是 JS 的静态类型超集，编译期查错（空值访问、参数类型错）、IDE 智能提示、重构信心（改一处全链路报错）、大团队协作的隐式契约。三个特殊类型：any：放弃类型检查，传染性强，等于关掉 TS；unknown：类型安全的 any——接收任意值但使用前必须收窄（typeof/类型判断），函数入参宽松接收用它；never：永不存在的类型——抛错、死循环的返回值，用于穷举检查（switch 处理完所有联合类型成员后 default 收窄为 never，新增成员时编译报错提醒）。口径：接收外部数据先 unknown 再收窄，禁止 any。</p>
+<h3 id="sec-98">Q90 ⭐ interface 和 type 的区别？</h3>
+<p><strong>答</strong>：共同点：都能描述对象、函数、都能被 extends/implements。区别：①interface 只描述对象/函数形状，type 还可以是联合、交叉、元组、字面量、条件类型等任意类型表达式；②interface 支持声明合并（同名自动合并，给第三方库扩展类型用），type 同名报错；③extends 继承 vs 交叉 &amp; 组合。选型惯例：对外 API 的对象结构用 interface（可被消费方 declaration merging 扩展），类型运算/联合/工具组合用 type。追问：枚举联合类型替代 enum 的写法 <code>type Status = 'a' | 'b'</code>（tree-shaking 友好、无运行时开销）。</p>
+<h3 id="sec-99">Q91 ⭐ 泛型是什么？说一个你实际用过的场景。</h3>
+<p><strong>答</strong>：泛型是类型的参数化：类型在使用时才确定，一套逻辑适配多种类型且不丢类型信息。常见形态：泛型函数 <code>function request&lt;T&gt;(url: string): Promise&lt;T&gt;</code>——调用时传响应类型；泛型接口 <code>PageResult&lt;T&gt; { list: T[]; total: number }</code>——所有分页接口复用；泛型约束 <code>T extends { id: number }</code>——限定必须含某字段并在内部访问该字段；泛型默认值 <code>&lt;T = unknown&gt;</code>。我项目里的真实例子：http 封装 <code>get&lt;T&gt;(url): Promise&lt;T&gt;</code>、通用表格列类型 <code>Column&lt;T&gt;</code>、字典 hook <code>useDict&lt;T extends DictItem&gt;()</code>。追问点：infer 在条件类型里推断（如 ReturnType 的实现 <code>T extends (...args:any)=&gt;infer R ? R : never</code>）。</p>
+<h3 id="sec-100">Q92 ⭐ 常用工具类型说几个并说明用途。</h3>
+<p><strong>答</strong>：Partial&lt;T&gt;：全变可选（更新接口只传变化字段）；Required&lt;T&gt;：全变必选；Pick&lt;T, K&gt;：挑子集（大对象取局部视图）；Omit&lt;T, K&gt;：剔除字段（新增表单排除 id/createTime）；Record&lt;K, V&gt;：键值映射（字典对象类型）；Readonly&lt;T&gt;：只读；ReturnType&lt;F&gt; / Parameters&lt;F&gt;：拿函数返回值/入参类型（从函数反推类型，避免双写）；NonNullable&lt;T&gt;：去掉 null/undefined；Awaited&lt;T&gt;：解 Promise 包装。加分项：手写 Partial 实现 <code>type MyPartial&lt;T&gt; = { [K in keyof T]?: T[K] }</code>——映射类型 + keyof + 索引访问三件套。</p>
+<h3 id="sec-101">Q93 ⭐ 类型收窄（Narrowing）有哪些手段？</h3>
+<p><strong>答</strong>：TS 编译器通过控制流分析自动收窄联合类型：①typeof 判断；②instanceof；③in 判断属性存在；④字面量相等比较（===）；⑤真值判断（排除 null/undefined）。自定义收窄：类型谓词函数 <code>function isUser(x: unknown): x is User { ... }</code>——判断函数复用；断言式：<code>as</code>（双重断言 as unknown as T 逃逸）和 <code>satisfies</code>（校验但不拓宽字面量类型，推荐配置对象用它）。实战坑：外部接口数据（JSON.parse、接口响应）运行时无类型，类型断言只是编译期谎言，关键数据运行时配 zod/手写校验函数收窄。</p>
+<h3 id="sec-102">Q94 枚举怎么用？为什么很多人用 const 对象替代？</h3>
+<p><strong>答</strong>：enum 支持数字/字符串枚举、反向映射（数字枚举）。问题：普通 enum 编译成运行时对象（旧版还有 const enum 的隔离编译坑）、数字枚举类型不安全（赋任意数字都通过）、与 ESM tree-shaking 不友好。替代方案：<code>const STATUS = { ACTIVE: 'active' } as const</code> + <code>type Status = typeof STATUS[keyof typeof STATUS]</code>——零运行时开销、纯类型联合。Vue/React 生态官方代码风格都倾向这种写法。什么时候还用 enum：需要反向映射或团队既有规范已统一时。</p>
+<h3 id="sec-103">Q95 declare、d.ts、@types 这些是干嘛的？</h3>
+<p><strong>答</strong>：.d.ts 是类型声明文件，只含类型不含实现。用途：①给无类型的 JS 库补类型（declare module 'xxx'）；②declare window 全局变量、declare global 扩展全局；③@types/xxx 是社区维护的第三方声明包（DefinitelyTyped），npm 自动读取 node_modules/@types。tsconfig 关键项：include/exclude 范围、paths 路径别名（要和构建工具配置同步）、strict 全家桶（noImplicitAny/strictNullChecks 必开）。追问：类型文件热更新不生效——检查 include 范围或重启 TS server。</p>
+<hr>
+<h2 id="sec-104">九、前端工程化</h2>
+<h3 id="sec-105">Q96 ⭐ Vite 为什么快？和 Webpack 的本质区别？</h3>
+<p><strong>答</strong>：本质区别在开发模式：Webpack 是「先打包再启动」——把所有模块打包成 bundle 才能跑，项目越大启动越慢；Vite 是「先启动再按需编译」——dev 时起一个原生 ESM dev server，浏览器 import 到哪个模块才现场编译哪个（esbuild 预构建依赖转 ESM + 合并请求，Go 编译比 JS 快一个量级），项目规模对启动速度几乎无影响。HMR 同理：只精确失效变更模块，不重新打包整图。生产环境 Vite 用 Rollup（4.x 起可选 Rolldown）打包，产物与 Webpack 同级。代价：生态插件、复杂 loader 场景 Webpack 更成熟；微前端/老旧浏览器兼容要额外配置。我项目里 ERP、SD-WAN、vcode 用户中心全是 Vite。</p>
+<h3 id="sec-106">Q97 ⭐ tree-shaking 的原理和生效条件？</h3>
+<p><strong>答</strong>：基于 ESM 静态结构（import/export 编译期确定、不能动态），打包时标记未被引用的导出并在压缩阶段删除。生效条件：①用 ESM 而不是 CJS（CJS 动态 require 无法静态分析）；②package.json 的 sideEffects 字段声明无副作用文件（css/global 样式要标 false 防误删）；③依赖库本身是 ESM 产物或提供 module 字段；④babel 配置不能把 ESM 转 CJS（modules: false）。常见失效：import 一个既导出组件又导出副作用样式的入口、CJS 的工具库（lodash 全量 vs lodash-es 按需）。验证：打包产物分析（rollup-plugin-visualizer / webpack-bundle-analyzer）看有没有整库进来。</p>
+<h3 id="sec-107">Q98 模块化规范演进？打包工具怎么处理模块？</h3>
+<p><strong>答</strong>：演进：IIFE 命名空间 → AMD/CMD（requirejs，按需异步，历史）→ CJS（Node 同步加载，运行时确定依赖，可动态 require）→ ESM（语言标准，编译期静态，import 提升 + 只能顶层声明 + 实时绑定/只读视图）。ESM 与 CJS 核心差异：静态 vs 动态、值拷贝 vs 绑定、this 不同。现代打包器都以 ESM 为基石：静态分析依赖图 → 转译/替换 → 合并分块。运行环境差异：浏览器原生支持 ESM；Node 双规范（mjs/package.json exports）；浏览器里 CJS 包需预构建转 ESM（Vite 的 optimizeDeps 就是干这个）。</p>
+<h3 id="sec-108">Q99 ⭐ monorepo 是什么？怎么组织的？</h3>
+<p><strong>答</strong>：一个仓库管理多个包/应用，共享配置、原子化跨仓提交、统一版本策略。工具选型：pnpm workspace（包管理层面：硬链接省磁盘、严格依赖杜绝幽灵依赖）+ Turborepo/Nx（任务编排：构建缓存、依赖图感知的增量构建、远程缓存共享）。目录惯例：apps/（应用）、packages/（共享库：ui、utils、eslint-config、tsconfig）。难点：私有包发布（私有 registry）、依赖提升差异、包间循环依赖检测。追问「幽灵依赖」：npm 平铺 node_modules 导致能 import 没声明的包，pnpm 默认隔离解决。</p>
+<h3 id="sec-109">Q100 ⭐ 说一套完整的前端 CI/CD 流程。</h3>
+<p><strong>答</strong>：提交阶段（本地）：husky pre-commit 跑 lint-staged（只查暂存文件：eslint + prettier + stylelint）、commit-msg 跑 commitlint（conventional commits：feat/fix/chore(scope)）。CI 阶段（GitLab CI/GitHub Actions/Jenkins）：install（带锁文件缓存）→ lint + tsc --noEmit 类型门禁 → 单元测试（覆盖率阈值）→ build（产物体积对比，超阈值报警）→ 传产物。CD 阶段：多环境构建（dev/test/prod env 文件）→ 部署（容器镜像、或我项目里的 node-ssh rsync 到服务器）→ 通知（钉钉/飞书构建播报）→ 失败回滚策略（上一版本产物保留）。我们 ERP 项目就是：CI 构建多环境 + node-ssh 自动发布 + 钉钉机器人播报。</p>
+<h3 id="sec-110">Q101 Babel 还需要吗？esbuild/SWC 是什么角色？</h3>
+<p><strong>答</strong>：Babel 是 JS 编译器（AST 解析→转换→生成），历史职责：ES 新语法降级、JSX 转换。esbuild（Go）和 SWC（Rust）是新一代编译器，比 Babel 快 10-100 倍。现状：Vite 开发环境用 esbuild 转译（不降级，只做语法转换和依赖预构建），生产构建用 Rollup + Babel 语法降级插件（@vitejs/plugin-legacy 按需）；Next.js 内置 SWC。原理解释加分：AST 三段式（parse 转成抽象语法树 → traverse 遍历改写 → generate 还原代码）。core-js + browserslist 决定 polyfill 注入范围，useBuiltIns: 'usage' 按需注入。</p>
+<h3 id="sec-111">Q102 ESLint / Prettier / Stylelint 怎么分工？</h3>
+<p><strong>答</strong>：ESLint 管代码质量（未用变量、错误用法、hooks 规则），Prettier 管格式（缩进引号换行），两者职责重叠部分靠 eslint-config-prettier 关闭 ESLint 的格式规则避免打架。组织：.eslintrc（flat config 用 eslint.config.js）+ .prettierrc + lint-staged 只处理暂存文件（快）。Stylelint 管样式（属性顺序、色彩规范）。Git 钩子链：husky 挂 pre-commit。追问「为什么不用编辑器保存自动格式化就够」——本地方案不可控，强制门禁保证全团队一致。</p>
+<h3 id="sec-112">Q103 npm 依赖版本怎么管理？^ 和 ~ 区别？锁文件为什么提交？</h3>
+<p><strong>答</strong>：semver：major.minor.patch；^ 允许 minor 升级（1.2.3 → 1.9.x），~ 只允许 patch（1.2.3 → 1.2.x），锁死用精确版本或锁文件。lock 文件（package-lock/pnpm-lock）记录精确版本+完整性 hash，保证任何机器装出一致的依赖树，必须提交。常见问题：幽灵依赖（能 import 没声明的包，pnpm 解决）、peerDependencies（库声明宿主提供的依赖，如组件库声明 react）、npm 装包冲突（可选依赖平台差异）。安全：npm audit、lock 文件防供应链投毒（hash 校验）、Dependabot 自动升级。</p>
+<h3 id="sec-113">Q104 微前端是什么？qiankun 的原理？</h3>
+<p><strong>答</strong>：多个独立开发部署的前端应用聚合成一个站点，团队自治、技术栈异构（Vue/React 共存）、渐进迁移（老系统不重写，嵌新壳）。qiankun 基于 single-spa：①JS 沙箱：Proxy 代理 window（写操作记录到沙箱，切换时还原），快照沙箱兜底不支持 Proxy 的环境；②CSS 隔离：严格模式 Shadow DOM，或运行时 scoped 替换；③HTML Entry：加载子应用 HTML 解析出 JS/CSS 执行；④生命周期：bootstrap/mount/unmount，路由劫持同步激活状态。难点：公共依赖重复加载（externals/共享）、沙箱逃逸（定时器/事件）、通信（Props 传递或全局状态）。适用判断：真有多个团队多套技术栈才用，单团队别为微前端而微前端。</p>
+<h3 id="sec-114">Q105 前端错误监控怎么做？</h3>
+<p><strong>答</strong>：采集层：①JS 运行时错误：window.onerror + unhandledrejection；②资源加载错误：addEventListener('error', capture 阶段) 捕获 img/script；③接口错误：封装 http 层统一上报；④白屏检测：采样点 DOM 检查或 Performance 资源判断；⑤性能指标：PerformanceObserver 收集 LCP/INP/CLS（web-vitals 库）。处理层：sourceMap 还原压缩栈（sourcemap 只传监控平台不发布到线上）、聚合去重、版本/环境打标。上报策略：sendBeacon（页面卸载不丢）、批量合并、采样率、错误率阈值告警（接入钉钉/飞书）。Sentry 是标准方案，自建可用上面组件拼。</p>
+<h2 id="sec-115">十、性能优化</h2>
+<h3 id="sec-116">Q106 ⭐ Core Web Vitals 三大指标是什么？怎么优化？</h3>
+<p><strong>答</strong>：①LCP（最大内容绘制，Good ≤2.5s）：视口内最大元素渲染完的时间——优化：LCP 图片 preload + 优先级 fetchpriority=&quot;high&quot;、关键 CSS 内联、服务端渲染/静态化、压缩首屏资源；②INP（交互到下一次绘制，Good ≤200ms）：整个生命周期内所有交互的响应延迟——优化：拆长任务（scheduler.yield/setTimeout 分片）、减少主线程 JS、防抖节流输入、startTransition 降低优先级；③CLS（累积布局偏移，Good ≤0.1）：布局稳定性——优化：图片视频定宽高（aspect-ratio）、广告/动态内容占位、字体 font-display: optional 或 size-adjust、避免在已有内容上方插入元素。测量：Lighthouse 实验室数据 + web-vitals 库 / CrUX 真实用户数据（Field Data），面试强调两者区别。</p>
+<h3 id="sec-117">Q107 ⭐ 首屏加载优化从哪些方面入手？（综合大题）</h3>
+<p><strong>答</strong>：按「网络 → 体积 → 渲染 → 感知」四层答：网络层：HTTP2、CDN、gzip/brotli、域名收敛与预连接（dns-prefetch/preconnect）、强缓存 + hash、接口合并与前置（SSR 或 BFF 聚合）。体积层：路由代码分割、组件库按需引入、tree-shaking、图片 WebP/压缩/懒加载、字体子集化、分析 bundle 去重复依赖。渲染层：关键 CSS 内联 + 非关键异步加载、JS 加 defer、骨架屏、虚拟滚动长列表、首屏接口并发并行（Promise.all）替代串行、数据预取（路由守卫里预请求）。感知层：骨架屏/loading 渐进、白屏兜底、图片占位模糊图。收尾方法论：先用 Performance 面板和 Lighthouse 定位瓶颈再动手，优化后用指标验证（LCP 从多少降到多少）。</p>
+<h3 id="sec-118">Q108 ⭐ 图片优化有哪些手段？</h3>
+<p><strong>答</strong>：格式：WebP（比 JPEG 小 25-35%，兼容已普及）/AVIF（更小，兼容性略差），渐进增强用 &lt;picture&gt; 回退；icon 用 SVG 或 iconfont，小图标直接内联 base64（要权衡体积膨胀 33%）。加载：懒加载（loading=&quot;lazy&quot; / IntersectionObserver）、首屏大图 preload、响应式 srcset + sizes 按屏宽选图、CDN 图床带缩放参数（?w=750&amp;format=webp 按需裁剪）。体验：布局稳定（width/height 或 aspect-ratio 防 CLS）、占位低质量模糊图（LQIP）、动画用 CSS 或 WebM。数据佐证：首屏图从 1MB 压到 200KB 级别这种具体数字最打动面试官。</p>
+<h3 id="sec-119">Q109 懒加载和预加载的区别与实现？</h3>
+<p><strong>答</strong>：懒加载：延迟加载视口外资源，首屏只请求可见部分——图片 loading=&quot;lazy&quot;、组件 IntersectionObserver 进入视口再加载/挂载（React.lazy + Suspense、defineAsyncComponent）、路由级 () =&gt; import()。预加载：提前加载即将需要的资源——&lt;link rel=&quot;preload&quot;&gt; 当前页面高优先级资源（LCP 图、关键字体）；prefetch 空闲时拉下一跳页面资源；dns-prefetch/preconnect 提前建连；模块预取（webpack magic comment /* webpackPrefetch: true */）。选择原则：当前页面必需 → preload；下一跳可能用 → prefetch；首屏外 → 懒加载。坑：过度 preload 会挤占带宽反伤 LCP，只对真正关键资源用。</p>
+<h3 id="sec-120">Q110 ⭐ 前端内存泄漏的常见原因和排查方法？</h3>
+<p><strong>答</strong>：常见原因：①未清理的定时器/动画帧（setInterval、requestAnimationFrame）；②未解绑的事件监听（window/document 级、第三方库实例）；③闭包持有大对象（缓存无上限增长）；④全局变量累积；⑤分离的 DOM 引用（JS 变量存着已删除节点）；⑥未中止的请求与 WebSocket 重连定时器堆积。排查方法：Chrome DevTools → Memory → 堆快照三张对比（操作前/操作 N 次/再操作），看 detached DOM 和对象增长；Performance 面板录 JS 堆曲线，锯齿不回落即泄漏；代码层用 ESLint 插件约束 hooks 清理函数。修复模式：React/Vue 生命周期统一清理（useEffect return / onUnmounted），单例缓存加 LRU 上限。可举自己项目案例（WebSocket 心跳重连、keep-alive 组件的定时器治理）。</p>
+<h3 id="sec-121">Q111 长列表渲染怎么优化？虚拟滚动的原理？</h3>
+<p><strong>答</strong>：核心思路：只渲染可视区 + 上下缓冲区的条目（100 条数据只画 20 个 DOM）。原理：容器固定高度内监听滚动 → 用 scrollTop / 行高 算 startIndex/endIndex → 绝对定位偏移 translateY/transform 到对应位置 → 只渲染切片并撑出总高度（大 div 占位撑滚动条）。进阶：行高不固定的动态测量（缓存实测高度、预估修正）、react-window/vueuse useVirtualList 现成方案、滚动中延迟渲染复杂行。配套：分页/触底加载解决数据量（前端切片解决 DOM 量）、表格类用 AG Grid 自带虚拟化。我项目里 ERP 大列表和 FMT 的 AG Grid 都靠虚拟化撑住万行渲染。</p>
+<h3 id="sec-122">Q112 怎么量化页面性能？Performance API 会用哪些？</h3>
+<p><strong>答</strong>：Performance API：performance.getEntriesByType('navigation') 拿 DNS/TCP/TTFB/DOM 解析各阶段耗时；paint entries 拿 FCP；PerformanceObserver 持续观察 LCP/INP/CLS（web-vitals 库封装）；resource entries 分析每个资源的耗时瀑布。工具链：本地 Lighthouse（实验室数据）+ 真实用户监控 RUM（上报 field data）+ Chrome User Experience Report。排查路径：Network 面板看瀑布流找阻塞 → Performance 面板看主线程长任务 → Lighthouse 按 OPPA（机会点）清单逐项修。回答姿态：先说测量指标再说优化手段，避免「背口诀」印象。</p>
+<hr>
+<h2 id="sec-123">十一、移动端与跨端</h2>
+<h3 id="sec-124">Q113 ⭐ 移动端适配方案有哪些？讲讲 rem 和 vw 的取舍。</h3>
+<p><strong>答</strong>：①viewport meta 基础：width=device-width, initial-scale=1，禁止缩放按需；②rem 方案：html 字号 = 屏宽/设计稿宽 × 基准（postcss-pxtorem 自动转换 + amfe-flexible 设 root font-size），兼容性好但依赖 JS/CSS 计算，极端屏（折叠屏）要封顶；③vw 方案：1vw = 屏宽 1%，postcss-px-to-viewport 直接把 px 转 vw，纯 CSS 无 JS、无层级 fontsize 继承问题，现在主流；④大促/活动页也用 scale 整体缩放（简单粗暴，只适合 canvas/海报类）；⑤特殊元素不该适配：1px 边框（单独处理）、字体可配 clamp() 弹性。我项目 H5 端用 vw + vmin 方案，配合安全区 inset 处理。</p>
+<h3 id="sec-125">Q114 ⭐ 1px 边框问题怎么解决？</h3>
+<p><strong>答</strong>：原因：CSS 的 1px 是逻辑像素，在 DPR ≥ 2 的屏上渲染成 2 物理像素，显得粗。方案：①transform: scaleY(0.5) 伪元素 + border-box 缩放（主流，border 任意边可用）；②border-image 或 box-shadow 0.5px（兼容性差）；③viewport initial-scale=0.5 + 页面 scale 2 整体缩放（历史方案，改动大）；④现代直接写 0.5px——iOS 8+/Android 新内核支持物理像素级渲染，先做特性检测。工程化：写成全局 class（.hairline）或 postcss 插件统一处理，不要每个组件手写。追问 DPR：devicePixelRatio = 物理像素/逻辑像素，iPhone 是 2 或 3。</p>
+<h3 id="sec-126">Q115 移动端软键盘会带来哪些问题？怎么处理？</h3>
+<p><strong>答</strong>：①iOS 输入框获焦页面被顶起、失焦不回弹：监听 blur/focus 手动 window.scrollTo 归位；键盘遮挡输入框：scrollIntoView({ block: 'center' })；②iOS 12+ 键盘收起时 viewport 高度不恢复：visualViewport API 监听 resize 修正 fixed 元素；③Android 软键盘把 fixed 底栏顶上来：改用 absolute 或监听 resize 隐藏；④键盘弹出压缩 100vh：用 svh/dvh 单位替代 vh（新方案）；⑤输入法联想遮挡：textarea 用 caret 自动上滚。统一思路：不要赌默认行为，visualViewport resize 监听 + 关键元素 scrollIntoView 是标准组合。</p>
+<h3 id="sec-127">Q116 安全区适配怎么做？</h3>
+<p><strong>答</strong>：iPhone 刘海/Home Indicator 用 CSS 环境变量：<code>env(safe-area-inset-top/bottom/left/right)</code>，前提 viewport meta 加 <code>viewport-fit=cover</code>。典型用法：底部操作栏 <code>padding-bottom: calc(12px + env(safe-area-inset-bottom))</code>，全屏头部 <code>padding-top: env(safe-area-inset-top)</code>。兼容写法 <code>constant()</code> 给老 iOS 兜底。uni-app 端用 css 变量 --status-bar-height 或 uni.getSystemInfo 的 safeAreaInsets。坑：root-portal/fixed 元素脱离文档流后环境变量仍可用，但键盘弹出的交互区域要另外让位。</p>
+<h3 id="sec-128">Q117 Hybrid App 和 JSBridge 的原理？</h3>
+<p><strong>答</strong>：Hybrid：原生壳 + WebView 加载 H5，一套 H5 跑在 iOS/Android 壳里上架。JSBridge 是 H5 与原生双向通信通道：①JS → Native：拦截 URL Scheme（iframe src 约定协议）或现代方案 messageHandlers（WKWebView scriptMessageHandler / addJavascriptInterface）；②Native → JS：evaluateJavascript / WKWebView evaluateJavaScript 执行回调。协议设计：方法名 + 参数 JSON + callbackId，回调注册表配对。升级痛点：H5 包内嵌需要热更新机制（整包/离线包 + 版本比对），上架审核对纯 H5 壳有政策风险。延伸：React Native/Flutter 是另一条路（原生渲染或自绘引擎），与 Hybrid（WebView 渲染）的渲染层本质不同。</p>
+<h3 id="sec-129">Q118 ⭐ 微信小程序的双线程架构是什么？带来哪些限制？</h3>
+<p><strong>答</strong>：逻辑层（JsCore/V8 跑业务 JS）和渲染层（WebView 渲染 WXML/WXSS）是两个线程，通过 Native 层桥接通信（setData 的数据要序列化跨线程传）。带来的限制：①setData 是唯一通信通道——大对象、高频调用都卡在桥上，所以只传变化的最小数据、避免频繁 setData；②逻辑层没有 DOM/BOM——document 操作、cookie 都不可用；③渲染层不能执行 JS——模板里不能随便跑函数，运算放 WXS（渲染层脚本）；④组件实例化成本高（iOS exparser 对大量自定义组件超线性）——我们踩过的 iOS 冻结案例就是 370 个组件面板把线程占死 32 秒。分包、root-portal、组件扁平化都是围绕这个架构的优化手段。</p>
+<h3 id="sec-130">Q119 uni-app 和 Taro 的原理与差异？</h3>
+<p><strong>答</strong>：都是「一套代码多端运行」的跨端框架。编译期：把 Vue/React 代码编译成各端代码（小程序 WXML、Web DOM、App 原生渲染）；运行期：差异通过条件编译（#ifdef MP-WEIXIN）+ 各端适配层抹平。差异：uni-app 以 Vue 为中心，小程序生态最成熟，App 端有 weex/uni-app x（uts 原生）路线；Taro 由京东系维护，支持 React/Vue 多框架，React 生态友好。共同坑：CSS 选择器支持差异、组件 API 差异（picker 类）、小程序包体积限制（主包 2MB）。选型：团队 Vue 且要小程序+App → uni-app；React 且主攻小程序 → Taro。我产线 ERP 用 uni-app 一套出 H5/微信小程序/安卓 App 三端。</p>
+<h3 id="sec-131">Q120 移动端 click 事件为什么有 300ms 延迟？touch 事件体系？</h3>
+<p><strong>答</strong>：历史：移动浏览器等 300ms 判断是否双击缩放。现代 viewport meta 正确配置后浏览器取消延迟，但老 WebView/没有 viewport 的页面仍有。touch 事件序列：touchstart → touchmove → touchend → click；手指滑动距离超过阈值就不触发 click。点透问题：touchend 后 300ms 合成 click 落到下层新出现的元素上——touchend 里 preventDefault() 或延迟关闭弹层解决。手势库：用 touchstart/move/end 自己算滑动方向和距离（ swipe 手势、下拉刷新都是这么实现的）。现代方案：pointer events（pointerdown 等）统一鼠标/触摸/笔，优先用它。</p>
+<hr>
+<h2 id="sec-132">十二、手写题与场景题</h2>
+<h3 id="sec-133">Q121 ⭐ 手写防抖 debounce 和节流 throttle</h3>
+<p><strong>答</strong>：</p>
+<pre><code class="language-js">// 防抖：n 秒内多次触发只执行最后一次（搜索输入、resize 结束）
+function debounce(fn, wait) {
+  let timer = null;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() =&gt; fn.apply(this, args), wait);
+  };
+}
+// 节流：n 秒内最多执行一次（滚动、拖拽、按钮防连点）
+function throttle(fn, interval) {
+  let last = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - last &gt;= interval) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+</code></pre>
+<p>加分项：防抖支持立即执行一次（leading）、可取消 cancel；节流的时间戳版保证末尾也执行或用定时器版保证首尾都有。区别一句话：防抖「等停止」，节流「匀速跑」。</p>
+<h3 id="sec-134">Q122 ⭐ 手写深拷贝（处理循环引用）</h3>
+<p><strong>答</strong>：</p>
+<pre><code class="language-js">function deepClone(obj, map = new WeakMap()) {
+  if (obj === null || typeof obj !== 'object') return obj; // 基础类型直接返回
+  if (obj instanceof Date) return new Date(obj);
+  if (obj instanceof RegExp) return new RegExp(obj);
+  if (map.has(obj)) return map.get(obj); // 循环引用直接取缓存
+  map.set(obj, obj);
+  if (obj instanceof Map) {
+    const res = new Map();
+    obj.forEach((v, k) =&gt; res.set(k, deepClone(v, map)));
+    return res;
+  }
+  if (obj instanceof Set) {
+    const res = new Set();
+    obj.forEach(v =&gt; res.add(deepClone(v, map)));
+    return res;
+  }
+  const res = Array.isArray(obj) ? [] : Object.create(Object.getPrototypeOf(obj));
+  Reflect.ownKeys(obj).forEach(k =&gt; { res[k] = deepClone(obj[k], map); });
+  return res;
+}
+</code></pre>
+<p>要点：WeakMap 解决循环引用（JSON.parse(JSON.stringify) 解决不了且丢 undefined/函数/Date）；保留原型链用 Object.create；追问 JSON 方案缺陷：丢函数/Symbol/undefined、Date 变字符串、循环引用直接报错。工程实践：structuredClone 原生 API 已普及，业务直接用。</p>
+<h3 id="sec-135">Q123 ⭐ 手写 Promise.all / race / allSettled</h3>
+<p><strong>答</strong>：</p>
+<pre><code class="language-js">function promiseAll(promises) {
+  return new Promise((resolve, reject) =&gt; {
+    const results = [];
+    let count = 0;
+    const list = Array.from(promises);
+    if (list.length === 0) return resolve([]);
+    list.forEach((p, i) =&gt; {
+      Promise.resolve(p).then(val =&gt; {
+        results[i] = val;      // 按原顺序占位
+        if (++count === list.length) resolve(results);
+      }, reject);              // 任意失败立即 reject
+    });
+  });
+}
+function promiseRace(promises) {
+  return new Promise((resolve, reject) =&gt;
+    Array.from(promises).forEach(p =&gt; Promise.resolve(p).then(resolve, reject))
+  );
+}
+function promiseAllSettled(promises) {
+  return Promise.all(
+    Array.from(promises).map(p =&gt;
+      Promise.resolve(p).then(
+        val =&gt; ({ status: 'fulfilled', value: val }),
+        err =&gt; ({ status: 'rejected', reason: err })
+      )
+    )
+  );
+}
+</code></pre>
+<p>要点：all 的结果必须按传入顺序（用索引占位而非 push）；空数组直接 resolve；非 Promise 值用 Promise.resolve 包装。场景：并发请求上限控制（Promise 池）可以主动提一句。</p>
+<h3 id="sec-136">Q124 ⭐ 手写 call / apply / bind</h3>
+<p><strong>答</strong>：</p>
+<pre><code class="language-js">Function.prototype.myCall = function (ctx, ...args) {
+  ctx = ctx == null ? globalThis : Object(ctx);
+  const key = Symbol('fn');
+  ctx[key] = this;             // 把函数挂到目标对象上，借用 this
+  const res = ctx[key](...args);
+  delete ctx[key];
+  return res;
+};
+Function.prototype.myBind = function (ctx, ...preset) {
+  const fn = this;
+  function bound(...args) {
+    // new 调用时 this 指向新实例，忽略绑定的 ctx
+    return fn.apply(this instanceof bound ? this : ctx, [...preset, ...args]);
+  }
+  bound.prototype = Object.create(fn.prototype); // 保住 new 时的原型链
+  return bound;
+};
+</code></pre>
+<p>要点：call 用 Symbol 避免覆盖对象属性；bind 要处理 new 调用（绑定失效）和原型传递；apply 只差参数是数组。追问 this 判断顺序：new &gt; 显式绑定 &gt; 隐式调用 &gt; 默认。</p>
+<h3 id="sec-137">Q125 手写 instanceof 和 new</h3>
+<p><strong>答</strong>：</p>
+<pre><code class="language-js">function myInstanceof(obj, Fn) {
+  let proto = Object.getPrototypeOf(obj);
+  while (proto) {
+    if (proto === Fn.prototype) return true;
+    proto = Object.getPrototypeOf(proto); // 沿原型链向上找
+  }
+  return false;
+}
+function myNew(Fn, ...args) {
+  const obj = Object.create(Fn.prototype); // 1. 原型链挂载
+  const res = Fn.apply(obj, args);         // 2. 执行构造函数，this 指向新对象
+  return res instanceof Object ? res : obj; // 3. 构造函数返回对象则用返回值
+}
+</code></pre>
+<p>要点：instanceof 本质是「构造函数的 prototype 是否出现在对象原型链上」；new 三步——建对象挂原型、执行构造、决定返回值。</p>
+<h3 id="sec-138">Q126 手写事件总线（EventEmitter）</h3>
+<p><strong>答</strong>：</p>
+<pre><code class="language-js">class EventEmitter {
+  events = new Map();
+  on(type, fn) {
+    if (!this.events.has(type)) this.events.set(type, new Set());
+    this.events.get(type).add(fn);
+    return () =&gt; this.off(type, fn); // 返回解绑函数，方便 useEffect 清理
+  }
+  once(type, fn) {
+    const wrap = (...args) =&gt; { this.off(type, wrap); fn(...args); };
+    this.on(type, wrap);
+  }
+  off(type, fn) { this.events.get(type)?.delete(fn); }
+  emit(type, ...args) { this.events.get(type)?.forEach(fn =&gt; fn(...args)); }
+}
+</code></pre>
+<p>要点：Set 防重复注册；once 用包装函数先解绑再执行；返回解绑函数是 React useEffect 的友好设计。追问场景：跨组件通信里 mitt 库就是这个思路的极简版。</p>
+<h3 id="sec-139">Q127 ⭐ 场景题：线上页面白屏，怎么排查？</h3>
+<p><strong>答</strong>：分层二分：①先看是不是「所有人全挂」还是「部分用户」——监控平台（错误率、白屏率按版本/地域/机型切分）；②打开具体报错：Console + Sentry 上报的堆栈 + sourcemap 还原，常见：JS 执行错误（undefined 读取）、资源 404（发版后 html 引旧 hash 被网关缓存）、CORS、内存溢出；③资源层面：Network 面板看 html/js/css 是否 200、CDN 命中、域名解析；④灰度回滚：定位时间成本高时先回滚到上个版本止血再排查（线上原则：先恢复再定位）；⑤兜底建设：白屏检测上报（关键 DOM 存在性检查）、错误监控、发版前自动化冒烟。回答时强调「先止血、再定位、后建设」的优先级。</p>
+<h3 id="sec-140">Q128 ⭐ 场景题：接口突然大量报错/页面异常，你的排查思路？</h3>
+<p><strong>答</strong>：①确认范围：是我改的还是别人改的——先看监控时间点和最近发布记录（git log、发版记录）对齐；②看错误类型分布：5xx 是服务端（找后端）、4xx 前端参数或登录态（token 过期批量 401？）、网络错误是网关/CDN/DNS；③复现路径：本地能否复现，不能则抓取用户请求样本（上报层、日志平台按 traceId 追）；④变更面分析：依赖升级、环境变量、字典配置、后端字段变更（契约对不上）；⑤修复：临时开关降级（feature flag 关掉新功能）、回滚版本、加防御性兜底（响应归一化）。体现的能力：有 trace 意识、契约意识、止血优先。</p>
+<h3 id="sec-141">Q129 场景题：页面越来越卡（越用越慢），怎么定位？</h3>
+<p><strong>答</strong>：先量化：Performance 录制对比「刚打开」vs「操作 N 次后」的帧率和脚本耗时；Memory 堆快照看增长对象。常见根因按概率排：①列表数据无限累积（没分页没虚拟滚动，DOM/内存双爆炸）；②监听器/定时器泄漏（每操作一次注册一次不清理）；③ECharts/地图等重型实例重复 init 不 dispose；④日志数组/缓存 Map 只增不减；⑤频繁强制同步布局（读 offsetTop 写样式交替）。修复模式：数据窗口化（保留最近 N 条）、生命周期清理、LRU 缓存上限、批量读写 DOM（避免 layout thrashing）。我可以在 ERP 的实时 WebSocket 行情列表场景上对答（心跳重连防重复、数据窗口截断）。</p>
+<h3 id="sec-142">Q130 场景题：让你负责一个新项目的工程化从 0 到 1，你怎么搭？</h3>
+<p><strong>答</strong>：按「基建 → 质量 → 效率 → 监控」四步：①基建：Vite + TS + ESLint/Prettier（flat config）+ 统一目录约定 + env 多环境 + http 封装（拦截器/错误归一化）；②质量：husky + lint-staged + commitlint + tsc 门禁 + 单测（Vitest）关键路径 + PR 流程（必须 review + CI 绿）；③效率：代码生成模板（plop 新页面脚手架）、公共 composables/utils 约定（3 处重复必须抽公共层——写进 AGENTS.md 让 AI 遵守）、mock 方案、按需组件自动导入；④监控：错误上报（Sentry）+ web-vitals 采集 + sourcemap 管理。收尾观点：工程化不是堆工具，是「让规范自动被执行」——机器门禁 &gt; 口头约定。</p>
+<h3 id="sec-143">Q131 手写题：数组扁平化、去重、对象数组按属性分组</h3>
+<p><strong>答</strong>：</p>
+<pre><code class="language-js">// 扁平化（支持深度）
+const flatten = (arr, depth = Infinity) =&gt;
+  arr.flat(depth); // 手写版：递归 reduce，depth&gt;0 才继续展开
+// 去重
+const unique = arr =&gt; [...new Set(arr)];
+// 分组（group 输出 Map/对象）
+const groupBy = (arr, keyFn) =&gt;
+  arr.reduce((acc, item) =&gt; {
+    const k = keyFn(item);
+    (acc[k] ||= []).push(item);
+    return acc;
+  }, {});
+</code></pre>
+<p>要点：flat 的实现考递归终止条件；去重注意 NaN（Set 能处理，indexOf 不能）；reduce 初始值传对象是分组题核心；<code>||=</code> 短路初始化是新语法加分点。追问对象去重：按 id 建 Map 覆盖或 filter + findIndex。</p>
+</main>
+<p class="meta">生成于 2026/12/1 16:32:24</p>
+</div>
+</body>
+</html>
