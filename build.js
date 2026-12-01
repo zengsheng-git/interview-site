@@ -9,18 +9,35 @@ const SRC_PDF = path.join(ROOT, '..', '简历-曾胜-前端-8年-精简投递版
 
 const mdIt = new MarkdownIt({ html: false, linkify: true });
 
-const CSS = `
-:root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --sub:#59636e;
+const LIGHT_VARS = `--bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --sub:#59636e;
   --line:#e4e7eb; --accent:#085b8f; --accent2:#a2b224;
-  --code-bg:#0f172a; --code-ink:#e2e8f0;
-}
+  --code-bg:#0f172a; --code-ink:#e2e8f0;`;
+const DARK_VARS = `--bg:#101418; --card:#1a2026; --ink:#e6eaf0; --sub:#98a2ae;
+  --line:#2a323b; --accent:#5aa7d8; --accent2:#b8c74a;
+  --code-bg:#0a0e14; --code-ink:#d8e2ee;`;
+
+/* 主题三态：auto=跟随系统自动切换，light/dark=手动固定，localStorage 记忆 */
+const THEME_INIT = `<script>(function(){try{var t=localStorage.getItem('wz-theme')||'auto';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>`;
+const THEME_JS = `<script>(function(){
+  var btn=document.getElementById('themeBtn'); if(!btn) return;
+  var ORDER=['auto','light','dark'];
+  var LABEL={auto:'主题：跟随系统',light:'主题：浅色',dark:'主题：深色'};
+  function cur(){return document.documentElement.getAttribute('data-theme')||'auto';}
+  function render(){btn.textContent=LABEL[cur()];}
+  btn.addEventListener('click',function(){
+    var next=ORDER[(ORDER.indexOf(cur())+1)%3];
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('wz-theme',next);}catch(e){}
+    render();
+  });
+  render();
+})();</script>`;
+
+const CSS = `
+:root{${LIGHT_VARS}}
+[data-theme="dark"]{${DARK_VARS}}
 @media (prefers-color-scheme: dark){
-  :root{
-    --bg:#101418; --card:#1a2026; --ink:#e6eaf0; --sub:#98a2ae;
-    --line:#2a323b; --accent:#5aa7d8; --accent2:#b8c74a;
-    --code-bg:#0a0e14; --code-ink:#d8e2ee;
-  }
+  :root:not([data-theme="light"]){${DARK_VARS}}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -92,6 +109,26 @@ strong{color:var(--accent)}
 .card .t{font-size:18px;font-weight:700;color:var(--accent)}
 .card .d{color:var(--sub);font-size:14px;margin-top:6px}
 .card .arrow{float:right;color:var(--sub)}
+.theme-btn{
+  cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--sub);
+  font-size:13px;border-radius:999px;padding:5px 12px;white-space:nowrap;
+}
+.theme-btn:active{transform:scale(.97)}
+
+/* 小屏适配 */
+@media (max-width:520px){
+  body{font-size:15px}
+  h1{font-size:21px}
+  h2{font-size:18px;margin:26px 0 10px}
+  h3{font-size:16px}
+  .topbar{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .card{padding:16px;border-radius:14px}
+  .card .t{font-size:17px}
+  .hero{padding:28px 0 4px}
+  .hero h1{font-size:24px}
+  pre code{font-size:.82em;padding:10px}
+  table{font-size:13px}
+}
 `;
 
 function pageHtml({ title, body, tocHtml, builtAt }) {
@@ -102,6 +139,7 @@ function pageHtml({ title, body, tocHtml, builtAt }) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>${title}</title>
+${THEME_INIT}
 <style>${CSS}</style>
 </head>
 <body>
@@ -112,11 +150,13 @@ function pageHtml({ title, body, tocHtml, builtAt }) {
     <nav class="toc">${tocHtml}</nav>
   </details>
   <a href="index.html" style="font-size:14px;text-decoration:none">首页</a>
+  <button class="theme-btn" id="themeBtn" type="button"></button>
 </div>
 <div class="wrap">
 <main>${body}</main>
 <p class="meta">生成于 ${builtAt}</p>
 </div>
+${THEME_JS}
 </body>
 </html>`;
 }
@@ -170,6 +210,7 @@ const indexHtml = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>面试准备</title>
+${THEME_INIT}
 <style>${CSS}</style>
 </head>
 <body>
@@ -177,6 +218,7 @@ const indexHtml = `<!DOCTYPE html>
   <div class="hero">
     <h1>面试准备</h1>
     <p style="color:var(--sub);margin:0">简历与面试问答，手机随时看</p>
+    <p style="margin:12px 0 0"><button class="theme-btn" id="themeBtn" type="button"></button></p>
   </div>
   <div class="cards">
     <a class="card" href="resume.pdf">
@@ -197,6 +239,7 @@ const indexHtml = `<!DOCTYPE html>
   </div>
   <p class="meta">更新于 ${builtAt}</p>
 </div>
+${THEME_JS}
 </body>
 </html>`;
 

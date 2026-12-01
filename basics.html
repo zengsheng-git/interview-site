@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>前端基础问答</title>
+<script>(function(){try{var t=localStorage.getItem('wz-theme')||'auto';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-:root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --sub:#59636e;
+:root{--bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --sub:#59636e;
   --line:#e4e7eb; --accent:#085b8f; --accent2:#a2b224;
-  --code-bg:#0f172a; --code-ink:#e2e8f0;
-}
+  --code-bg:#0f172a; --code-ink:#e2e8f0;}
+[data-theme="dark"]{--bg:#101418; --card:#1a2026; --ink:#e6eaf0; --sub:#98a2ae;
+  --line:#2a323b; --accent:#5aa7d8; --accent2:#b8c74a;
+  --code-bg:#0a0e14; --code-ink:#d8e2ee;}
 @media (prefers-color-scheme: dark){
-  :root{
-    --bg:#101418; --card:#1a2026; --ink:#e6eaf0; --sub:#98a2ae;
-    --line:#2a323b; --accent:#5aa7d8; --accent2:#b8c74a;
-    --code-bg:#0a0e14; --code-ink:#d8e2ee;
-  }
+  :root:not([data-theme="light"]){--bg:#101418; --card:#1a2026; --ink:#e6eaf0; --sub:#98a2ae;
+  --line:#2a323b; --accent:#5aa7d8; --accent2:#b8c74a;
+  --code-bg:#0a0e14; --code-ink:#d8e2ee;}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -88,6 +88,26 @@ strong{color:var(--accent)}
 .card .t{font-size:18px;font-weight:700;color:var(--accent)}
 .card .d{color:var(--sub);font-size:14px;margin-top:6px}
 .card .arrow{float:right;color:var(--sub)}
+.theme-btn{
+  cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--sub);
+  font-size:13px;border-radius:999px;padding:5px 12px;white-space:nowrap;
+}
+.theme-btn:active{transform:scale(.97)}
+
+/* 小屏适配 */
+@media (max-width:520px){
+  body{font-size:15px}
+  h1{font-size:21px}
+  h2{font-size:18px;margin:26px 0 10px}
+  h3{font-size:16px}
+  .topbar{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .card{padding:16px;border-radius:14px}
+  .card .t{font-size:17px}
+  .hero{padding:28px 0 4px}
+  .hero h1{font-size:24px}
+  pre code{font-size:.82em;padding:10px}
+  table{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -98,6 +118,7 @@ strong{color:var(--accent)}
     <nav class="toc"><a href="#sec-1">一、JavaScript 核心</a><a href="#sec-20">二、ES6+ 与新特性</a><a href="#sec-31">三、CSS</a><a href="#sec-48">四、浏览器原理与安全</a><a href="#sec-59">五、网络与 HTTP</a><a href="#sec-68">六、Vue</a><a href="#sec-84">七、React</a><a href="#sec-96">八、TypeScript</a><a href="#sec-104">九、前端工程化</a><a href="#sec-115">十、性能优化</a><a href="#sec-123">十一、移动端与跨端</a><a href="#sec-132">十二、手写题与场景题</a></nav>
   </details>
   <a href="index.html" style="font-size:14px;text-decoration:none">首页</a>
+  <button class="theme-btn" id="themeBtn" type="button"></button>
 </div>
 <div class="wrap">
 <main><h1>前端基础问答（纯技术）</h1>
@@ -542,7 +563,21 @@ const groupBy = (arr, keyFn) =&gt;
 </code></pre>
 <p>要点：flat 的实现考递归终止条件；去重注意 NaN（Set 能处理，indexOf 不能）；reduce 初始值传对象是分组题核心；<code>||=</code> 短路初始化是新语法加分点。追问对象去重：按 id 建 Map 覆盖或 filter + findIndex。</p>
 </main>
-<p class="meta">生成于 2026/12/1 16:32:24</p>
+<p class="meta">生成于 2026/12/1 16:37:07</p>
 </div>
+<script>(function(){
+  var btn=document.getElementById('themeBtn'); if(!btn) return;
+  var ORDER=['auto','light','dark'];
+  var LABEL={auto:'主题：跟随系统',light:'主题：浅色',dark:'主题：深色'};
+  function cur(){return document.documentElement.getAttribute('data-theme')||'auto';}
+  function render(){btn.textContent=LABEL[cur()];}
+  btn.addEventListener('click',function(){
+    var next=ORDER[(ORDER.indexOf(cur())+1)%3];
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('wz-theme',next);}catch(e){}
+    render();
+  });
+  render();
+})();</script>
 </body>
 </html>
