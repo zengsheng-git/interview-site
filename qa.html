@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>面试问答</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --sub:#59636e;
+  --line:#e4e7eb; --accent:#085b8f; --accent2:#a2b224;
+  --code-bg:#0f172a; --code-ink:#e2e8f0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101418; --card:#1a2026; --ink:#e6eaf0; --sub:#98a2ae;
+    --line:#2a323b; --accent:#5aa7d8; --accent2:#b8c74a;
+    --code-bg:#0a0e14; --code-ink:#d8e2ee;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; font-size:16px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.topbar{
+  position:sticky;top:0;z-index:9;background:var(--card);
+  border-bottom:1px solid var(--line);
+  padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.topbar b{font-size:16px;color:var(--accent)}
+.topbar details{flex:1;min-width:0}
+.topbar summary{
+  cursor:pointer;list-style:none;color:var(--sub);font-size:14px;
+  display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:8px;
+}
+.topbar summary::-webkit-details-marker{display:none}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.toc a{
+  font-size:13px;color:var(--accent);text-decoration:none;
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg);
+}
+main{padding-top:18px}
+h1,h2,h3{line-height:1.4}
+h1{font-size:24px;margin:8px 0 16px}
+h2{
+  font-size:20px;margin:34px 0 12px;padding-left:10px;
+  border-left:4px solid var(--accent2);
+}
+h3{font-size:17px;margin:26px 0 8px;color:var(--accent)}
+p{margin:10px 0}
+blockquote{
+  margin:12px 0;padding:10px 14px;border-left:4px solid var(--accent);
+  background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);
+}
+blockquote p{margin:6px 0}
+code{
+  font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.9em;
+  background:var(--code-bg);color:var(--code-ink);
+  border-radius:6px;padding:2px 6px;word-break:break-all;
+}
+pre{margin:12px 0;padding:0}
+pre code{display:block;padding:14px;overflow-x:auto;line-height:1.6;word-break:normal}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg);color:var(--sub);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+a{color:var(--accent)}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+ul,ol{padding-left:1.4em}
+li{margin:4px 0}
+strong{color:var(--accent)}
+.meta{color:var(--sub);font-size:13px;margin-top:32px;text-align:center}
+
+/* index 卡片 */
+.hero{padding:40px 0 8px}
+.hero h1{font-size:28px}
+.cards{display:grid;gap:14px;margin-top:22px}
+.card{
+  display:block;text-decoration:none;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
+}
+.card:active{transform:scale(.99)}
+.card .t{font-size:18px;font-weight:700;color:var(--accent)}
+.card .d{color:var(--sub);font-size:14px;margin-top:6px}
+.card .arrow{float:right;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>面试问答</b>
+  <details>
+    <summary>章节目录</summary>
+    <nav class="toc"><a href="#sec-0">〇、先背：简历口径风险清单（穿帮点）</a><a href="#sec-1">〇·补、职责边界总口径（「我是前端」怎么讲）</a><a href="#sec-2">一、自我介绍</a><a href="#sec-5">二、AI 结对研发工作流（差异化卖点，必问透）</a><a href="#sec-11">三、WIDEZONE 跨境贸易 ERP</a><a href="#sec-23">四、vcode：AI 编程 CLI 国产化适配</a><a href="#sec-32">五、SD-WAN 异地组网 SaaS（dnet）</a><a href="#sec-42">五·补、Windows 桌面客户端（C# WinUI3 原生重写，SD-WAN 的第三端）</a><a href="#sec-49">六、FMT 量化平台</a><a href="#sec-60">七、EMS 电站监控</a><a href="#sec-65">八、个人项目（弈棋连线 + chessDrill）</a><a href="#sec-71">九、技能基础题（结合项目答，不背八股）</a><a href="#sec-78">十、行为与 HR 题</a><a href="#sec-83">十一、反问环节（准备 3 个）</a><a href="#sec-84">附：数字速记卡（面试前 10 分钟过一遍）</a></nav>
+  </details>
+  <a href="index.html" style="font-size:14px;text-decoration:none">首页</a>
+</div>
+<div class="wrap">
+<main><h1>面试问答准备手册</h1>
+<blockquote>
+<p>依据《简历-曾胜-前端-8年-精简投递版-优化版》逐条推导面试官必问/高频问题，答案全部对齐工作区真实代码实现。
+格式说明：<strong>Q</strong> = 问题；<strong>答</strong> = 可直接说出口的回答；<strong>锚点</strong> = 代码记忆锚（文件/参数/数字），被追问时靠它展开；<strong>⚠</strong> = 简历口径与代码实况有差异，注意说法。</p>
+</blockquote>
+<hr>
+<h2 id="sec-0">〇、先背：简历口径风险清单（穿帮点）</h2>
+<p>面试官若现场追问数字，以下三处最容易翻车，务必统一口径：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>简历写法</th>
+<th>代码实况</th>
+<th>建议口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「37 篇接口文档」</td>
+<td><code>widezone-vue-ui/doc/</code> 现存 <strong>22 篇</strong> md，编号体系到 37（跳号）</td>
+<td>说「契约文档编号体系编到 37，随接口演进有合并下线，现存 22 篇在仓库里」</td>
+</tr>
+<tr>
+<td>「iOS 冻结组件级替换 32 处」</td>
+<td>交接文档口径：wd-select-picker <strong>换 wd-picker 10 处</strong>大列表（370 条选项面板），24 处小列表保留原版；「68 处」是 root-portal 加固的数量</td>
+<td>说「10 处大列表选择器整组件替换 + 全站 68 处弹层 root-portal 加固」</td>
+</tr>
+<tr>
+<td>「SSE 流式改造」</td>
+<td>vcode 的 openaiCompatible 客户端对话流<strong>显式非流式</strong>（stream 抛 NotFoundError）；真实 SSE 在「登录结果长连接」（api.vlan.cn login-result）+ llm.vlan.cn 网关侧</td>
+<td>说「登录链路 SSE 长连接 + 对话流式由 llm.vlan.cn 网关承担，CLI 侧做协议翻译」</td>
+</tr>
+<tr>
+<td>「19 项参数」</td>
+<td>FMT 特征工程 AG Grid colDef 实测约 17 个字段</td>
+<td>说「约 19 个配置项（含下拉选项）」，别咬死精确数字</td>
+</tr>
+<tr>
+<td>个人项目时间 2026.03</td>
+<td>——</td>
+<td>确认是笔误还是有意，若面试被问「业余项目做了多久」要能对上</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="sec-1">〇·补、职责边界总口径（「我是前端」怎么讲）</h2>
+<p>面试官看到 48 万行代码库、FMT 后端 192 commits、自建服务端，很可能问「你到底是前端还是全栈」。统一口径：</p>
+<blockquote>
+<p>「我的岗位定位是前端，8 年全部在职经历都是前端岗。有四个『越界』的地方我主动说明性质：vcode 的服务端是一个 Node 轻量胶水服务（补协议、存 blob，BFF 性质）；FMT 的 Python 后端是前端需求驱动下写的工程实现（训练管道封装、Celery 任务、MLflow 集成），够用即走，不冒充专职后端；个人项目的 Rust 是 AI 结对，我负责架构边界与验收门禁；Windows 桌面客户端的 C#（WinUI3）同样是 AI 结对独立交付，本质是把 Vue3 响应式那套前端架构思维移植到桌面端（我在 C# 里复刻了 Ref/Computed/Scheduler）。这些经历证明的是我作为前端能独立撑起一条产品线的交付能力，而不是我要转全栈——我的重心和最深的积累始终在前端。」</p>
+</blockquote>
+<p>这样讲的策略：不回避越界事实（回避才可疑），但把每次越界都翻译成「前端工程师的独立交付能力」，定位反而更清晰。</p>
+<hr>
+<h2 id="sec-2">一、自我介绍</h2>
+<h3 id="sec-3">Q1：先简单介绍一下自己。</h3>
+<p><strong>答</strong>：「面试官好，我叫曾胜，8 年前端，湖南人文科技学院信息与计算科学专业，2019 年毕业。工作经历三段：安加互联做了 4 年安全行业前端（威胁感知、云 WAF、大屏），品恩储能做了电站 EMS 监控，2024 年到现在在智维宝独立负责多条产品线的客户端研发——SD-WAN 组网 SaaS、跨境贸易 ERP、还有 AI 编程工具 vcode 的国产化交付，React 和 Vue 都在产线上用。近一年我的工作方式是 AI 结对：接口契约先入库、AGENTS.md 约束 AI、提交前过机器门禁，累计 1200 多个 commits。业余我还独立做了 4 款 Tauri 桌面产品在卖，象棋、五子棋方向的。」</p>
+<p><strong>锚点</strong>：三段公司、时间线（2018.11 实习 → 2019.06 转正 → 2022.09 品恩 → 2024.02 智维宝）、1200+ commits、4 条产品线。</p>
+<h3 id="sec-4">Q2：你最强的技术栈是什么？</h3>
+<p><strong>答</strong>：「两条腿：Vue 系是从安加到 EMS 再到 ERP 一路用过来的（Vue2→Vue3、UmiJS/AntD Pro、Element Plus、AG Grid）；React 系是近两年主用（React19、Next.js SSR、TanStack Query、Redux Toolkit、React Native 也碰过）。跨端有 uni-app 三端和 Taro。桌面端有 Tauri2（Rust 侧）和 C# WinUI3。要说最深的是两块：实时数据（WebSocket 多级容错、ECharts/Canvas 可视化）和大型陌生代码库的接管改造。」</p>
+<hr>
+<h2 id="sec-5">二、AI 结对研发工作流（差异化卖点，必问透）</h2>
+<h3 id="sec-6">Q3：简历说「AI 结对研发」，具体是怎么个结对法？你不是用 Copilot 补全那种吧？</h3>
+<p><strong>答</strong>：「不是补全，是整个交付流程围绕 AI 重构了一遍，三个机制：</p>
+<ol>
+<li><strong>契约先行入库</strong>：接口先写契约文档（ERP 项目里编号体系到 37 的 markdown 接口文档），文档进仓库和代码一起版本化，AI 每次任务先读契约再写代码，人和 AI 看到的是同一份事实源。</li>
+<li><strong>AGENTS.md 工程规范</strong>：把团队约定写成 AI 能读的规则文件。比如 ERP 的 AGENTS.md 里写着：接口 baseURL 是 <code>/widezone/control</code>、调用只写 <code>/json/xxx</code>；分页规格统一 <code>[10,20,50,100]</code> 默认 10；数字格式化必须走 <code>utils/format.ts</code>，禁止业务组件里裸写 <code>toFixed</code>；<strong>3 处以上重复逻辑必须抽公共层</strong>；新增页面要过暗黑模式和国际化检查。AI 写出的代码天然符合团队规范，评审成本骤降。</li>
+<li><strong>机器门禁</strong>：提交前过类型检查（tsc --noEmit）、单元测试、环境隔离检查，不合格进不了主干。dnet 项目 build 脚本第一步就是 tsc，零类型错误才能构建。」</li>
+</ol>
+<p><strong>锚点</strong>：<code>widezone-vue/AGENTS.md</code>（baseURL、分页、format.ts、3 处抽公共层）；<code>dnet-web</code> build 前置 <code>tsc --noEmit</code>。</p>
+<h3 id="sec-7">Q4：FEATURE_PARITY 是什么？听起来像个自造概念。</h3>
+<p><strong>答</strong>：「是我在 SD-WAN 重写项目里做的人机验收合同，一个 markdown 文件，主表四列：<strong>原源码文件 | 保留/补回行为 | React 位置 | 本地验证范围</strong>，覆盖旧工程全部 21 个关键文件。每做一轮就追加一轮记录，附当轮 typecheck 和测试计数。它的作用是把『重写完成』变成可核验的事实——AI 声称做完了，我按表逐行验证行为对齐，而不是凭感觉。文件里还有一节『明确保留的边界』：没接入的功能就明说没接入，不允许 AI 伪装。第一版交付时被用户拒过一次，之后这份文件就是验收的唯一依据。」</p>
+<p><strong>锚点</strong>：<code>dnet-web/FEATURE_PARITY.md</code>，四轮记录（10 月 UI 轮、11-02 1:1 还原、11-03 反向差异、11-09 微信登录对齐），21 个旧文件映射。</p>
+<h3 id="sec-8">Q5：个人项目 1.6 万行 Rust 是 AI 写的，那你的价值在哪？这算不算你会 Rust？</h3>
+<p><strong>答</strong>：「诚实说，那 1.6 万行是我和 AI 结对完成的，我不逐行手写，但<strong>架构边界和验收门禁是我定的</strong>：模块怎么切（引擎对接、棋谱解析、授权校验分层）、接口契约长什么样、什么能进主干，这些是我把关。验收手段是真实的：Ed25519 离线授权的签名校验逻辑、PGN/XQF 解析的边界用例、YOLOv8 识别结果到引擎落点的数据契约，都是我设计测试来卡的。所以 Rust 我是『能架构、能审、能调』的水平，不是从零手写的水平——但 8 年经验的价值本来就不在逐行打字。」</p>
+<p><strong>锚点</strong>：<code>C:\w\chessDrill\src-tauri\src\</code>（engine.rs 引擎对接、analysis.rs 分析）；面试可主动展示 GitHub/官网 chess.zserver.online。</p>
+<h3 id="sec-9">Q6：AI 写错代码怎么办？举个例子。</h3>
+<p><strong>答</strong>：「举一个真实案例：ERP 小程序排查 iOS 首页冻结时，我们最初怀疑是图表库，把 uni-echarts 迁移到 uCharts，结果没解决——后来用 vConsole 心跳探针（1 秒一次的 setInterval，看它停跳多少次）定位到 JS 线程被占死 65 秒，再用 370 条→40 条选项的二分法坐实是 wd-select-picker 的 radio 面板在 iOS exparser 下的组件爆炸：370 条选项每条一个自定义组件，单个面板 32 秒。根因确认后 uCharts 那次错误迁移直接 git stash 回退，10 处大列表换成原生渲染的 wd-picker，问题消失。这个案例说明我的流程里<strong>根因必须机器探针坐实，AI 的假设也要被证伪</strong>。」</p>
+<p><strong>锚点</strong>：WideZone-V1.md §7；370 条≈32s/面板、40 条仅 70ms、停跳 65 次。</p>
+<h3 id="sec-10">Q7：1200+ commits 是怎么攒出来的？会不会是刷的？</h3>
+<p><strong>答</strong>：「是小步提交策略的自然结果：契约驱动下每个功能切片一个 commit，配合 AI 结对一个任务一个提交，方便回滚和 review。分布大概：ERP 512（5 个月）、FMT 前端 414、FMT 后端 192、SD-WAN 198 次迭代、dnet 各仓合计 200+。这些是各仓库 git log 实数，可以现场翻。」</p>
+<hr>
+<h2 id="sec-11">三、WIDEZONE 跨境贸易 ERP</h2>
+<h3 id="sec-12">技术栈速览</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>TypeScript / Vue SFC</td>
+</tr>
+<tr>
+<td>框架</td>
+<td>Web：Vue3 + Vite；移动端：uni-app（H5/微信小程序/安卓 App 一套代码）</td>
+</tr>
+<tr>
+<td>核心库</td>
+<td>Element Plus（web）、wot-design-uni（wd-* 组件，移动端）、Pinia、vue-i18n、ECharts/uCharts（移动端图表）、zxing（H5 扫码；小程序用原生 uni.scanCode）</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>Vite（含自研插件 mpDropUnusedStatic）、ESLint/husky/commitlint、nginx 反代 <code>/widezone/control</code>、CI/CD 多环境构建 + node-ssh 自动发布 + 钉钉构建播报</td>
+</tr>
+<tr>
+<td>环境配置</td>
+<td>dev/test/prod 多环境 env；小程序主包 + <code>pages-erp</code> 分包架构；H5↔Web 500px 断点互跳（带 5s 冷却防震荡）</td>
+</tr>
+<tr>
+<td>我的角色</td>
+<td>独立负责全部前端（Web + 三端移动端，5.8 万行）；后端接口由公司后端提供，我以契约文档对齐，不写后端</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-13">Q8：介绍一下这个项目的整体架构。</h3>
+<p><strong>答</strong>：「跨境贸易 ERP，覆盖库存、出入库、采购/销售、合同电子签、客户商城 10 多个业务域。Web 端 Vue3+TS+Element Plus，5.8 万行；移动端 uni-app 一套代码出 H5/微信小程序/安卓 App 三端。接口约定 baseURL <code>/widezone/control</code>，业务代码只写 <code>/json/xxx</code>。前端分层：api 层统一走封装的 http 实例，公共逻辑沉到 composables 和 utils，业务页面只写差异部分。」</p>
+<p><strong>锚点</strong>：5.8 万行（src 实测 58,123）、512 commits/5 个月。</p>
+<h3 id="sec-14">Q9：iOS 首页冻结那个问题，完整讲讲排查过程？（深挖题）</h3>
+<p><strong>答</strong>：「现象是 iOS 小程序首页点商品选择偶尔卡死几十秒，Android 正常。排查三步：</p>
+<ol>
+<li><strong>量化</strong>：vConsole 里放了个 1 秒心跳的 setInterval 探针，复现时数它停跳了几次——停了 65 次，说明 JS 线程被连续占用约 65 秒，不是渲染问题，是同步计算爆炸。</li>
+<li><strong>二分</strong>：把选择器选项从 370 条砍到 40 条，卡顿从 32 秒降到 70 毫秒量级，锁定是选项数量触发。</li>
+<li><strong>根因</strong>：wd-select-picker 的 radio 面板每条选项渲染一个 wd-radio 自定义组件，微信小程序 iOS 端 exparser 对大列表自定义组件的处理是超线性的，两块面板把线程占死。</li>
+</ol>
+<p>修复：10 处大列表商品选择（仪表盘 2 处 + 销售/采购/出入库/调拨/报损/贷记/核销/合同明细各 1 处）整体换成原生 picker 实现的 wd-picker；24 处小列表保持原组件不动。中间还走过一次弯路——怀疑图表库，把 uni-echarts 换成 uCharts，根因确认后回退。」</p>
+<p><strong>锚点</strong>：WideZone-V1.md §7（2026-11-06）、32s/70ms、65 次心跳、10+24 口径。</p>
+<h3 id="sec-15">Q10：root-portal 适配是什么问题？</h3>
+<p><strong>答</strong>：「微信小程序的 scroll-view 会劫持内部元素的 fixed 定位。我们的弹层（picker、日历、下拉）放在 FormPopup 滚动容器里，iOS 真机上弹层被钳制在滚动区内、被底部操作栏裁切。解法是给弹层组件加 <code>:root-portal=&quot;true&quot;</code>，让弹层脱离组件树挂到页面根节点，逃出 scroll-view 的层级陷阱。全站改了 68 处、17 个文件，配套在 App.vue 里写了一批全局样式兜底（root-portal 下 wd-picker-view 滚轮样式、日历确认按钮配色丢失、图标 virtualHost 不渲染这些坑）。」</p>
+<p><strong>锚点</strong>：68 处/17 文件；App.vue 953-1040 行兜底样式。</p>
+<h3 id="sec-16">Q11：主包瘦身 2123KB→1516KB 怎么做的？</h3>
+<p><strong>答</strong>：「两个手段：一是<strong>架构上</strong> ERP 全部业务页面放 <code>pages-erp</code> 分包，主包只留登录、商城、个人中心；二是<strong>构建产物清理</strong>，我写了个 mpDropUnusedStatic 的 Vite 插件，在小程序平台构建收尾时直接从产物里删掉运行时用不到的静态资源——最大头是 zxing.min.js（336KB，扫码库只在 H5 运行时注入，小程序端用的是微信原生 uni.scanCode），还有未引用的图标目录。插件用 writeBundle + closeBundle 双钩子，兼容 dev watch 模式。」</p>
+<p><strong>锚点</strong>：vite.config.ts 22-41 行；zxing 336KB；微信 2MB 主包红线。</p>
+<h3 id="sec-17">Q12：合同电子签整条流程讲一下。</h3>
+<p><strong>答</strong>：「链路是：管理端用合同模板做富文本变量渲染（后端 render 接口出 HTML，前端用 iframe srcdoc 内嵌预览，顺带提示缺失变量）→ 发起签署后生成 token，客户拿免登录链接进来，两条 public 路由：<code>/customer/contract-form</code> 填写页（后端 canEdit 控制）和 <code>/customer/contract</code> 只读签字页，正文用 Blob URL 展示、可预览 PDF，页面上 8 秒轮询签署状态 → 整个系统不依赖 Adobe 通道时还有纸面签署兜底，做了个仿公文版式的打印页。前端做了响应归一化，后端三种签署详情结构统一成一种。这套东西后来 1:1 平移到了移动三端，差异点写在了组件头注释里。」</p>
+<p><strong>锚点</strong>：router/index.ts 37-50 行两条 public 路由；ContractSignView.vue Blob 展示；normalizeEsignDetail；ContractEsignDialog.vue 头注释 8 条差异点。</p>
+<h3 id="sec-18">Q13：国际化怎么做的？商品名多语言怎么回退？</h3>
+<p><strong>答</strong>：「UI 文案走 vue-i18n，数据字段的落地方案是<strong>英文优先、为空回退中文</strong>：工具函数 <code>i18nField(zh, en)</code> 按当前语言取值、英文空则回中文；商品名更细，<code>productNameOf</code> 按英文 nameEn → productNameEn → internalName 逐级兜底。字典类用 description/descriptionEn 同规则。字典请求做了全局单例缓存，多处组件并发共享一次请求。App 端和 Web 端是同名对照实现，行为一致。」</p>
+<p><strong>锚点</strong>：<code>src/utils/dict.ts</code>（i18nField/dictLabel/productNameOf）；useCustomerTypeDict 单例缓存。</p>
+<h3 id="sec-19">Q14：暗黑模式怎么组织的？</h3>
+<p><strong>答</strong>：「CSS 变量体系：一套 <code>--wz-*</code> 语义 token（页面底、卡片底、文字、边框），暗色靠类切换覆盖变量值，组件只认 token 不认死色值。切换器是模块级单例，持久化到本地，同时同步 uni.setTabBarStyle（原生 tabBar 不吃 CSS 变量），H5 端把暗色类挂到 html 根节点——因为系统级弹层拿不到 page 内的变量，挂根节点才能全局跟随。」</p>
+<p><strong>锚点</strong>：App.vue 62-91 行 token 定义；composables/theme.ts；THEME_KEY 持久化。</p>
+<h3 id="sec-20">Q15：usePagedList 这类 composable 解决什么问题？</h3>
+<p><strong>答</strong>：「移动端 20 来个列表页原本各自复制分页逻辑，收敛成三个公共件：<code>usePagedList</code> 管分页加载（触底 loadMore 用 refreshLock + finished 双闸防重复请求，下拉 refresh 成功后 300ms 动画缓冲再解锁，筛选变化 reload 无动画直回第一页）；<code>useDocActions</code> 管单据操作的标准流（确认弹窗→调接口→toast→刷新，内置 acting 防重复提交和空 id 守卫）；<code>useSwipeActions</code> 管左滑操作（维护每行的开合态，先收滑块再复用 useDocActions）。业务页一行调用，这是 AGENTS.md『3 处重复必须抽公共层』规则的落地样本。」</p>
+<p><strong>锚点</strong>：<code>widezone-vue-uniapp/src/composables/</code> 三件套；pages-erp 下 37 个文件引用。</p>
+<h3 id="sec-21">Q16：小程序里 PDF 预览怎么实现的？</h3>
+<p><strong>答</strong>：「分端：Web 端 postDownload 拿 blob，URL.createObjectURL 配 a 标签下载/预览。小程序端走条件编译分支：uni.request arraybuffer 拿字节流 → FileSystemManager.writeFile 写到 USER_DATA_PATH → uni.openDocument 打开（带 showMenu 支持转发）。CSV/HTML 因为 openDocument 的类型限制保留 H5 only。发票、装箱单、合同 PDF 都走这条链。」</p>
+<p><strong>锚点</strong>：http.ts postDownload <code>#ifdef MP-WEIXIN</code> 分支。</p>
+<h3 id="sec-22">Q17：H5 宽屏跳 Web 同功能页怎么做的？会不会循环跳？</h3>
+<p><strong>答</strong>：「断点配对防循环：H5 端 <code>DESKTOP_BREAKPOINT=500</code>，宽于 500 跳 Web；Web 端窄于 500 跳 H5——两边阈值一致。跳转有 5 秒 sessionStorage 冷却哨兵防 dev 环境来回震荡。免登录三页（合同填写/签字/设密码）做例外映射，跳 Web 时透传 token。启动检测一次 + resize 监听。」</p>
+<p><strong>锚点</strong>：App.vue 11-54 行 <code>#ifdef H5</code>；冷却哨兵 key <code>wz-h5-desktop-redirect-at</code>。</p>
+<hr>
+<h2 id="sec-23">四、vcode：AI 编程 CLI 国产化适配</h2>
+<h3 id="sec-24">技术栈速览</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>TypeScript（CLI 源码树 48 万行 TS 的维护改造）、TSX</td>
+</tr>
+<tr>
+<td>框架</td>
+<td>用户中心：React19 + Vite；CLI 本体：Node 运行时的大型 TS 工程</td>
+</tr>
+<tr>
+<td>核心库</td>
+<td>EventSource（SSE 分帧解析）、PostMessage（微信扫码登录回调）、自研 Anthropic→OpenAI 协议翻译层</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>bun build --compile（六平台二进制）、npm run auto 流水线（build→md5→zip→cp→rsync/ssh 22 端口）、Node 轻量服务 my-server（8788 端口，补遥测/MCP 注册表/反馈协议）</td>
+</tr>
+<tr>
+<td>环境配置</td>
+<td>多域名分工：llm.vlan.cn（模型网关）/ fobjapi.vlan.cn（业务 API）/ api.vlan.cn（登录）/ code.vlan.cn（下载站）；目标矩阵 win/mac/linux × x64/ARM 共 6 平台</td>
+</tr>
+<tr>
+<td>我的角色</td>
+<td>前端为主：协议适配层、发布工程、React19 用户中心 + 官网；服务端是 Node 胶水服务（BFF 性质，为补协议而生），不是专职后端开发</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-25">Q18：48 万行的陌生代码库，你怎么接管的？从哪下手？</h3>
+<p><strong>答</strong>：「这库是从发布产物还原出来的源码树（公司授权的维护行为）：拿发布产物和 source maps 把 48 万行、1433 个文件的 TypeScript 工程还原成可读源码。接管分三步：</p>
+<ol>
+<li><strong>立规矩</strong>：定『最小可审计变更』规范——每次改动必须可定位、可回滚、不改无关行，禁止顺手重构。</li>
+<li><strong>补链路</strong>：native 模块缺失的用本地 shim 包补齐，让工程能跑起来。</li>
+<li><strong>改协议</strong>：改造成 OpenAI 兼容的国产模型接入，具体是入口处 <code>applyOpenAICompatibleDefaults</code> 打开兼容开关、指向我们的网关 <code>llm.vlan.cn</code>；客户端工厂检测到兼容 provider 就不走原 Anthropic 客户端，改走我写的翻译层。」</li>
+</ol>
+<p><strong>锚点</strong>：src 实测 480,695 行/1433 文件；<code>bootstrap-entry.ts</code> applyOpenAICompatibleDefaults；<code>services/api/client.ts</code> getAnthropicClient 分支。</p>
+<h3 id="sec-26">Q19：Anthropic 协议转 OpenAI 协议，具体翻译了什么？（深挖题）</h3>
+<p><strong>答</strong>：「写了个 <code>anthropicParamsToOpenAIBody</code> 的翻译层，逐字段映射：system 参数转成 system 角色消息；Anthropic 的 tool_use/tool_result 转成 OpenAI 的 tool_calls 和 role:'tool' 消息；stop_sequences 映射成 stop；output_format 映射成 response_format；鉴权从 x-api-key 换成 <code>Authorization: Bearer</code>。模型列表不写死，服务端下发——CLI 调我们的接口拉该用户可用的模型清单（Qwen、MiniMax 这些）。」</p>
+<p><strong>锚点</strong>：<code>openaiCompatible.ts</code>；<code>openaiCompatModel.ts</code> fetchOpenAICompatModelOptions → fobjapi.vlan.cn 的 models/self 接口。</p>
+<h3 id="sec-27">Q20：除了模型接入，还补了哪些协议服务？</h3>
+<p><strong>答</strong>：「CLI 原来依赖一堆原厂端点，国产化后要自己补齐。自建了一个轻量服务端（8788 端口）：遥测批量上报 <code>/api/event_logging/batch</code>、MCP 注册表 <code>/mcp-registry/v0/servers</code>、CLI 反馈 <code>/api/claude_cli_feedback</code>、metrics 和会话记录，还有 OAuth 流程里的 blob 文件存储。同时在入口把不需要的原厂流量默认关掉，减少不可控外呼。」</p>
+<p><strong>锚点</strong>：<code>vcode/my-server/server.js</code>；VCODE_PLATFORM_BASE_URL。</p>
+<h3 id="sec-28">Q21：SSE 流式是怎么回事？（注意口径）</h3>
+<p><strong>答</strong>：「两条线：一是<strong>登录链路</strong>用 SSE 长连接——设备码登录后 CLI 挂一个 text/event-stream 请求等登录结果，按空行分帧解析，code 102 继续等、200 拿 apiKey、408 超时，这层分帧器是我写的。二是<strong>对话流式</strong>由 llm.vlan.cn 网关承担流式输出，CLI 侧的兼容翻译层目前对 stream 参数是显式拒绝的（直接抛 NotFoundError），保持非流式语义、由网关侧聚合——这是当时的取舍：先保证协议正确性，流式放网关。」</p>
+<p><strong>锚点</strong>：<code>waitForDeviceLogin</code>/<code>extractSsePayloads</code>（bootstrap-entry.ts L319/L336）；⚠ 别说「我把对话流改成了 SSE」，按上面口径说。</p>
+<h3 id="sec-29">Q22：六平台发布流水线怎么做的？</h3>
+<p><strong>答</strong>：「一条 npm 命令 <code>npm run auto</code> 串五个动作：build → md5 → zip → cp → upload。build 用 <code>bun build --compile --minify</code> 一次出六个目标（win-x64、mac-x64、mac-arm、linux-x64、linux-arm、linux-x64-baseline）；每平台产物写 md5 清单供客户端校验；打包后拷贝到下载站目录，rsync 推到服务器（22 端口的 ssh）。2 周从改造到上线。」</p>
+<p><strong>锚点</strong>：package.json L48 <code>auto</code> 脚本链。</p>
+<h3 id="sec-30">Q23：用户中心做了什么？</h3>
+<p><strong>答</strong>：「React19 + Vite。微信扫码登录是 window.open 弹窗 + postMessage 回传，message 事件校验可信 origin 再落会话。业务四块：消费看板（用量统计）、钱包充值（充值计划/下单/订单查询轮询）、API Key 管理（列表/明文查看/搜索）、个人设置。中英双语。请求层按 <code>/ai-fobj/api/</code> 前缀路由到独立网关域名。」</p>
+<p><strong>锚点</strong>：<code>useWeChatLogin.ts</code> TRUSTED_ORIGIN 校验；WalletPage/RechargePage/ApiKeysPage/DashboardPage。</p>
+<h3 id="sec-31">Q24：源码还原这个事，版权/合规上怎么说？（压力题）</h3>
+<p><strong>答</strong>：「这是公司授权的维护行为——我们持有该产品的商业化授权，需要在其停止原厂支持后继续服务客户。还原只用于内部维护和适配，不对外分发源码。如果面试官继续追，就强调『公司授权维护』写在简历上，是有意识做的合规标注。」</p>
+<hr>
+<h2 id="sec-32">五、SD-WAN 异地组网 SaaS（dnet）</h2>
+<h3 id="sec-33">技术栈速览</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>框架</td>
+<td>新版：React19 + Vite + TanStack Query 5 + shadcn/radix UI；旧版：Vue3 + PrimeVue + AG Grid（dnet-web-main，21,033 行）</td>
+</tr>
+<tr>
+<td>核心库</td>
+<td>ECharts（graph 系列 + canvas 渲染器画拓扑）、WebSocket、vitest + node --test</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>tsc --noEmit 零错误门禁（build 脚本前置）、vitest（10 套件 108 用例）、Vite 环境变量（VITE_WS_URL / VITE_SSO_REDIRECT_ORIGINS）</td>
+</tr>
+<tr>
+<td>环境配置</td>
+<td>生产（my.vlan.cn）与演示双模式：demo=1 全走内存数据，不建 WebSocket、不碰真实 API</td>
+</tr>
+<tr>
+<td>我的角色</td>
+<td>纯前端：2.1 万行 Vue3 控制台 → React19+TS 1:1 重写的全部前端工作；后端由公司提供</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-34">Q25：2.1 万行老控制台重写成 React19，怎么敢保证 1:1、零功能缺失？</h3>
+<p><strong>答</strong>：「靠 FEATURE_PARITY 验收合同（见 Q4）+ 三道闸：</p>
+<ol>
+<li><strong>行为清单</strong>：21 个旧文件逐个映射到 React 位置，每项写明保留/补回行为和验证范围；</li>
+<li><strong>机器门禁</strong>：build 前置 tsc --noEmit 零错误，10 个测试文件 108 个用例（api、billing、domain、session、telemetry 等），vitest + node --test；</li>
+<li><strong>分层验证</strong>：每轮迭代结束跑 typecheck + 全量测试，四轮记录都在合同文件里，最后一轮专门做微信登录对齐。</li>
+</ol>
+<p>结果：198 次迭代后部署生产，零功能缺失反馈。」</p>
+<p><strong>锚点</strong>：老版 dnet-web-main 21,033 行 → 新版 dnet-web 12,104 行（结构收敛是正常的）。</p>
+<h3 id="sec-35">Q26：WebSocket 按网络组订阅 + 多级容错，具体实现？（必问）</h3>
+<p><strong>答</strong>：「一个 use-group-events 的 hook 管连接和分发：</p>
+<ul>
+<li><strong>订阅过滤</strong>：一条 WS 连接复用，消息到达后按 <code>params.groupPartyID === 当前 groupId</code> 过滤，只处理当前组的事件——比每组开一条连接省资源；</li>
+<li><strong>重连</strong>：onclose 里 5 秒定时重连；</li>
+<li><strong>降级</strong>：WebSocket 不可用时由数据层 refetchInterval 轮询兜底，保证节点状态最终一致；</li>
+<li><strong>演示模式隔离</strong>：demoMode 下根本不建连，走内存数据，真实 API 永远不会被演示流量污染。</li>
+</ul>
+<p>上游数据失效用 React Query 的防抖批量失效（下一题展开）。老版是全局一个 ws.js 广播，新版按 hook 收敛，这是重写时的明确改进点。」</p>
+<p><strong>锚点</strong>：<code>src/hooks/use-group-events.ts</code>（对应旧 common/ws.js）；onclose 5s（L48）。</p>
+<h3 id="sec-36">Q27：React Query 的 2 秒防抖批量失效是什么设计？</h3>
+<p><strong>答</strong>：「组网设备的状态事件是高频突发的：一次拓扑变化可能同帧推几十条消息。如果每条消息触发一次 invalidateQueries，React Query 会瞬间并发打爆接口。所以 WS 消息先进防抖：clearTimeout + setTimeout 2000ms，窗口内最后只失效一次，且一次 invalidate 同时带 devices/controllers/relays 多个 queryKey——<strong>批量</strong>失效。组内事件窗口更短（1000ms），失效 <code>['group', groupId]</code> 和 devices。另外全局约定：staleTime 15 秒、关闭窗口聚焦重取，mutation 成功统一走 client.invalidateQueries。」</p>
+<p><strong>锚点</strong>：use-group-events.ts L26-39；use-data.ts staleTime 15000。</p>
+<h3 id="sec-37">Q28：Canvas 拓扑图怎么实现的？</h3>
+<p><strong>答</strong>：「ECharts graph 系列按 canvas 渲染器出图，<code>roam: true</code> + <code>draggable: true</code> + scaleLimit 0.3~3 实现拖动缩放重置；网关节点居中、设备网格布局。链路诊断信息（下一跳类型、本地到中转/中转到目标两段延迟、归属地）是后端遥测里取的，延迟为空或 -1 时显示未知，不编数据。没用自研 Canvas 引擎，因为 ECharts graph 的力导向/固定布局加 roam 已经覆盖需求，自研不划算——选型上我倾向不造轮子。」</p>
+<p><strong>锚点</strong>：<code>src/features/subnet-topology.tsx</code>；node-network.tsx 两段延迟；telemetry.ts networkFacts。</p>
+<h3 id="sec-38">Q29：微信 OAuth SSO 的 randcode 中转、600s 会话暂存讲一下。（必问）</h3>
+<p><strong>答</strong>：「流程：PC 端点微信登录 → 生成 randcode → 跳中转页，中转页按 <code>/user/wechat-login/:randcode</code> 组装回调地址并把业务 <code>redirect</code> 参数透传 → 拿授权地址整页跳微信 → 用户扫码确认 → 后端把登录结果挂在这个 randcode 上。PC 侧登录前先把 randcode 存 localStorage：<code>{randcode, exp: now+600000}</code>，<strong>600 秒暂存</strong>，这样扫码跳转/刷新后回来还能续上流程；优先级是 query 参数 &gt; 路由参数 &gt; 暂存。成功页读 redirect 目标延迟 600ms 回跳第三方，失败回登录页继续带着 redirect。」</p>
+<p><strong>锚点</strong>：<code>src/pages/auth.tsx</code> loginRandcode.remember（L23-33）、WechatLoginRedirect（L593-604）。</p>
+<h3 id="sec-39">Q30：open-redirect 白名单怎么收紧的？</h3>
+<p><strong>答</strong>：「<code>safeRedirect</code> 只放行 <code>/</code> 开头的站内路径，显式拒绝 <code>//</code> 开头（协议相对 URL 漏洞）和反斜杠；SSO 回跳目标如果是绝对 URL，配置了 <code>VITE_SSO_REDIRECT_ORIGINS</code> 白名单（逗号分隔 origin）后，非同源且不在白名单的直接返回 null 拒绝跳转。这个行为有专门单测。」</p>
+<p><strong>锚点</strong>：<code>src/lib/domain.ts</code> L123-153；domain.test.ts「wechat sso redirect whitelist」。</p>
+<h3 id="sec-40">Q31：演示模式隔离是什么意思？</h3>
+<p><strong>答</strong>：「销售/演示环境不能碰生产 API。判定链：URL <code>?demo=1</code> 或 localStorage/sessionStorage 标记 → demoMode 为真后，请求层动态 import 一个 demo 模块，全部走内存假数据（8 台演示设备），真实请求函数根本不会执行；demo=0 可退出。配套约束写进 AGENTS.md：演示模式必须显式标注，禁止用假数据掩盖真实错误。WebSocket 在 demo 下也不建连。」</p>
+<p><strong>锚点</strong>：<code>src/lib/api.ts</code>、demo.ts、KEY <code>vlan-demo-data-v1</code>。</p>
+<h3 id="sec-41">Q32：10 套件 108 用例，都测了什么？为什么这些值得测？</h3>
+<p><strong>答</strong>：「挑的是<strong>纯逻辑层</strong>：SSO 白名单、在线判定规则、兑换码延期的 previewExpiryDate 计算、下载 URL 拼接回归、演示模式隔离、会话与凭证处理、遥测数据归一化。原则是测『决定正确性的纯函数』，不测 UI 皮肉——组件层靠 tsc 类型 + 人工验收合同。这个取舍在单人+AI 结对的节奏下性价比最高。」</p>
+<p><strong>锚点</strong>：vitest + node --test；domain 26 个、telemetry 14、session 13。</p>
+<h2 id="sec-42">五·补、Windows 桌面客户端（C# WinUI3 原生重写，SD-WAN 的第三端）</h2>
+<h3 id="sec-43">技术栈速览</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>C# / .NET 10（net10.0-windows10.0.22621.0）</td>
+</tr>
+<tr>
+<td>UI 框架</td>
+<td>WinUI3（WindowsAppSDK 2.4）+ Microsoft.UI.Reactor（React 风格 C# 组件框架，目录名 desktop-app-microsoft-ui-reactor 即来自它）</td>
+</tr>
+<tr>
+<td>关键库</td>
+<td>SSH.NET 2026.0（SSH/SFTP）、WebView2（xterm 终端壳）、自研响应式引擎 + 13 个 V 系列组件 + Pinia 风格 Store</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>dotnet publish（x64/arm64 双架构）、NSIS 安装包、C 写的 UpdateBridge 过渡进程、xUnit</td>
+</tr>
+<tr>
+<td>环境配置</td>
+<td>默认 framework-dependent 分发（WindowsPackageType=None 防误嵌 65MB 运行时），Full 版 SelfContained；R2R 与 Reactor 不兼容（0xC000027B 崩溃）所以关闭</td>
+</tr>
+<tr>
+<td>我的角色</td>
+<td>AI 结对独立交付：产品定义、架构边界、验收门禁本人负责，C# 实现大头 AI 结对产出——定位是「会写工程级 C# 的前端」，不冒充 .NET 工程师</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-44">Q32·A：为什么把 Tauri2 客户端重写成 C#？Tauri2 不挺好的吗？（必问）</h3>
+<p><strong>答</strong>：「Tauri2 版（Vue3 + Rust 业务层 + 外置 edge 引擎）能跑，但 Windows 体验不够『原生』：WebView2 壳启动路径长，托盘、自启动、TAP 驱动安装这些系统级行为要绕；安装分发也被运行时牵制。重写目标写在 README 里：用 C#+WinUI3 原生实现替代 Tauri2 版的全部业务行为，像素级对齐老客户端。实际收益：单 exe 非打包分发、剔掉 WinAppSDK AI 运行时约 41MB、系统级行为直接走 Win32。」</p>
+<p><strong>锚点</strong>：README.md L2；TODO/R0-R20.md「像素级对齐 vlan-old」；csproj L16-18 WindowsPackageType=None。</p>
+<h3 id="sec-45">Q32·B：听说你在 C# 里造了个 Vue3 响应式引擎？为什么造这个轮子？（深挖题，最出彩）</h3>
+<p><strong>答</strong>：「因为重写约束是『行为对齐 Vue3 版』，而我的心智模型就是 Vue——干脆把 Vue3 响应式语义原样移植成 C#：Effect 用 ThreadStatic 的 Ambient 做依赖收集，运行时先清旧依赖再重收集；Ref 在 getter 里 track、值相等短路；Scheduler 按 effect/store 实例 key 去重合并（等价 Vue 的 queueJob），flush 走 DispatcherQueue 回 UI 线程，非 UI 线程退化线程池，测试可注入。上层配了 Pinia 风格 Store（State 快照 + Mutate + Version + Subscribe）和 React hooks 风格的 UseStore/UseComputed/UseI18n。价值三个：AI 结对的产出风格统一可控；UI 逻辑按 Vue 心智写，迁移期两边能对照排错；引擎是纯逻辑层，配了 41 个 xUnit 用例兜底。」</p>
+<p><strong>锚点</strong>：src/Reactive/Effect.cs（ThreadStatic Ambient L10）、Ref.cs（TrackDependency L17 / 值相等短路 L22）、Scheduler.cs（按 key 去重 L37-44 / DispatcherQueue flush L74-85）、Store.cs（Pinia 语义 L14-58）、tests/ 41 个 [Fact]/[Theory]。</p>
+<h3 id="sec-46">Q32·C：桌面端的「原生」难点和 Web 有什么不一样？</h3>
+<p><strong>答</strong>：「举三个真踩过的：一是无边框窗口——SetBorderAndTitleBar 去掉系统标题栏后有一圈 7.5px 白边，得子类化 WM_NCCALCSIZE 消掉，还撞上 WinAppSDK 已知 bug（IsMaximizable 失效）；二是窗口拖动——Win32 的模态拖动循环对声明式 UI 树不生效，最后用 16ms 定时器轮询 + AppWindow.Move 自己实现；三是崩溃自愈——原生崩溃用 RegisterApplicationRestart 让系统拉起（60s 门槛防循环重启），托管异常在 UnhandledException 里主动 Relaunch，再监听 TaskbarCreated 消息让 Explorer 重启后托盘图标自动重建。还有 TAP 虚拟网卡：tapinstall 装驱动后 20s/500ms 轮询等新网卡出现，netsh 改名 n2n，失败回退 VBS 脚本。」</p>
+<p><strong>锚点</strong>：Program.cs L117-123 / L171-229 / L237-278；CrashSelfHealService.cs L26-40；WatchdogService.cs L6-17；TapAdapterService.cs L37-55。</p>
+<h3 id="sec-47">Q32·D：AnyScp 的终端是怎么嵌进桌面窗口的？</h3>
+<p><strong>答</strong>：「SSH 用 SSH.NET，CreateShellStream 直接申请 xterm-256color 终端；tmux 不走启动参数，连上后往 shell 写 tmux attach。渲染是 WebView2 加载本地 xterm.html，用 SetVirtualHostNameToFolderMapping 映射成 anyscp.local 域名绕开 file:// 限制，输入输出双向 base64 PostWebMessage 桥接。一个前端人才懂的坑：WebView2 有 airspace 问题，XAML 的 MenuFlyout 会被盖住，右键菜单最后用 Win32 TrackPopupMenu 画。」</p>
+<p><strong>锚点</strong>：SshSessionService.cs L42 / L44-45；AnyScpTerminalHost.cs L43-49 / L17；Assets/anyscp/xterm.html。</p>
+<h3 id="sec-48">Q32·E：Edge 引擎进程怎么管理的？（加分题）</h3>
+<p><strong>答</strong>：「edge.exe 单参数 edge.conf 启动，CREATE_NO_WINDOW 不弹黑框；控制面是 UDP 5644 环回，帧格式『msgtype tag cmd』，tag 0-999 循环复用防碰撞，还要 SIO_UDP_CONNRESET 关掉 WSAECONNRESET，否则对端重启自己 socket 就抛异常。进程清理用 tasklist 检测 + 3 轮 taskkill 保证杀干净。」</p>
+<p><strong>锚点</strong>：EdgeProcessManager.cs L15 / L22 / L36-53；JsonUdp.cs L36 / L42 / L50。</p>
+<hr>
+<h2 id="sec-49">六、FMT 量化平台</h2>
+<h3 id="sec-50">技术栈速览</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>TypeScript / JS（前端）、Python（后端，需求驱动编写）</td>
+</tr>
+<tr>
+<td>框架</td>
+<td>前端：Vue3 + Vite；后端：Flask + Celery + TensorFlow + MLflow</td>
+</tr>
+<tr>
+<td>核心库</td>
+<td>AG Grid Enterprise 32（深度定制）、PrimeVue4、ECharts5、Pinia（SSE 任务状态 store）、nanoid（稳定 rowId）；后端 numpy / pytest</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>双 Vite 配置（vite.config.js → test、vite.config.prod.js → prod）、deploy.py 部署脚本、nginx 子路径反代</td>
+</tr>
+<tr>
+<td>环境配置</td>
+<td>base <code>/FMT/</code>（test）与 <code>/</code>（prod），产物 dist-test / dist-prod 分离；SSE 地址同步带前缀</td>
+</tr>
+<tr>
+<td>我的角色</td>
+<td>前端为主（前端 414 commits vs 后端 192）：量化配置界面、任务编排交互、AG Grid 工程；Python 后端是前端需求驱动的工程实现，定位为「会写工程级 Python 的前端」，不冒充专职后端</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-51">Q33：五阶段特征工程链是怎么配置化的？</h3>
+<p><strong>答</strong>：「核心是一张 AG Grid 可编辑表格（TypeTable.vue，17 个配置列）：每行是一个特征列，配置它的缺失值处理（imputation）、方差稳定化、差分阶数、哑变量、派生类型（含滚动窗口 Pct Rank）和标准化方式；<code>isTarget</code> 列标记预测目标，带唯一性互斥校验。整表序列化成 feature_configs JSON 提交给后端，后端 FeatureGenerator 按配置逐列 fit/transform，产出六份中间快照（imputed/stabilized/dummy/derived/standardized/final）。新策略接入就是填表，不写代码。」</p>
+<p><strong>锚点</strong>：<code>fmt-web-old/src/views/data-models/setupView/TypeTable.vue</code>；fmt-python <code>FMTDataPipeline.py</code>。</p>
+<h3 id="sec-52">Q34：「位移参数防前视偏差」具体怎么防的？（量化面试官必问）</h3>
+<p><strong>答</strong>：「两层防线：</p>
+<ol>
+<li><strong>特征工程层</strong>：派生特征的 shift 方向按用途强制区分——target 用正向 shift 取<strong>未来</strong>值（要做预测的答案），feature 用负向 shift 取<strong>历史</strong>值（能拿到的过去），方向在 DerivedModifier 里写死并注释，配置错了方向直接语义错误而不是悄悄泄漏。</li>
+<li><strong>回测层</strong>：tradingGL 回测里信号 shift(1)——今天收盘产生的信号<strong>次日才成交</strong>，杜绝用当日信号交易当日价格。</li>
+</ol>
+<p>另外每次训练落 BOM：数据哈希 + pip freeze + git commit 指纹，实验可复现可审计。」</p>
+<p><strong>锚点</strong>：<code>DerivedModifier.py</code> L52-83（shift 反号注释）；<code>tradingGL.py</code> L73；runDataPipeline.py BOM。</p>
+<h3 id="sec-53">Q35：六类模型「统一四段式接口」是什么？</h3>
+<p><strong>答</strong>：「LSTM/GBT/Linear/Logistic/Ridge/Lasso 六类模型，每类固定四个后端路由：<code>train_model</code>（返回 202 + task_id）→ SSE 状态流 → <code>backtest</code> → <code>tune_thresholds</code>。前端每类模型配同构的四页（Setup/Results/Detail/Register），Register 页做 MLflow 注册，用 alias 打 QA/Production 标记。好处是加第七类模型时前后端都是复制既有模式，边际成本极低。」</p>
+<p><strong>锚点</strong>：fmt-python app.py 四段路由；MLflow alias QA/Production。</p>
+<h3 id="sec-54">Q36：训练任务是轮询还是推送？</h3>
+<p><strong>答</strong>：「SSE 推送。前端 EventSource 连 <code>/fmt/api/web-flux/status/{taskId}</code>，收 SUCCESS/FAILURE 后回查一次拿结果再回调，不是 setInterval 轮询。后端 Celery worker 训练任务用 update_state(PROGRESS) 上报进度，task_postrun 钩子里清理 TensorFlow session 防显存泄漏。」</p>
+<p><strong>锚点</strong>：<code>src/stores/sse.js</code> startConnection；<code>celeryWorker.py</code>。</p>
+<h3 id="sec-55">Q37：Buy-Sell Solver 是什么？</h3>
+<p><strong>答</strong>：「买卖阈值寻优工具：对特征值做分位数扫描（前端配 4~20 组分位数），后端对 buy×sell 阈值做双层网格，每个组合跑一次基础回测，按累计损益取最优组合。结果是个 PnL 矩阵：AG Grid 动态列表格 + ECharts 折线（带 dataZoom）两种视图。」</p>
+<p><strong>锚点</strong>：<code>mlSolver.py</code> calculate_feature_quantiles + sweep_feature_threshold_matrix；BuySellSolverSetUP.vue。</p>
+<h3 id="sec-56">Q38：AG Grid 列宽自适应和列虚拟化为什么冲突？怎么解决？（深挖题）</h3>
+<p><strong>答</strong>：「autoSizeAllColumns 的工作原理是测量每列单元格内容宽度，而列虚拟化开启时<strong>未渲染的列根本没有 DOM</strong>，测出来宽度是 0，自适应结果就是错的。解决：全项目 26 个网格统一 <code>:suppressColumnVirtualisation=&quot;true&quot;</code>（用列数规模评估过，关掉虚拟化的内存代价可接受），并在 onRowDataUpdated 后 await nextTick() 再 autoSize + refreshCells(force)，保证数据更新后测量的是新内容。」</p>
+<p><strong>锚点</strong>：TypeTable.vue L47/L1248-1258；masterGrid.vue。</p>
+<h3 id="sec-57">Q39：编辑后滚动重置的问题呢？</h3>
+<p><strong>答</strong>：「根因是 AG Grid 认不出『更新后的行是原来的行』，整表重建行节点，滚动位置丢失。解法是给网格定 <code>getRowId</code> 返回稳定 ID，新增/复制行时用 nanoid(8) 生成，单元格级更新按 rowId 定位。行节点复用了，滚动自然不重置。这两个坑（Q38+Q39）是 AG Grid 大数据量场景最典型的两个，我都在 FMT 落过方案。」</p>
+<p><strong>锚点</strong>：TypeTable.vue L132 getRowId；nanoid(8) 于 L736/838/1169/1197。</p>
+<h3 id="sec-58">Q40：三套主题一键联动怎么做的？</h3>
+<p><strong>答</strong>：「PrimeVue4 用 darkModeSelector 机制：一个 toggleDarkMode 在 documentElement 上切 <code>app-dark</code> 类；AG Grid 侧用 SCSS 在同名类下重写 quartz 主题的 CSS 变量；ECharts 引入 dark-bold 主题、主色统一取全局 layoutConfig.primary。三套库各自有主题机制，我的工作是把它们都挂到<strong>同一个根类 + 同一组色板变量</strong>上，切一处全联动。」</p>
+<p><strong>锚点</strong>：layout.js toggleDarkMode；main.js darkModeSelector；ag-grid.scss；echart.js。</p>
+<h3 id="sec-59">Q41：多环境部署怎么做的？</h3>
+<p><strong>答</strong>：「两份 Vite 配置按环境构建：test 配置 base <code>/FMT/</code>、产物 dist-test；prod 配置 base <code>/</code>、产物 dist-prod，nginx 按 <code>/FMT/</code> 子路径反代，SSE 的 URL 也同步带前缀。配 deploy.py 一键部署。多 OAuth（GitHub/Google/Facebook）是标准 code 换 token 流程，前端拼 authorize 地址、回调取 code POST 后端换会话。」</p>
+<p><strong>锚点</strong>：vite.config.js 与 vite.config.prod.js；sse.js L53。</p>
+<hr>
+<h2 id="sec-60">七、EMS 电站监控</h2>
+<h3 id="sec-61">技术栈速览</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>TS/TSX / JS</td>
+</tr>
+<tr>
+<td>框架</td>
+<td>Web：Ant Design Pro / UmiJS（React）；移动端：Taro3 + React18</td>
+</tr>
+<tr>
+<td>核心库</td>
+<td>@svgdotjs/svg.js（拓扑组态引擎）、ECharts（registerMap 中国地图总览）、原生 WebSocket</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>UmiJS 多环境构建、版本控制/远程升级模块、nginx 部署</td>
+</tr>
+<tr>
+<td>环境配置</td>
+<td>多电站客户按目录隔离配置（充电桩/电信/汀湘/丁峰/汕头/湘江壹号等），公共骨架 + 客户 dataHandel 配置层；7×24 监控大屏</td>
+</tr>
+<tr>
+<td>我的角色</td>
+<td>纯前端：Web 监控端 + Taro 移动端的全部前端研发；后端与设备侧由公司提供</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-62">Q42：SVG.js 拓扑引擎怎么实现的？（必问）</h3>
+<p><strong>答</strong>：「用 @svgdotjs/svg.js 画设备图元（line+rect），三个核心机制：</p>
+<ul>
+<li><strong>状态着色</strong>：遥测状态（光伏/风机/BMS/逆变器 status）映射连线样式——启用实线、断开虚线，颜色蓝/灰两档；</li>
+<li><strong>功率流向动画</strong>：电流 ≠0 时在连线上放一个流动光块（rect.animate 2 秒 loop 移动到终点），电流 =0 则透明不流动；按电流正负翻转动画起终点，方向即功率方向；</li>
+<li><strong>设备图标</strong>：不同设备不同图标，电池按 SOC 分四档换图（25/50/75/100%）。</li>
+</ul>
+<p>数据来自组态接口的层级结构（站→汇流→设备），前端按 schema 渲染。」</p>
+<p><strong>锚点</strong>：<code>selectSystems/dataHandel.ts</code>（lineStyleType/lineStyleColor/effectColor/flowFangXiang）；anSVG.tsx animate；imgDes.tsx SOC 四档。</p>
+<h3 id="sec-63">Q43：「监控骨架与电站配置分离」具体指什么？</h3>
+<p><strong>答</strong>：「公共骨架是 selectSystems/components（图元渲染、动画引擎、通用交互），每个电站客户一个配置目录：dataHandel.ts 定义字段映射（哪类设备取哪个遥测键、哪些启用）和连线端点表，设备清单走独立 CRUD 接口。还有<strong>特例规则</strong>机制：某站功率符号约定和其他站相反，就在 imgDes 里按电站 ID 注入不同的充放电判断阈值（±3）。新电站接入 = 复制一份配置目录改映射，几天上线，不碰骨架代码。」</p>
+<p><strong>锚点</strong>：components 公共 vs chongdian/dianXin/dingfeng/pinenTest/shantou/xjyh 各客户目录；emsId==='zkpe00001' 阈值特例。</p>
+<h3 id="sec-64">Q44：EMS 的 WebSocket 遥测怎么做的？</h3>
+<p><strong>答</strong>：「一个 useWebsocket hook：连接建立后发订阅控制报文（按 request_type 订阅/退订指定数据流）；心跳 30 秒一次 Ping；断线重连看关闭码——非 1000（异常断开）延时 2 秒重连，上报类地址 5 秒重建。只在监控页和事件页启用连接，页面卸载退订。这套和后来 SD-WAN 的分组订阅+轮询降级是演进关系：EMS 是单通道+页级开关，SD-WAN 升级成消息过滤+防抖批量失效+查询层降级。」</p>
+<p><strong>锚点</strong>：<code>common/websocket/index.js</code>；30s Ping；e.code!=1000 判断。</p>
+<hr>
+<h2 id="sec-65">八、个人项目（弈棋连线 + chessDrill）</h2>
+<h3 id="sec-66">技术栈速览</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语言</td>
+<td>Rust（1.6 万行，AI 结对，我负责架构边界与验收门禁）、TypeScript/TSX、Python（YOLOv8 训练/推理）</td>
+</tr>
+<tr>
+<td>框架</td>
+<td>Tauri2（桌面）、React + Vite（界面）、官网独立部署</td>
+</tr>
+<tr>
+<td>核心库</td>
+<td>Pikafish/Rapfi（UCI 引擎，子进程 stdio 对接）、YOLOv8（象棋识别；五子棋降级为传统 CV）、PGN/XQF 棋谱解析、Ed25519（离线授权验签）、ffmpeg + Edge TTS（解说视频合成）</td>
+</tr>
+<tr>
+<td>工具链</td>
+<td>tauri build / MSI 打包、官网 chess.zserver.online 分发</td>
+</tr>
+<tr>
+<td>环境配置</td>
+<td>Windows 为主的桌面分发；4 款产品复用同一套授权/打包/分发骨架（约 70% 架构复用）</td>
+</tr>
+<tr>
+<td>我的角色</td>
+<td>独立开发者：产品定义→架构→AI 结对开发→商业化分发一人闭环；定位是「前端工程师的产品化延伸」，不是转全栈</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-67">Q45：为什么要做这个？和主业什么关系？</h3>
+<p><strong>答</strong>：「两个动机：一是 AI 结对工作流我在公司用了大半年，想验证它在<strong>从 0 到 1、一个人全栈</strong>的场景下能走多远——产品定义、Rust 架构、商业化分发全程跑通；二是桌面 + AI 是我的方向，棋类是很好的试验田：有实时引擎（Pikafish 每秒千万级节点）、有 CV（棋盘识别）、有桌面工程（打包/授权/更新），麻雀虽小五脏俱全。结果：4 款 Tauri2 产品约 3.1 万行，在售。」</p>
+<p><strong>锚点</strong>：代码在 C:\w\chessDrill（主应用）、chessboard（YOLOv8 识别）、gomoku-dev（五子棋）、chesslink-site（官网）。</p>
+<h3 id="sec-68">Q46：YOLOv8 棋盘识别怎么接进引擎的？</h3>
+<p><strong>答</strong>：「链路：截屏/摄像头帧 → YOLOv8 检测棋子类别和格位 → 前端按棋盘坐标组装 FEN 局面 → 交给引擎。五子棋那条线后来放弃了 YOLO，改传统 CV（格线投影 + 模板匹配），CPU 开销降 1-2 个数量级——因为五子棋子型单一，深度模型是杀鸡用牛刀，这个技术选型修正本身面试可以讲：<strong>先上重方案再按实测降级</strong>。象棋保留 YOLOv8，因为象棋子类多、形变光照复杂，检测模型值得。」</p>
+<p><strong>锚点</strong>：C:\w\chessboard README/project.md；「约 70% 架构复用」指四款产品共享棋盘/引擎对接骨架。</p>
+<h3 id="sec-69">Q47：Pikafish 引擎怎么对接的？</h3>
+<p><strong>答</strong>：「标准 UCI 协议：Rust 侧子进程拉起引擎，stdin/stdout 通信，go 命令带时限，解析 info 行拿 MultiPV 多分支评分，前端渲染成分析面板（每条变着带评分和最佳路线）；中文记谱是把着法坐标转成中文纵线格式。chessDrill 还做了 PGN/XQF 棋谱解析、复盘时对照引擎分析逐手打分，ffmpeg + Edge TTS 把复盘合成解说视频。」</p>
+<p><strong>锚点</strong>：src-tauri/src/engine.rs、analysis.rs；review/AnalysisPanel.tsx。</p>
+<h3 id="sec-70">Q48：商业化怎么做的？离线授权是什么方案？</h3>
+<p><strong>答</strong>：「Ed25519 离线授权：服务端用私钥签发含机器指纹和有效期的授权证书，客户端内置公钥本地验签，不联网也能校验——桌面产品不能强依赖在线激活。分发走 MSI 安装包 + 官网下载。这套授权 + 打包 + 官网 + 支付的完整闭环，4 款产品复用同一骨架。」</p>
+<p><strong>锚点</strong>：gomoku-dev 里可见 wzqlink MSI 产物。</p>
+<hr>
+<h2 id="sec-71">九、技能基础题（结合项目答，不背八股）</h2>
+<h3 id="sec-72">Q49：WebSocket 心跳和重连的通用方案？</h3>
+<p><strong>答</strong>：「我两个项目两套实现可以对比着讲：EMS 是<strong>页级单通道</strong>——30 秒 Ping 心跳，onclose 看关闭码，非 1000 才重连（1000 是正常关闭），2~5 秒退避；SD-WAN 是<strong>消息过滤 + 降级</strong>——单连接按 groupPartyID 过滤分发，断线 5 秒重连，连续失败时数据层降级到 refetchInterval 轮询，恢复后自动切回。设计原则：心跳防假死、关闭码区分主动被动、降级保最终一致、重连后必须主动拉一次全量（WS 只推增量）。」</p>
+<h3 id="sec-73">Q50：React 和 Vue3你怎么选型？</h3>
+<p><strong>答</strong>：「按团队和生态选，不按信仰：重表格重表单的中后台，Vue3+Element Plus/AG Grid 生态成熟、模板上手快，ERP 我选了 Vue3；强交互、状态复杂、要和服务端状态库深度配合的（SD-WAN 这种实时控制台），React19+TanStack Query 的失效/缓存模型更顺手。两个我都在生产交付过，重写项目两边都写过的经验直接受益——知道每边的坑在哪。」</p>
+<h3 id="sec-74">Q51：uni-app 一套代码三端，实际坑在哪？</h3>
+<p><strong>答</strong>：「最大的坑是<strong>条件编译的边界</strong>和小程序运行时的差异：iOS 小程序自定义组件性能爆炸（Q9 的冻结案）、scroll-view 劫持 fixed（Q10 的 root-portal 案）、openDocument 类型限制、原生 tabBar 不吃 CSS 变量（Q14 的 setTabBarStyle 同步）。方法论：平台差异全部收进 <code>#ifdef</code> 分支和 composable 里，业务层永远写一套。」</p>
+<h3 id="sec-75">Q52：前端单元测试怎么做才不是形式主义？</h3>
+<p><strong>答</strong>：「我的原则：测纯函数和契约，不测皮肉。dnet 的 108 个用例全在 lib 层——白名单、过期计算、数据归一化、隔离逻辑，这些是『错了直接资损』的代码。组件交互靠 TypeScript 类型 + 人工验收清单（FEATURE_PARITY）。AI 结对时代这个策略更重要：门禁必须机器可判，纯函数测试正是机器可判的。」</p>
+<h3 id="sec-76">Q53：你做过哪些性能优化？</h3>
+<p><strong>答</strong>：「按场景分层说：<strong>运行时</strong>——iOS 小进程冻结的二分定位与组件替换（65s→正常）、上百路 WebSocket 内存泄漏排查（安加互联，定位到未释放的订阅句柄）；<strong>加载</strong>——小程序主包 2123→1516KB（分包+产物清理插件）、SEO 预渲染（安加互联猎报）；<strong>渲染</strong>——ECharts 大屏数据聚合、AG Grid 虚拟化取舍。每个都有量化数字。」</p>
+<h3 id="sec-77">Q54：Next.js SSR 用过吗？</h3>
+<p><strong>答</strong>：「技能上列了（官网/用户中心方向），深度实战主要在客户端 SPA 和桌面端。如果面试官深挖 SSR，如实说：用过的部分是 Next.js 的路由/渲染模式在官网项目，SSR 水合细节不装精通，往 CSR 性能优化和工程化上引。」</p>
+<hr>
+<h2 id="sec-78">十、行为与 HR 题</h2>
+<h3 id="sec-79">Q55：为什么想离开现在的公司？</h3>
+<p><strong>答</strong>：「智维宝三年完成了三件事：多产品线客户端从 0 交付、AI 结对工作流跑通、48 万行陌生库接管。接下来想找<strong>更大规模的前端团队</strong>：我的工作流在单人+AI 模式下已验证，想验证它在多人协作、更大业务体量下的放大效果；另外个人产品方向让我对 AI 工程化岗位有持续热情。往『更大平台 + AI 工程化方向』上说，不贬现东家。」</p>
+<h3 id="sec-80">Q56：你怎么带实习生？</h3>
+<p><strong>答</strong>：「安加互联带过：任务安排上给『有明确验收标准的小任务』，比如一个带空态和 loading 的列表组件；review 时讲为什么而不只是改对错；让他两周内独立跟一个迭代。原则是验收标准先行——这也是我后来做 AI 验收合同的方法论源头：<strong>人和 AI 都需要明确的验收合同</strong>。」</p>
+<h3 id="sec-81">Q57：8 年了写代码和带人怎么平衡？职业规划？</h3>
+<p><strong>答</strong>：「近三年的答案是：代码交给 AI 结对，我的时间花在架构边界、验收门禁、代码评审上——8 年经验最值钱的是判断力不是打字速度。规划：往 AI 工程化/前端架构走，个人产品的商业化经验（授权、支付、分发）也能复用到公司产品的商业化模块。」</p>
+<h3 id="sec-82">Q58：期望薪资？</h3>
+<p><strong>答</strong>：「先反问岗位职级和薪资结构再报数。报数锚点：当前薪资 + 20~30%，理由是独立交付 4 条产品线的完整责任 + AI 工程化的稀缺组合。不给具体数（按用户实际填），话术：『更看重平台和方向，数字希望在合理涨幅范围内谈』。」</p>
+<hr>
+<h2 id="sec-83">十一、反问环节（准备 3 个）</h2>
+<ol>
+<li>「团队现在 AI 辅助研发的实践到什么程度？有没有规范层面的沉淀？」（把话题引回你的强项）</li>
+<li>「这个岗位进来的第一件事，预期是接哪条产品线？是绿地还是存量改造？」（接陌生代码库是你的强项，引导他往这问）</li>
+<li>「前端在架构层面的技术决策权有多大？」（判断团队成熟度）</li>
+</ol>
+<hr>
+<h2 id="sec-84">附：数字速记卡（面试前 10 分钟过一遍）</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 万行/1433 文件</td>
+<td>vcode 源码树（实测 480,695 行）</td>
+</tr>
+<tr>
+<td>5.8 万行 / 512 commits / 5 个月</td>
+<td>ERP Web 端</td>
+</tr>
+<tr>
+<td>21,033 → 12,104 行 / 198 次迭代</td>
+<td>SD-WAN 重写</td>
+</tr>
+<tr>
+<td>10 套件 / 108 用例</td>
+<td>dnet 测试（vitest + node --test）</td>
+</tr>
+<tr>
+<td>4.3 万行 C# / 41 用例 / 13 组件</td>
+<td>WinUI3 桌面客户端（AI 结对交付）</td>
+</tr>
+<tr>
+<td>414 / 192 commits</td>
+<td>FMT 前端 / 后端</td>
+</tr>
+<tr>
+<td>2.1 万行 Vue3 → React19+TS</td>
+<td>重写前后</td>
+</tr>
+<tr>
+<td>370 条→40 条 / 32s→70ms / 停跳 65 次</td>
+<td>iOS 冻结定位</td>
+</tr>
+<tr>
+<td>2123→1516KB（zxing 336KB）</td>
+<td>小程序主包</td>
+</tr>
+<tr>
+<td>68 处 root-portal / 17 文件</td>
+<td>弹层加固</td>
+</tr>
+<tr>
+<td>10 处替换 + 24 处保留</td>
+<td>iOS 冻结修复口径</td>
+</tr>
+<tr>
+<td>600s / 30s / 5s / 2s / 1000ms</td>
+<td>SSO 暂存 / EMS 心跳 / dnet 重连 / 防抖 / 组内失效</td>
+</tr>
+<tr>
+<td>4~20 分位数 / 双层网格</td>
+<td>Buy-Sell Solver</td>
+</tr>
+<tr>
+<td>±3 阈值特例 / zkpe00001</td>
+<td>EMS 特例规则</td>
+</tr>
+<tr>
+<td>3.1 万行 / 1.6 万行 Rust / 4 款产品</td>
+<td>个人项目</td>
+</tr>
+<tr>
+<td>17 列配置（≈19 项）</td>
+<td>FMT 特征工程表</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<p class="meta">生成于 2026/12/1 16:13:55</p>
+</div>
+</body>
+</html>
