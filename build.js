@@ -122,6 +122,8 @@ strong{color:var(--accent)}
   h2{font-size:18px;margin:26px 0 10px}
   h3{font-size:16px}
   .topbar{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .topbar details{order:5;flex:1 1 100%}
+  .topbar details[open] .toc{max-height:45vh;overflow-y:auto}
   .card{padding:16px;border-radius:14px}
   .card .t{font-size:17px}
   .hero{padding:28px 0 4px}
