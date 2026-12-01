@@ -201,6 +201,7 @@ const r1 = renderDoc(path.join(ROOT, '..', '面试问答.md'), 'qa.html', '面�
 const r2 = renderDoc(path.join(ROOT, '..', '前端基础问答.md'), 'basics.html', '前端基础问答', {
   '面试问答.md': 'qa.html',
 });
+const r3 = renderDoc(path.join(ROOT, '速成手册-vcode与WinUI3.md'), 'cheat.html', '速成手册', null);
 fs.copyFileSync(SRC_PDF, path.join(ROOT, 'resume.pdf'));
 
 const builtAt = new Date().toLocaleString('zh-CN', { hour12: false });
@@ -238,6 +239,11 @@ ${THEME_INIT}
       <div class="t">前端基础问答</div>
       <div class="d">144 题纯技术八股：JS / CSS / 浏览器 / 网络 / Vue / React / TS / 工程化 / 性能 / 移动端 / 手写 / AI</div>
     </a>
+    <a class="card" href="cheat.html">
+      <span class="arrow">›</span>
+      <div class="t">速成手册</div>
+      <div class="d">vcode 与 WinUI3 项目速览：经历叙事 / 业务流程 / 技术弹药库 / 数字锚点 / 上下游协作口径</div>
+    </a>
   </div>
   <p class="meta">更新于 ${builtAt}</p>
 </div>
@@ -250,5 +256,6 @@ fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
 
 console.log(
   'OK qa.html', r1.kb + 'KB', 'sections:', r1.sections,
-  '| basics.html', r2.kb + 'KB', 'sections:', r2.sections
+  '| basics.html', r2.kb + 'KB', 'sections:', r2.sections,
+  '| cheat.html', r3.kb + 'KB', 'sections:', r3.sections
 );
