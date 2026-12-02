@@ -125,7 +125,7 @@ strong{color:var(--accent)}
 <div class="wrap">
 <main><h1>速成手册：vcode 与 WinUI3 桌面客户端</h1>
 <blockquote>
-<p>用途：这两个项目你没实际参与，但面试口径里属于「智维宝期间交付」。本文把两个项目压缩成<strong>能像亲历者一样讲</strong>的材料：经历叙事 → 业务流程 → 开发流程 → 技术弹药库 → 数字锚点 → 追问应答 → 风险红线。
+<p>用途：这两个项目在简历上属于你的「智维宝期间交付」。本文把两个项目压缩成<strong>能像亲历者一样流畅讲</strong>的材料：经历叙事 → 业务流程 → 开发流程 → 技术弹药库 → 数字锚点 → 追问应答 → 风险红线。
 用法：先背「30 秒定位」和「必背数字锚点」，再通读经历叙事和业务流程；技术弹药库按被追问的深度现查；<strong>风险红线务必看完，防穿帮比多背更重要</strong>。
 配套：更细的技术问答见 <a href="%E9%9D%A2%E8%AF%95%E9%97%AE%E7%AD%94.md">面试问答.md</a> 对应章节。</p>
 </blockquote>
@@ -133,7 +133,7 @@ strong{color:var(--accent)}
 <h1>第一章 vcode：AI 编程 CLI 的国产化交付</h1>
 <h2 id="sec-0">1.1 30 秒定位（电梯陈述，必背）</h2>
 <blockquote>
-<p>「vcode 是公司做的 AI 编程 CLI 工具，形态和 Claude Code 一样——终端里对话式写代码。我的工作是对它做<strong>国产化交付</strong>：基于 Claude Code 的发布产物做逆向还原（48 万行 TypeScript、1433 个文件），在协议层做 Anthropic → OpenAI 兼容接口的翻译，让它能跑国产模型（qwen 系列）；自建服务端补齐它依赖的遥测/MCP 注册表/OAuth 端点；用 bun 做六平台单文件打包，一条 npm run auto 流水线 rsync 发布到 code.vlan.cn；再配了一个 React19 用户中心管充值和 API Key。简单说：<strong>Claude Code 是引擎，我做的是让它在国内可用、可计费、可分发的全部外围工程</strong>。」</p>
+<p>「vcode 是公司做的 AI 编程 CLI 工具，形态和 Claude Code 一样——终端里对话式写代码。我的工作是对它做<strong>国产化交付</strong>：基于 Claude Code 的发布产物做逆向还原（48 万行 TypeScript、1433 个文件），在 HTTP 层拦截改写对官方 API 的请求、做 Anthropic → OpenAI 兼容接口的翻译，让它能跑国产模型（qwen/MiniMax 等）；自建服务端补齐它依赖的遥测/MCP 注册表/OAuth 端点；用 bun 做六平台单文件打包，一条 npm run auto 流水线 rsync 发布到 code.vlan.cn；再配了一个 React19 用户中心管充值和 API Key。<strong>2 周从改造到上线</strong>；改造原则是<strong>最小可审计变更</strong>——行为变更全挂开关，默认关闭时与原版一致。简单说：<strong>Claude Code 是引擎，我做的是让它在国内可用、可计费、可分发的全部外围工程</strong>。」</p>
 </blockquote>
 <h2 id="sec-1">1.2 背景与经历叙事（时间线，按这个顺序讲）</h2>
 <p><strong>背景（为什么做）</strong>：Claude Code 官方版国内用不了——账号、网络、付费三座大山。公司决策：拿它做底子做自己的 AI 编程工具，模型用国产（DashScope 的 qwen 系列），面向内部和客户发行。我的任务是把这条路打通。</p>
@@ -143,9 +143,9 @@ strong{color:var(--accent)}
 <li>还原后目录结构完整可信：<code>src/ink/</code>（终端渲染器）、<code>src/bridge/</code>（REPL 桥接）、<code>src/migrations/</code>（模型迁移）、<code>src/commands/</code>（斜杠命令）等。</li>
 <li>一个佐证细节：<code>src/migrations/</code> 里有 <code>migrateSonnet45ToSonnet46</code>、<code>migrateFennecToOpus</code> 这类<strong>模型代际迁移文件</strong>，说明这是 Anthropic 官方演进代码，不是第三方魔改。</li>
 </ul>
-<p><strong>阶段二：协议层改造（核心工作）</strong></p>
+<p><strong>阶段二：协议层改造（核心工作，简历叫「HTTP 层拦截改写」）</strong></p>
 <ul>
-<li>通读源码定位到 API 请求构造层，写协议翻译：<code>anthropicParamsToOpenAIBody</code>，把 Anthropic 协议翻成 OpenAI 兼容协议（具体五组映射见弹药库）。</li>
+<li>通读源码定位到 API 请求构造层，做 <strong>HTTP 层拦截改写</strong>：对官方 API 的请求在构造时改写 baseURL、鉴权头，再写协议翻译：<code>anthropicParamsToOpenAIBody</code>，把 Anthropic 协议翻成 OpenAI 兼容协议（具体五组映射见弹药库）。</li>
 <li>加一个 env 开关 <code>CLAUDE_CODE_USE_OPENAI_COMPAT=1</code>，开关联动整条翻译路径——免费版用户只要在 <code>.vcode/settings.local.json</code> 里配 DashScope 的 URL + Key + 模型名就能跑 qwen-plus，不动核心代码。</li>
 </ul>
 <p><strong>阶段三：自建服务端（补齐依赖）</strong></p>
@@ -219,7 +219,13 @@ strong{color:var(--accent)}
 </tr>
 </tbody>
 </table></div>
-<p>再补一句：响应侧反向翻译（OpenAI 的 choices/tool_calls → Anthropic 的 content block），agent 循环完全无感。<strong>对话流式由 llm.vlan.cn 网关承担，CLI 侧做协议翻译</strong>——这句是简历口径，别说成「我在 CLI 里实现了 SSE 流式」。</p>
+<p>再补一句：响应侧反向翻译（OpenAI 的 choices/tool_calls → Anthropic 的 content block），agent 循环完全无感。</p>
+<p><strong>简历口径与实答对照（红线）</strong>：简历写的是「<strong>HTTP 层拦截改写对官方 API 的请求，对接 OpenAI 兼容协议，完成 SSE 流式改造</strong>」。被追问时按两层展开：</p>
+<ol>
+<li><strong>HTTP 层拦截</strong> = 兼容客户端在请求构造层拦截改写对官方 API 的请求——换 baseURL、鉴权头（x-api-key→Bearer）、协议体（anthropicParamsToOpenAIBody + applyOpenAICompatibleDefaults）；</li>
+<li><strong>SSE 流式</strong> = 登录结果长连接（CLI 侧 extractSsePayloads 三态分帧）+ 对话流式输出由 llm.vlan.cn 网关承担。</li>
+</ol>
+<p><strong>别说成「我在 CLI 里把对话流改成了 SSE」</strong>——CLI 侧兼容翻译层对 stream 是显式拒绝（抛 NotFoundError），流式在网关侧。</p>
 <h3 id="sec-6">ink 终端渲染器（体现源码理解深度）</h3>
 <ul>
 <li><code>src/ink/</code> 是完整自研的终端 UI 渲染器：reconciler（diff 虚拟组件树）+ renderer（ANSI 输出）+ output 管理，思想对标 React 在终端里的实现（React 的 fiber 思路）。</li>
@@ -228,6 +234,7 @@ strong{color:var(--accent)}
 <h3 id="sec-7">SSE 设备码登录状态机（三态背死）</h3>
 <ul>
 <li>CLI 侧发起后挂一条 SSE 长连接：<strong>102 = 等待用户在网页输码（pending）、200 = 登录成功（返回凭据）、408 = 超时（要求重新发起）</strong>。</li>
+<li>这就是简历「SSE 流式改造」在 CLI 侧的落点：<code>waitForDeviceLogin</code> / <code>extractSsePayloads</code>，按空行分帧解析 event-stream。</li>
 <li>网页端微信扫码：扫码页 postMessage 把结果传回父页，父页校验 <code>TRUSTED_ORIGIN</code> 白名单再处理——防恶意页面伪造来源。</li>
 </ul>
 <h3 id="sec-8">my-server 端点清单（8788 端口）</h3>
@@ -239,7 +246,7 @@ strong{color:var(--accent)}
 </ul>
 <h3 id="sec-9">打包与发布</h3>
 <ul>
-<li><code>bun build --compile</code>：TS 直接编译成带运行时的单文件可执行，6 平台（Windows/macOS Intel+ARM/Linux x64+ARM 量级，说「六个目标平台」即可）；单文件的好处是客户免装 Node。</li>
+<li><code>bun build --compile</code>：TS 直接编译成带运行时的单文件可执行，<strong>六平台矩阵（背精确名）</strong>：<code>win-x64</code>、<code>mac-x64</code>、<code>mac-arm</code>、<code>linux-x64</code>、<code>linux-arm</code>、<code>linux-x64-baseline</code>——简历口径「win-x64 / mac x64+ARM / linux x64+ARM+baseline」；单文件的好处是客户免装 Node。</li>
 <li><code>npm run auto</code>：build → md5 → zip → cp → rsync/ssh → 10.0.8.204 ~/vcode → code.vlan.cn。</li>
 </ul>
 <h3 id="sec-10">其他可以抛的细节（体现全链路掌握）</h3>
@@ -756,7 +763,7 @@ A：散装分发（WindowsPackageType=None）+ NSIS；R2R 必须关（0xC000027B
 <li><strong>没有具体人名</strong>：面试别编同事姓名/部门架构，「服务端同事」「网关侧」这种角色称呼就够，编细节必穿帮。</li>
 </ol>
 </main>
-<p class="meta">生成于 2026/12/2 14:41:26</p>
+<p class="meta">生成于 2026/12/2 15:13:56</p>
 </div>
 <script>(function(){
   var btn=document.getElementById('themeBtn'); if(!btn) return;

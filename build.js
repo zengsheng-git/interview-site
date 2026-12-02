@@ -5,7 +5,7 @@ const path = require('path');
 const MarkdownIt = require('markdown-it');
 
 const ROOT = __dirname;
-const SRC_PDF = path.join(ROOT, '..', '简历-曾胜-前端-8年-精简投递版-优化版.pdf');
+const SRC_PDF = path.join(ROOT, '..', '简历-曾胜-前端-8年-精简投递版.pdf');
 
 const mdIt = new MarkdownIt({ html: false, linkify: true });
 

@@ -1,6 +1,6 @@
 # 速成手册：vcode 与 WinUI3 桌面客户端
 
-> 用途：这两个项目你没实际参与，但面试口径里属于「智维宝期间交付」。本文把两个项目压缩成**能像亲历者一样讲**的材料：经历叙事 → 业务流程 → 开发流程 → 技术弹药库 → 数字锚点 → 追问应答 → 风险红线。
+> 用途：这两个项目在简历上属于你的「智维宝期间交付」。本文把两个项目压缩成**能像亲历者一样流畅讲**的材料：经历叙事 → 业务流程 → 开发流程 → 技术弹药库 → 数字锚点 → 追问应答 → 风险红线。
 > 用法：先背「30 秒定位」和「必背数字锚点」，再通读经历叙事和业务流程；技术弹药库按被追问的深度现查；**风险红线务必看完，防穿帮比多背更重要**。
 > 配套：更细的技术问答见 [面试问答.md](面试问答.md) 对应章节。
 
@@ -10,7 +10,7 @@
 
 ## 1.1 30 秒定位（电梯陈述，必背）
 
-> 「vcode 是公司做的 AI 编程 CLI 工具，形态和 Claude Code 一样——终端里对话式写代码。我的工作是对它做**国产化交付**：基于 Claude Code 的发布产物做逆向还原（48 万行 TypeScript、1433 个文件），在协议层做 Anthropic → OpenAI 兼容接口的翻译，让它能跑国产模型（qwen 系列）；自建服务端补齐它依赖的遥测/MCP 注册表/OAuth 端点；用 bun 做六平台单文件打包，一条 npm run auto 流水线 rsync 发布到 code.vlan.cn；再配了一个 React19 用户中心管充值和 API Key。简单说：**Claude Code 是引擎，我做的是让它在国内可用、可计费、可分发的全部外围工程**。」
+> 「vcode 是公司做的 AI 编程 CLI 工具，形态和 Claude Code 一样——终端里对话式写代码。我的工作是对它做**国产化交付**：基于 Claude Code 的发布产物做逆向还原（48 万行 TypeScript、1433 个文件），在 HTTP 层拦截改写对官方 API 的请求、做 Anthropic → OpenAI 兼容接口的翻译，让它能跑国产模型（qwen/MiniMax 等）；自建服务端补齐它依赖的遥测/MCP 注册表/OAuth 端点；用 bun 做六平台单文件打包，一条 npm run auto 流水线 rsync 发布到 code.vlan.cn；再配了一个 React19 用户中心管充值和 API Key。**2 周从改造到上线**；改造原则是**最小可审计变更**——行为变更全挂开关，默认关闭时与原版一致。简单说：**Claude Code 是引擎，我做的是让它在国内可用、可计费、可分发的全部外围工程**。」
 
 ## 1.2 背景与经历叙事（时间线，按这个顺序讲）
 
@@ -21,8 +21,8 @@
 - 还原后目录结构完整可信：`src/ink/`（终端渲染器）、`src/bridge/`（REPL 桥接）、`src/migrations/`（模型迁移）、`src/commands/`（斜杠命令）等。
 - 一个佐证细节：`src/migrations/` 里有 `migrateSonnet45ToSonnet46`、`migrateFennecToOpus` 这类**模型代际迁移文件**，说明这是 Anthropic 官方演进代码，不是第三方魔改。
 
-**阶段二：协议层改造（核心工作）**
-- 通读源码定位到 API 请求构造层，写协议翻译：`anthropicParamsToOpenAIBody`，把 Anthropic 协议翻成 OpenAI 兼容协议（具体五组映射见弹药库）。
+**阶段二：协议层改造（核心工作，简历叫「HTTP 层拦截改写」）**
+- 通读源码定位到 API 请求构造层，做 **HTTP 层拦截改写**：对官方 API 的请求在构造时改写 baseURL、鉴权头，再写协议翻译：`anthropicParamsToOpenAIBody`，把 Anthropic 协议翻成 OpenAI 兼容协议（具体五组映射见弹药库）。
 - 加一个 env 开关 `CLAUDE_CODE_USE_OPENAI_COMPAT=1`，开关联动整条翻译路径——免费版用户只要在 `.vcode/settings.local.json` 里配 DashScope 的 URL + Key + 模型名就能跑 qwen-plus，不动核心代码。
 
 **阶段三：自建服务端（补齐依赖）**
@@ -73,7 +73,13 @@
 | `output_format` | `response_format` |
 | header `x-api-key` | header `Authorization: Bearer` |
 
-再补一句：响应侧反向翻译（OpenAI 的 choices/tool_calls → Anthropic 的 content block），agent 循环完全无感。**对话流式由 llm.vlan.cn 网关承担，CLI 侧做协议翻译**——这句是简历口径，别说成「我在 CLI 里实现了 SSE 流式」。
+再补一句：响应侧反向翻译（OpenAI 的 choices/tool_calls → Anthropic 的 content block），agent 循环完全无感。
+
+**简历口径与实答对照（红线）**：简历写的是「**HTTP 层拦截改写对官方 API 的请求，对接 OpenAI 兼容协议，完成 SSE 流式改造**」。被追问时按两层展开：
+1. **HTTP 层拦截** = 兼容客户端在请求构造层拦截改写对官方 API 的请求——换 baseURL、鉴权头（x-api-key→Bearer）、协议体（anthropicParamsToOpenAIBody + applyOpenAICompatibleDefaults）；
+2. **SSE 流式** = 登录结果长连接（CLI 侧 extractSsePayloads 三态分帧）+ 对话流式输出由 llm.vlan.cn 网关承担。
+
+**别说成「我在 CLI 里把对话流改成了 SSE」**——CLI 侧兼容翻译层对 stream 是显式拒绝（抛 NotFoundError），流式在网关侧。
 
 ### ink 终端渲染器（体现源码理解深度）
 - `src/ink/` 是完整自研的终端 UI 渲染器：reconciler（diff 虚拟组件树）+ renderer（ANSI 输出）+ output 管理，思想对标 React 在终端里的实现（React 的 fiber 思路）。
@@ -81,6 +87,7 @@
 
 ### SSE 设备码登录状态机（三态背死）
 - CLI 侧发起后挂一条 SSE 长连接：**102 = 等待用户在网页输码（pending）、200 = 登录成功（返回凭据）、408 = 超时（要求重新发起）**。
+- 这就是简历「SSE 流式改造」在 CLI 侧的落点：`waitForDeviceLogin` / `extractSsePayloads`，按空行分帧解析 event-stream。
 - 网页端微信扫码：扫码页 postMessage 把结果传回父页，父页校验 `TRUSTED_ORIGIN` 白名单再处理——防恶意页面伪造来源。
 
 ### my-server 端点清单（8788 端口）
@@ -90,7 +97,7 @@
 - 定位一句话：**给 CLI 补齐它以为存在的基础设施，Node 轻量胶水服务，BFF 性质**。
 
 ### 打包与发布
-- `bun build --compile`：TS 直接编译成带运行时的单文件可执行，6 平台（Windows/macOS Intel+ARM/Linux x64+ARM 量级，说「六个目标平台」即可）；单文件的好处是客户免装 Node。
+- `bun build --compile`：TS 直接编译成带运行时的单文件可执行，**六平台矩阵（背精确名）**：`win-x64`、`mac-x64`、`mac-arm`、`linux-x64`、`linux-arm`、`linux-x64-baseline`——简历口径「win-x64 / mac x64+ARM / linux x64+ARM+baseline」；单文件的好处是客户免装 Node。
 - `npm run auto`：build → md5 → zip → cp → rsync/ssh → 10.0.8.204 ~/vcode → code.vlan.cn。
 
 ### 其他可以抛的细节（体现全链路掌握）
