@@ -202,6 +202,8 @@ const r2 = renderDoc(path.join(ROOT, '..', '前端基础问答.md'), 'basics.htm
   '面试问答.md': 'qa.html',
 });
 const r3 = renderDoc(path.join(ROOT, '速成手册-vcode与WinUI3.md'), 'cheat.html', '速成手册', null);
+const r4 = renderDoc('c:/w/智维宝/vcode/vcode项目经历-简历.md', 'vcode.html', 'vcode 项目经历', null);
+const r5 = renderDoc('c:/w/智维宝/dnet/dnet项目经历-简历.md', 'dnet.html', 'dnet 项目经历', null);
 fs.copyFileSync(SRC_PDF, path.join(ROOT, 'resume.pdf'));
 
 const builtAt = new Date().toLocaleString('zh-CN', { hour12: false });
@@ -227,7 +229,7 @@ ${THEME_INIT}
     <a class="card" href="resume.pdf">
       <span class="arrow">›</span>
       <div class="t">简历（PDF）</div>
-      <div class="d">前端 8 年 · 精简投递版 · 2 页</div>
+      <div class="d">前端 7 年 · 精简投递版 · 2 页</div>
     </a>
     <a class="card" href="qa.html">
       <span class="arrow">›</span>
@@ -237,12 +239,22 @@ ${THEME_INIT}
     <a class="card" href="basics.html">
       <span class="arrow">›</span>
       <div class="t">前端基础问答</div>
-      <div class="d">144 题纯技术八股：JS / CSS / 浏览器 / 网络 / Vue / React / TS / 工程化 / 性能 / 移动端 / 手写 / AI</div>
+      <div class="d">AI 结对重点章 + 基础八股：JS / TS / CSS / React / Vue / 跨端 / 可视化 / 工程化 / 测试 / 性能 / 手写</div>
     </a>
     <a class="card" href="cheat.html">
       <span class="arrow">›</span>
       <div class="t">速成手册</div>
       <div class="d">vcode 与 WinUI3 项目速览：经历叙事 / 业务流程 / 技术弹药库 / 数字锚点 / 上下游协作口径</div>
+    </a>
+    <a class="card" href="vcode.html">
+      <span class="arrow">›</span>
+      <div class="t">vcode 项目经历</div>
+      <div class="d">AI 编程工具国产化交付：协议翻译 / SSE / 六平台打包 / 官网与用户中心</div>
+    </a>
+    <a class="card" href="dnet.html">
+      <span class="arrow">›</span>
+      <div class="t">dnet 项目经历（SD-WAN 组网）</div>
+      <div class="d">WinUI3 桌面端 + React19 控制台 1:1 重写 / 微信 SSO / FEATURE_PARITY 验收合同</div>
     </a>
   </div>
   <p class="meta">更新于 ${builtAt}</p>
@@ -257,5 +269,7 @@ fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
 console.log(
   'OK qa.html', r1.kb + 'KB', 'sections:', r1.sections,
   '| basics.html', r2.kb + 'KB', 'sections:', r2.sections,
-  '| cheat.html', r3.kb + 'KB', 'sections:', r3.sections
+  '| cheat.html', r3.kb + 'KB', 'sections:', r3.sections,
+  '| vcode.html', r4.kb + 'KB', 'sections:', r4.sections,
+  '| dnet.html', r5.kb + 'KB', 'sections:', r5.sections
 );
