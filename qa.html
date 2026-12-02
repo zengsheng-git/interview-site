@@ -156,9 +156,9 @@ strong{color:var(--accent)}
 <td>说「登录链路 SSE 长连接 + 对话流式由 llm.vlan.cn 网关承担，CLI 侧做协议翻译」</td>
 </tr>
 <tr>
-<td>「19 项参数」</td>
-<td>FMT 特征工程 AG Grid colDef 实测约 17 个字段</td>
-<td>说「约 19 个配置项（含下拉选项）」，别咬死精确数字</td>
+<td>「六步特征配置 / 15 列表格」</td>
+<td>TypeTable.vue 实测 15 个 colDef（12 个可见配置列），六步：填充/方差稳定/差分/哑变量/衍生特征/标准化</td>
+<td>说「六步特征链一张表配完」，别再说 19 项</td>
 </tr>
 <tr>
 <td>个人项目时间 2026.03</td>
@@ -812,9 +812,9 @@ strong{color:var(--accent)}
 <hr>
 <h2 id="sec-57">六、FMT 量化平台</h2>
 <h3 id="sec-58">项目是做什么的（功能与应用场景）</h3>
-<p><strong>30 秒介绍</strong>：「量化投资研究平台，把『提特征 → 训模型 → 求买卖点』整条研究链做成 Web 可视化配置。量化研究员不用写代码，在界面上配特征参数、选模型、点训练，进度实时推送到页面。我是前端负责人，前端 4 个 commits 大头在我，Python 后端是前端需求驱动下写的工程实现。」</p>
-<p><strong>核心功能</strong>：五阶段特征工程的可视化配置（AG Grid 深度定制，约 19 个参数项，含位移参数防前视偏差校验）、六类模型（树模型/神经网络等）统一四段式接口训练、Flask + Celery 异步训练任务、SSE 实时推送训练进度、MLflow 实验跟踪与指标可视化、Buy-Sell Solver 买卖策略求解、test/prod 双环境部署。</p>
-<p><strong>应用场景</strong>：量化研究员在 Web 上迭代特征和模型实验——改一组参数、发起训练、实时看 loss 曲线和评估指标、对比 MLflow 历史实验；防前视偏差的位移参数设计保证回测结果可信。</p>
+<p><strong>30 秒介绍</strong>：「量化投资研究平台，把『提特征 → 训模型 → 求买卖点』整条研究链做成 Web 可视化配置。量化研究员不用写代码，在界面上配特征参数、选模型、点训练，提交后拿任务号轮询进度。我是前端负责人，前端 4 个 commits 大头在我，Python 后端是前端需求驱动下写的工程实现。」</p>
+<p><strong>核心功能</strong>：六步特征工程的可视化配置（AG Grid 一张 15 列可编辑表：填充/方差稳定/差分/哑变量/衍生特征/标准化，支持 Excel 粘贴批量填）、三大家族模型（GBT / LSTM / 回归）同构接口训练、任务号 + REST 轮询训练进度、run 指标查看与模型注册、Buy-Sell Solver 分位数网格寻优、test/prod 双环境部署；后端 Flask + Celery + MLflow 由我需求驱动参与编写。</p>
+<p><strong>应用场景</strong>：量化研究员在 Web 上迭代特征和模型实验——改一组参数、发起训练、轮询进度、在 run 列表看指标图表并注册模型；回测层信号 shift(1) 次日成交防前视偏差，结果可信。</p>
 <h3 id="sec-59">技术栈速览</h3>
 <div class="tbl"><table>
 <thead>
@@ -834,7 +834,7 @@ strong{color:var(--accent)}
 </tr>
 <tr>
 <td>核心库</td>
-<td>AG Grid Enterprise 32（深度定制）、PrimeVue4、ECharts5、Pinia（SSE 任务状态 store）、nanoid（稳定 rowId）；后端 numpy / pytest</td>
+<td>AG Grid Enterprise 32（深度定制）、PrimeVue4、ECharts5、Pinia（训练任务状态 store）、nanoid（稳定 rowId）；后端 numpy / pytest</td>
 </tr>
 <tr>
 <td>工具链</td>
@@ -842,7 +842,7 @@ strong{color:var(--accent)}
 </tr>
 <tr>
 <td>环境配置</td>
-<td>base <code>/FMT/</code>（test）与 <code>/</code>（prod），产物 dist-test / dist-prod 分离；SSE 地址同步带前缀</td>
+<td>base <code>/FMT/</code>（test）与 <code>/</code>（prod），产物 dist-test / dist-prod 分离</td>
 </tr>
 <tr>
 <td>我的角色</td>
@@ -855,15 +855,15 @@ strong{color:var(--accent)}
 <ul>
 <li>实现：Vue3 + Vite 列表页 + 表单，Flask 接口。</li>
 </ul>
-<p><strong>2. 特征工程配置（data-models，核心页 TypeTable.vue）</strong>——五阶段特征链的可视化配置：缺失值处理、方差稳定化、差分、哑变量、派生（滚动 Pct Rank）、标准化。</p>
+<p><strong>2. 特征工程配置（data-models，核心页 TypeTable.vue）</strong>——六步特征链的可视化配置：缺失值填充、方差稳定化、差分、哑变量、衍生特征（AbsChange/PctChange/Rank/Streaks）、标准化。</p>
 <ul>
-<li>实现：AG Grid Enterprise 32 一张 17 列可编辑表承载全部配置；isTarget 列唯一互斥校验；整表序列化成 feature_configs JSON 交后端逐列 fit/transform，产出六份中间快照。</li>
-<li>方案：全项目 26 个网格统一三件套——getRowId + nanoid(8) 稳定行 ID 防滚动重置、关列虚拟化保列宽测量、列宽状态管理；featureConfigValidation.ts 前端校验先于提交。</li>
+<li>实现：AG Grid Enterprise 32 一张 15 列可编辑表承载全部配置（含隐藏 ID 列与复选框列）；isTarget 列唯一互斥校验；支持 @paste-end 从 Excel 粘贴整批配置、重复行自动高亮；整表序列化成 feature_configs JSON 交后端逐列 fit/transform，产出六份中间快照。</li>
+<li>方案：全项目网格统一三件套——getRowId + nanoid 稳定行 ID 防滚动重置、关列虚拟化保列宽测量、列宽状态管理。</li>
 </ul>
-<p><strong>3. 模型训练与注册（MLModels / model-manage）</strong>——六类模型（Transformer/LSTM/GRU/TCN/CNN/MLP）统一四段式流程。</p>
+<p><strong>3. 模型训练与注册（MLModels / model-manage）</strong>——三大家族模型（GBT[含 XGBoost/LightGBM/CatBoost 变体] / LSTM / 回归）同构接口训练。</p>
 <ul>
-<li>实现：train_model 返回 202+task_id → SSE 状态流推进度 → backtest 回测 → tune_thresholds 阈值寻优；每类模型同构四页 Setup/Results/Detail/Register。</li>
-<li>方案：Register 页对接 MLflow Model Registry，注册并打 QA/Production alias；前端 SSE 收 SUCCESS/FAILURE 再回查；Celery task_postrun 信号清 TF session 防显存泄漏（后端侧我写的工程封装）。</li>
+<li>实现：提交训练返回 taskId → 轮询 status/task-id/{taskId} 查进度（history-status 恢复历史任务）→ 训完进 run 列表看指标图表；每家族同构页面 Setup/Results/RunList/RunView/Detail。</li>
+<li>方案：run 可注册（register 接口，后端接 MLflow）可下载报告（blob）；接口层一个文件三家族并排同构，加新模型家族是复制既有模式；Celery task_postrun 清 TF session 防显存泄漏（后端侧我写的工程封装）。</li>
 </ul>
 <p><strong>4. Buy-Sell Solver 阈值寻优</strong>——买卖双阈值网格搜索，找最优进出场组合。</p>
 <ul>
@@ -879,14 +879,14 @@ strong{color:var(--accent)}
 <li>实现：PrimeVue darkModeSelector + AG Grid SCSS 变量 + ECharts dark-bold 挂同一根类实现一键联动；多 OAuth 登录（code 换 token）。</li>
 <li>方案：双环境 Vite 配置（/FMT/ 前缀、代理到 8686）+ deploy.py 同步发布。</li>
 </ul>
-<h3 id="sec-61">Q33：五阶段特征工程链是怎么配置化的？</h3>
+<h3 id="sec-61">Q33：六步特征工程链是怎么配置化的？</h3>
 <p><strong>答</strong>：</p>
 <ul>
-<li>核心是一张 AG Grid 可编辑表格（TypeTable.vue，17 个配置列）：每行是一个特征列，配置它的缺失值处理（imputation）、方差稳定化、差分阶数、哑变量、派生类型（含滚动窗口 Pct Rank）和标准化方式；<code>isTarget</code> 列标记预测目标，带唯一性互斥校验。</li>
+<li>核心是一张 AG Grid 可编辑表格（TypeTable.vue，15 个列定义、12 个可见配置列）：每行是一个特征列，配置它的缺失值填充（前向/后向/均值/中位数/众数）、方差稳定化（Log/Box-Cox/Yeo-Johnson 等）、差分（diff/季节差分）、哑变量（One-hot 四种）、衍生特征（AbsChange/PctChange/Rank/Streaks）和标准化（Min-Max/Z-score/L1/L2）；isTarget 列标记预测目标，带唯一性互斥校验；还能直接从 Excel 粘贴整批参数，重复行自动高亮。</li>
 <li>整表序列化成 feature_configs JSON 提交给后端，后端 FeatureGenerator 按配置逐列 fit/transform，产出六份中间快照（imputed/stabilized/dummy/derived/standardized/final）。</li>
 <li>新策略接入就是填表，不写代码。</li>
 </ul>
-<p><strong>锚点</strong>：<code>fmt-web-old/src/views/data-models/setupView/TypeTable.vue</code>；fmt-python <code>FMTDataPipeline.py</code>。</p>
+<p><strong>锚点</strong>：<code>fmt-web/src/views/data-models/setupView/TypeTable.vue</code>；fmt-python/DataModels/FMTDataPipeline.py。</p>
 <h3 id="sec-62">Q34：「位移参数防前视偏差」具体怎么防的？（量化面试官必问）</h3>
 <p><strong>答</strong>：「两层防线：</p>
 <ol>
@@ -895,22 +895,23 @@ strong{color:var(--accent)}
 </ol>
 <p>另外每次训练落 BOM：数据哈希 + pip freeze + git commit 指纹，实验可复现可审计。」</p>
 <p><strong>锚点</strong>：<code>DerivedModifier.py</code> L52-83（shift 反号注释）；<code>tradingGL.py</code> L73；runDataPipeline.py BOM。</p>
-<h3 id="sec-63">Q35：六类模型「统一四段式接口」是什么？</h3>
+<h3 id="sec-63">Q35：三大家族模型「同构接口」是什么？</h3>
 <p><strong>答</strong>：</p>
 <ul>
-<li>LSTM/GBT/Linear/Logistic/Ridge/Lasso 六类模型，每类固定四个后端路由：<code>train_model</code>（返回 202 + task_id）→ SSE 状态流 → <code>backtest</code> → <code>tune_thresholds</code>。</li>
-<li>前端每类模型配同构的四页（Setup/Results/Detail/Register），Register 页做 MLflow 注册，用 alias 打 QA/Production 标记。</li>
+<li>GBT（XGBoost/LightGBM/CatBoost 变体）/ LSTM / Regression 三大家族，接口完全同构：list / 增删改 / setup / runs 列表 / 提交训练返回 taskId / status/task-id/{taskId} 轮询 / run 详情 / 注册 / 下载，前端 src/api/MLModels.js 一个文件三家族并排。</li>
+<li>前端每家族配同构页面（Setup/Results/RunList/RunView/Detail），run 可注册（后端接 MLflow）。</li>
 <li>好处是加第七类模型时前后端都是复制既有模式，边际成本极低。</li>
 </ul>
-<p><strong>锚点</strong>：fmt-python app.py 四段路由；MLflow alias QA/Production。</p>
+<p><strong>锚点</strong>：fmt-web/src/api/MLModels.js（三家族接口并排）；fmt-python/mlflow_utils.py。</p>
 <h3 id="sec-64">Q36：训练任务是轮询还是推送？</h3>
 <p><strong>答</strong>：</p>
 <ul>
-<li>SSE 推送。</li>
-<li>前端 EventSource 连 <code>/fmt/api/web-flux/status/{taskId}</code>，收 SUCCESS/FAILURE 后回查一次拿结果再回调，不是 setInterval 轮询。</li>
-<li>后端 Celery worker 训练任务用 update_state(PROGRESS) 上报进度，task_postrun 钩子里清理 TensorFlow session 防显存泄漏。</li>
+<li>REST 轮询（当前版本）。</li>
+<li>提交训练后端返回 taskId，前端拿 taskId 轮询 status/task-id/{taskId}；刷新页面用 history-status/task-id/{taskId} 恢复历史任务状态。</li>
+<li>早期版本用过 SSE store（stores/sse.js，现已废弃改后缀 .jsback），统一切到轮询；SSE 现在只用于 Factset 数据源更新推送。</li>
+<li>后端 Celery worker 跑训练任务，task_postrun 钩子清理 TensorFlow session 防显存泄漏。</li>
 </ul>
-<p><strong>锚点</strong>：<code>src/stores/sse.js</code> startConnection；<code>celeryWorker.py</code>。</p>
+<p><strong>锚点</strong>：fmt-web/src/api/MLModels.js checkGBTResult 等四个 status 接口；fmt-python/celeryWorker.py。</p>
 <h3 id="sec-65">Q37：Buy-Sell Solver 是什么？</h3>
 <p><strong>答</strong>：</p>
 <ul>
@@ -954,8 +955,8 @@ strong{color:var(--accent)}
 <hr>
 <h2 id="sec-70">七、EMS 电站监控</h2>
 <h3 id="sec-71">项目是做什么的（功能与应用场景）</h3>
-<p><strong>30 秒介绍</strong>：「储能/充电电站的 7×24 集中监控平台。运营商总部用监控大屏盯住分布全国的电站：一次设备接线图、实时功率遥测、故障告警。我负责 Web 端（Ant Design Pro）和移动端（Taro），核心资产是自研的 SVG.js 拓扑组态引擎。」</p>
-<p><strong>核心功能</strong>：SVG.js 拓扑组态引擎（电站一次接线图实时渲染、设备状态动效）、WebSocket 遥测数据高频实时刷新、ECharts 中国地图电站总览、告警与历史数据查询、监控大屏版式、版本控制与远程升级模块、监控骨架与电站配置分离（新电站只写配置不改代码）。</p>
+<p><strong>30 秒介绍</strong>：「储能/充电电站的 7×24 集中监控平台。运营商总部用监控大屏盯住分布全国的电站：一次设备接线图、实时功率遥测、故障告警。我负责 Web 端（Ant Design Pro）和移动端（Taro），核心资产是 ECharts 深度定制的电站拓扑组态。」</p>
+<p><strong>核心功能</strong>：ECharts 电站拓扑组态（一次接线图实时渲染、设备状态动效）、WebSocket 遥测数据高频实时刷新、ECharts 中国地图电站总览、告警与历史数据查询、监控大屏版式、版本控制与远程升级模块、监控骨架与电站配置分离（新电站只写配置不改代码）。</p>
 <p><strong>应用场景</strong>：值班员在大屏前盯全国电站地图和实时遥测，异常电站点进去看接线图定位到具体设备；不同电站客户（充电桩、储能站）共用一套监控骨架，按目录隔离各自的数据处理配置。</p>
 <h3 id="sec-72">技术栈速览</h3>
 <div class="tbl"><table>
@@ -976,7 +977,7 @@ strong{color:var(--accent)}
 </tr>
 <tr>
 <td>核心库</td>
-<td>@svgdotjs/svg.js（拓扑组态引擎）、ECharts（registerMap 中国地图总览）、原生 WebSocket</td>
+<td>ECharts（电站拓扑组态 + registerMap 中国地图总览）、原生 WebSocket</td>
 </tr>
 <tr>
 <td>工具链</td>
@@ -999,8 +1000,8 @@ strong{color:var(--accent)}
 </ul>
 <p><strong>2. 一次接线图组态监控（selectSystems，核心亮点）</strong>——电站内部接线拓扑实时渲染：设备状态、功率流向、电池 SOC。</p>
 <ul>
-<li>实现：SVG.js 图元（line + rect）按组态接口层级（站 → 汇流 → 设备）schema 渲染。</li>
-<li>方案：三个核心机制——状态着色（启用实线/断开虚线，蓝灰两档）、功率流向动画（rect.animate 2s 循环、电流正负翻转起终点）、SOC 四档电池图切换；全部纯前端计算。</li>
+<li>实现：ECharts 自定义拓扑渲染，按组态接口层级（站 → 汇流 → 设备）schema 配置驱动。</li>
+<li>方案：三个核心机制——状态着色（启用实线/断开虚线，蓝灰两档）、功率流向动画（流动光点特效 2s 循环、电流正负翻转起终点）、SOC 四档电池图切换；全部纯前端计算。</li>
 </ul>
 <p><strong>3. 实时遥测（realtimeMemonitor）</strong>——高频遥测数据推送刷新。</p>
 <ul>
@@ -1019,15 +1020,15 @@ strong{color:var(--accent)}
 <ul>
 <li>实现：Taro 一套代码出微信小程序/H5；论坛、聊天室是移动端独有的运营社区模块。</li>
 </ul>
-<h3 id="sec-74">Q42：SVG.js 拓扑引擎怎么实现的？（必问）</h3>
-<p><strong>答</strong>：「用 @svgdotjs/svg.js 画设备图元（line+rect），三个核心机制：</p>
+<h3 id="sec-74">Q42：电站拓扑图怎么实现的？（必问）</h3>
+<p><strong>答</strong>：「用 ECharts 做拓扑组态渲染（自定义连线与设备图元），三个核心机制：</p>
 <ul>
 <li><strong>状态着色</strong>：遥测状态（光伏/风机/BMS/逆变器 status）映射连线样式——启用实线、断开虚线，颜色蓝/灰两档；</li>
-<li><strong>功率流向动画</strong>：电流 ≠0 时在连线上放一个流动光块（rect.animate 2 秒 loop 移动到终点），电流 =0 则透明不流动；按电流正负翻转动画起终点，方向即功率方向；</li>
+<li><strong>功率流向动画</strong>：电流 ≠0 时在连线上放一个流动光点特效（2 秒循环移动到终点），电流 =0 则透明不流动；按电流正负翻转动画起终点，方向即功率方向；</li>
 <li><strong>设备图标</strong>：不同设备不同图标，电池按 SOC 分四档换图（25/50/75/100%）。</li>
 </ul>
 <p>数据来自组态接口的层级结构（站→汇流→设备），前端按 schema 渲染。」</p>
-<p><strong>锚点</strong>：<code>selectSystems/dataHandel.ts</code>（lineStyleType/lineStyleColor/effectColor/flowFangXiang）；anSVG.tsx animate；imgDes.tsx SOC 四档。</p>
+<p><strong>锚点</strong>：<code>selectSystems/dataHandel.ts</code>（lineStyleType/lineStyleColor/effectColor/flowFangXiang）；anSVG.tsx 拓扑渲染组件；imgDes.tsx SOC 四档。</p>
 <h3 id="sec-75">Q43：「监控骨架与电站配置分离」具体指什么？</h3>
 <p><strong>答</strong>：</p>
 <ul>
@@ -1294,13 +1295,13 @@ strong{color:var(--accent)}
 <td>个人项目</td>
 </tr>
 <tr>
-<td>17 列配置（≈19 项）</td>
+<td>六步特征链 / 15 列表格</td>
 <td>FMT 特征工程表</td>
 </tr>
 </tbody>
 </table></div>
 </main>
-<p class="meta">生成于 2026/12/1 20:09:00</p>
+<p class="meta">生成于 2026/12/2 14:41:26</p>
 </div>
 <script>(function(){
   var btn=document.getElementById('themeBtn'); if(!btn) return;
