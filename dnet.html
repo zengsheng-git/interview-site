@@ -117,7 +117,7 @@ strong{color:var(--accent)}
   <b>dnet 项目经历</b>
   <details>
     <summary>章节目录</summary>
-    <nav class="toc"><a href="#sec-0">一、简历精简版（可直接粘贴）</a><a href="#sec-2">二、项目背景（面试开场 60 秒 + 详细版）</a><a href="#sec-5">三、工程总览与桌面端架构</a><a href="#sec-9">四、桌面端技术栈全景（框架 / UI 库 / 怎么用 / 为什么选）</a><a href="#sec-19">五、桌面端环境配置与工程约束（csproj 关键决策，面试硬货）</a><a href="#sec-20">六、常用命令</a><a href="#sec-21">七、怎么调试（手段清单 + 真实 debug 故事）</a><a href="#sec-24">八、面试口述素材（难点展开：背景 → 难点 → 方案 → 结果）</a><a href="#sec-33">九、AI 结对研发工程化（重点展开，面试必问）</a><a href="#sec-37">十、高频追问 Q&amp;A</a><a href="#sec-41">十一、数字速查（面试引用，实测核对）</a></nav>
+    <nav class="toc"><a href="#sec-0">一、简历精简版（可直接粘贴）</a><a href="#sec-2">二、项目背景（面试开场 60 秒 + 详细版）</a><a href="#sec-5">三、工程总览与桌面端架构</a><a href="#sec-9">四、桌面端技术栈全景（框架 / UI 库 / 怎么用 / 为什么选）</a><a href="#sec-19">五、桌面端环境配置与工程约束（csproj 关键决策，面试硬货）</a><a href="#sec-20">六、常用命令</a><a href="#sec-21">七、怎么调试（手段清单 + 真实 debug 故事）</a><a href="#sec-24">八、面试口述素材（难点展开：背景 → 难点 → 方案 → 结果）</a><a href="#sec-33">九、AI 结对研发工程化（重点展开，面试必问）</a><a href="#sec-38">十、高频追问 Q&amp;A</a><a href="#sec-42">十一、数字速查（面试引用，实测核对）</a></nav>
   </details>
   <a href="index.html" style="font-size:14px;text-decoration:none">首页</a>
   <button class="theme-btn" id="themeBtn" type="button"></button>
@@ -547,16 +547,32 @@ WindowsPackageType=None 的 publish 输出缺主 <code>.pri</code> 资源索引�
 <li><strong>FEATURE_PARITY.md = 人机验收合同</strong>（Web 端）/ <strong>testcase/ 测试用例文档</strong>（桌面端）：每轮迭代的还原行为、代码位置、验证范围、有意差异全部落盘。它同时是三样东西：给 AI 的项目记忆（下轮上下文）、给人的验收清单、给未来的考古文档。</li>
 <li><strong>机器门禁 = AI 产出质量地板</strong>：Web 端 tsc 零错误 + 单测逐轮增长 + 演示模式隔离；桌面端 dotnet test 单测工程 + P0 手工用例回归 + 525 次小步提交可追溯——专门防 AI 幻觉污染数据链路；同时规定「未经有效凭证验证不得声称联调通过」。</li>
 </ol>
-<h3 id="sec-35">人机分工模型</h3>
+<h3 id="sec-35">实操拆解：一个功能的完整交付循环（被追问「具体怎么做的」时按这个讲）</h3>
+<pre><code>人下任务（定目标与行为口径）
+  → AGENTS.md 自动注入（硬约束生效：双语/暗黑/组件化/三处收敛/Git 权限）
+  → AI 实现（逐文件逆向老代码 + 写实现/单测/对齐矩阵条目）
+  → 机器门禁（tsc --noEmit 零错误 + vitest 全过，不过打回重写）
+  → 人验收（只审决策点：行为口径、设计效果）
+  → 落盘 FEATURE_PARITY.md（行为→代码位置→验证范围）——成为下一轮会话的上下文
+</code></pre>
+<p><strong>① 规则是被坑出来的，不是预先设计的。</strong> dnet-web/AGENTS.md 里专门有一节「UI conventions fixed by user feedback (2026-10)」，记录的全是 AI 反复犯、我反复纠的教训（纠两次以上就固化成规则）：弹窗蒙层必须浅色 scrim + 模糊、禁止 bg-black/80；loading 必须是表格上的磨砂蒙层、禁止整表 if/else 切换成 Loading 面板；多步弹窗用数字圆圈步骤条。另有一节「User correction and acceptance standard」：第一版 ZIP 因视觉过简陋、功能不完整被整体拒收，由此确立「<strong>构建通过 ≠ 设计/功能验收</strong>」——组件来源正确、单测通过、build 成功都不等于验收通过。规则外化的本质：AI 会话之间没有记忆，把教训写进仓库文件 = 给 AI 装持久记忆。</p>
+<p><strong>② FEATURE_PARITY.md 一份文件三用</strong>：给 AI 是下轮项目记忆、给人是验收清单、给未来是考古文档。分轮推进、每轮测试数递增作为进度刻度：2026-11-02 1:1 功能还原轮（typecheck 0 错误 + 47/47 单测）→ 2026-11-03 反向差异补齐轮（50/50，旧版独有功能补回）→ 2026-11-09 微信登录链路对齐轮（54/54，domain 新增 ssoRedirectTarget 白名单 4 例）。文档里「明确保留的边界」单独成节：老版 TODO/不可达功能不伪装成已实现（如 OVC 编辑因原版提交就是 TODO，明确标注需后端明确接口）；「有意差异」逐条注明理由与确认来源（如 redirect_uri 从硬编码域名改为 origin，便于任意环境部署）。</p>
+<p><strong>③ 机器门禁专防 AI 的两类典型问题</strong>：</p>
+<ul>
+<li><strong>类型/编译错</strong>：<code>npm run build</code> 第一步就是 <code>tsc --noEmit</code>，类型不过连构建都进不去；</li>
+<li><strong>幻觉式「声称完成」</strong>：AGENTS.md 明文规定「Real API mode is the default. Explicit demo mode must be visibly labeled and must never call live services or silently replace live errors with fake data」「未经有效凭证验证不得声称联调通过」——AI 产出里未联调的一律标注「待联调」，不假装完成。</li>
+</ul>
+<p><strong>面试一句话</strong>：「我把工程规范写成 AI 可执行的约束文件，把验收标准写成行为对照矩阵，用类型检查和单测做机器门禁——人只出决策，AI 出实现，机器出兜底，单人才能转得动四端并行。」</p>
+<h3 id="sec-36">人机分工模型</h3>
 <ul>
 <li><strong>AI 负责</strong>：脚手架与样板代码、批量重构、逐文件功能逆向对照实现、单测生成、文档生成（含 14 模块测试用例文档的初稿）；</li>
 <li><strong>人负责</strong>：架构与技术选型（Reactor、自研 Reactive 引擎、RIBs、kapt vs KSP）、行为口径最终确认、设计验收（第一版曾被拒收，由此确立「构建通过 ≠ 设计/功能验收」）、Git 权限收口、发布决策（版本号、P0 回归）。</li>
 </ul>
-<h3 id="sec-36">效果</h3>
+<h3 id="sec-37">效果</h3>
 <p>1 人 + AI 结对，约 18 个月交付 4 端矩阵（Web 重写 1.8 万行 TS + 管理后台 + Windows 原生客户端 525 commits + Android 原生隧道客户端），遗留系统迁移零功能缺失，全部行为差异可追溯。</p>
 <hr>
-<h2 id="sec-37">十、高频追问 Q&amp;A</h2>
-<h3 id="sec-38">A. Web 端（原 Q1-Q5 保留）</h3>
+<h2 id="sec-38">十、高频追问 Q&amp;A</h2>
+<h3 id="sec-39">A. Web 端（原 Q1-Q5 保留）</h3>
 <p><strong>Q1：为什么要从 Vue 重写成 React？Vue 不香吗？</strong>
 答：核心诉求是<strong>类型化重构 + 组件协议标准化</strong>：老项目 JS + AG Grid Enterprise 授权负担 + PrimeVue 主题深度定制困难；重写目标不是换框架本身，而是借迁移机会重建 TS 全链路类型、shadcn/Radix 无头组件体系与可测试的业务口径层（domain 纯函数 + 单测）。迁移方法论（对齐矩阵）比框架选择更值得讲。</p>
 <p><strong>Q2：迁移怎么保证不出线上事故？</strong>
@@ -567,7 +583,7 @@ WindowsPackageType=None 的 publish 输出缺主 <code>.pri</code> 资源索引�
 答：上下文资产复用（AGENTS.md/FEATURE_PARITY/testcase 模式复制到每个子仓库）+ 架构分层复用（Android 纯逻辑层镜像 iOS；Web 端 domain 纯函数与 UI 解耦；桌面端响应式引擎与组件库自闭环）+ 把重复性工作全部交 AI，人只做每个端的「第一个最难的决定」。</p>
 <p><strong>Q5：最难的一个问题是什么？</strong>
 答：备选：① kapt/KSP——KSP 在 RIB 组件继承图上 wedged，改 kapt 后跑通；② open-redirect——SSO redirect 全链路透传与白名单收紧的权衡；③ 桌面端 R2R 崩溃/PRI 缺失两个「publish 才崩」的框架级暗坑（见调试故事 1/2）。</p>
-<h3 id="sec-39">B. Windows 桌面端（新增，重点）</h3>
+<h3 id="sec-40">B. Windows 桌面端（新增，重点）</h3>
 <p><strong>Q6：为什么选 WinUI 3 + Reactor，而不是 WPF/Avalonia/继续 Tauri？</strong>
 答：① 要的是 Windows 原生体验（Fluent、系统级集成、TAP/凭据管理器等系统能力），Web 套壳方案已证明不够；② WPF 生态老旧，Avalonia 是第三方栈且偏跨端；③ WinUI 3 是微软主推但组件模型原始（MVVM/XAML 绑定），Reactor 提供了 React 风格函数组件——<strong>与我在 Web 端的 React 心智完全同构</strong>，四端组件模型统一，切换成本最低。代价是预览版框架的坑多，但都可控（R2R 关掉、PRI 补拷、单弹窗约束）。</p>
 <p><strong>Q7：为什么在 Reactor 上还要自研响应式引擎？</strong>
@@ -590,11 +606,11 @@ WindowsPackageType=None 的 publish 输出缺主 <code>.pri</code> 资源索引�
 答：分两层：① 纯逻辑全部单测（响应式引擎/Store/JsonFileStore/I18n 有独立测试工程）；② UI/集成链路用 <strong>14 个模块的手工测试用例文档</strong>（P0/P1/P2 分级，P0 失败阻塞发布），文档里连测试账号矩阵（4 类账号）、辅助工具（Fiddler/pnputil/凭据管理器）、配置文件路径都写明了——<strong>把测试知识资产化</strong>，任何人（或 AI）都能按文档执行回归。</p>
 <p><strong>Q16：性能上做过什么优化？</strong>
 答：P2 系列专项：日志改 LogWriteQueue 后台批量落盘；edge 强杀/重启/版本探测/剪贴板/QUIC 重启链全部移后台线程；节点列表页抽 DnetMonitorSection 子组件自订阅（父页面不再随速度/流量整页重建）；常驻 tick 全部门控（看门狗稳态 3s + 指纹脏检查、hover 守护与连接日志轮询仅活跃期运行、PollingStore 无变化早退）。核心思路：<strong>桌面端的性能问题几乎都是「主线程被 IO/轮询污染」</strong>。</p>
-<h3 id="sec-40">C. AI 工程化与开放性问题（保留）</h3>
+<h3 id="sec-41">C. AI 工程化与开放性问题（保留）</h3>
 <p><strong>Q17：这个项目对你最大的收获？</strong>
 答：① 超大遗留系统的接管方法论（对齐矩阵 + 有意差异显式化）；② 「约定即上下文」的 AI 工程化——把规范变成 AI 可执行资产，1 人扛起 4 端；③ 年轻框架（Reactor preview）上的工程化能力——框架缺什么补什么（响应式引擎/控件库/路由），但不动框架本体。</p>
 <hr>
-<h2 id="sec-41">十一、数字速查（面试引用，实测核对）</h2>
+<h2 id="sec-42">十一、数字速查（面试引用，实测核对）</h2>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -650,7 +666,7 @@ WindowsPackageType=None 的 publish 输出缺主 <code>.pri</code> 资源索引�
 </tbody>
 </table></div>
 </main>
-<p class="meta">生成于 2026/12/2 16:18:20</p>
+<p class="meta">生成于 2026/12/2 19:03:45</p>
 </div>
 <script>(function(){
   var btn=document.getElementById('themeBtn'); if(!btn) return;
